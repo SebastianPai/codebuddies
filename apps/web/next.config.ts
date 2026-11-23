@@ -37,11 +37,15 @@ const SHORT_LINKS: [string, string, string][] = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return SHORT_LINKS.map(([source, to, content]) => ({
-      source,
-      destination: `${to}?utm_source=tiktok&utm_campaign=c2&utm_content=${content}`,
-      permanent: false,
-    }));
+    return [
+      ...SHORT_LINKS.map(([source, to, content]) => ({
+        source,
+        destination: `${to}?utm_source=tiktok&utm_campaign=c2&utm_content=${content}`,
+        permanent: false,
+      })),
+      // La vitrina de objetos de la comunidad se llamaba "Marketplace".
+      { source: "/marketplace", destination: "/taller", permanent: true },
+    ];
   },
   transpilePackages: ["@codebuddies/visual-effects"],
   // OJO: no usar `deploymentId` con Turbopack (Next 16.1): carga cada chunk

@@ -37,7 +37,7 @@ const STATIC_PAGES: Array<{
   { path: "premium", changeFrequency: "monthly", priority: 0.7 },
   { path: "rankings", changeFrequency: "daily", priority: 0.6 },
   { path: "community", changeFrequency: "daily", priority: 0.6 },
-  { path: "marketplace", changeFrequency: "weekly", priority: 0.5 },
+  { path: "taller", changeFrequency: "weekly", priority: 0.5 },
   { path: "shop", changeFrequency: "weekly", priority: 0.5 },
   { path: "register", changeFrequency: "yearly", priority: 0.6 },
   { path: "login", changeFrequency: "yearly", priority: 0.4 },

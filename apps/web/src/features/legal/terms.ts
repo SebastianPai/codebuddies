@@ -46,7 +46,7 @@ export const TERMS: LegalDocSet = {
         title: "4. Monedas y objetos virtuales",
         list: [
           "Las monedas, XP, objetos, cosméticos, muebles, mascotas, insignias y demás elementos virtuales son una licencia de uso personal dentro de CodeBuddies, no una propiedad.",
-          "No tienen valor monetario, no se pueden canjear por dinero ni transferir fuera de la plataforma, salvo las funciones de intercambio o marketplace que ofrezcamos.",
+          "No tienen valor monetario, no se pueden canjear por dinero ni transferir fuera de la plataforma. Usarlas o intercambiarlas dentro del juego no les da valor monetario.",
           "Podemos corregir saldos o registros claramente erróneos (por ejemplo, por un fallo técnico o un uso indebido).",
           "Las monedas compradas no caducan mientras tu cuenta esté activa.",
         ],
@@ -81,10 +81,10 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "marketplace",
-        title: "7 bis. Creadores del marketplace",
+        title: "7 bis. Creadores del Taller de la comunidad",
         list: [
-          "Si publicas objetos en el marketplace declaras que son de tu autoría o que tienes permiso para usarlos, y que no infringen derechos de terceros ni estas normas.",
-          "Las ganancias de creador se acreditan en monedas de CodeBuddies dentro de la plataforma; no son dinero, salario ni una relación laboral, salvo que firmemos un acuerdo aparte.",
+          "Si publicas objetos en el Taller de la comunidad declaras que son de tu autoría o que tienes permiso para usarlos, y que no infringen derechos de terceros ni estas normas.",
+          "Las ganancias de creador se acreditan en monedas de CodeBuddies dentro de la plataforma; no son dinero, no se pueden cambiar por dinero y no constituyen salario ni relación laboral. Entre usuarios nunca se paga ni se cobra dinero real.",
           "Podemos revisar, rechazar, despublicar o ajustar el precio de objetos que incumplan estas condiciones, y retener ganancias obtenidas con fraude.",
         ],
       },
@@ -195,7 +195,7 @@ export const TERMS: LegalDocSet = {
         title: "4. Coins and virtual items",
         list: [
           "Coins, XP, items, cosmetics, furniture, pets, badges and other virtual goods are a personal license to use within CodeBuddies, not property.",
-          "They have no monetary value and cannot be exchanged for money or transferred outside the platform, except through trading or marketplace features we provide.",
+          "They have no monetary value and cannot be exchanged for money or transferred outside the platform. Using or trading them inside the game does not give them monetary value.",
           "We may correct clearly wrong balances or records (for example, due to a technical error or misuse).",
           "Purchased coins do not expire while your account is active.",
         ],
@@ -230,10 +230,10 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "marketplace",
-        title: "7a. Marketplace creators",
+        title: "7a. Community workshop creators",
         list: [
-          "If you publish items on the marketplace you represent that you created them or have permission to use them, and that they do not infringe third-party rights or these rules.",
-          "Creator earnings are credited as CodeBuddies coins within the platform; they are not money, salary or an employment relationship unless we sign a separate agreement.",
+          "If you publish items in the Community workshop you represent that you created them or have permission to use them, and that they do not infringe third-party rights or these rules.",
+          "Creator earnings are credited as CodeBuddies coins within the platform; they are not money, cannot be exchanged for money and are not salary or an employment relationship. Users never pay or receive real money from each other.",
           "We may review, reject, unpublish or adjust the price of items that breach these terms, and withhold earnings obtained through fraud.",
         ],
       },
@@ -344,7 +344,7 @@ export const TERMS: LegalDocSet = {
         title: "4. Münzen und virtuelle Gegenstände",
         list: [
           "Münzen, XP, Gegenstände, Kosmetik, Möbel, Haustiere, Abzeichen und andere virtuelle Güter sind eine persönliche Nutzungslizenz innerhalb von CodeBuddies, kein Eigentum.",
-          "Sie haben keinen Geldwert und können nicht in Geld umgetauscht oder außerhalb der Plattform übertragen werden, außer über von uns angebotene Tausch- oder Marktplatzfunktionen.",
+          "Sie haben keinen Geldwert und können nicht in Geld umgetauscht oder außerhalb der Plattform übertragen werden. Ihre Nutzung oder ihr Tausch im Spiel verleiht ihnen keinen Geldwert.",
           "Wir können offensichtlich falsche Guthaben oder Einträge korrigieren (z. B. nach einem technischen Fehler oder Missbrauch).",
           "Gekaufte Münzen verfallen nicht, solange dein Konto aktiv ist.",
         ],
@@ -379,10 +379,10 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "marktplatz",
-        title: "7a. Marktplatz-Creator",
+        title: "7a. Creator der Community-Werkstatt",
         list: [
-          "Wer Objekte im Marktplatz veröffentlicht, versichert, sie selbst erstellt zu haben oder zur Nutzung berechtigt zu sein, und dass sie keine Rechte Dritter oder diese Regeln verletzen.",
-          "Creator-Einnahmen werden als CodeBuddies-Münzen auf der Plattform gutgeschrieben; sie sind weder Geld noch Lohn noch ein Arbeitsverhältnis, sofern keine gesonderte Vereinbarung besteht.",
+          "Wer Objekte in der Community-Werkstatt veröffentlicht, versichert, sie selbst erstellt zu haben oder zur Nutzung berechtigt zu sein, und dass sie keine Rechte Dritter oder diese Regeln verletzen.",
+          "Creator-Einnahmen werden als CodeBuddies-Münzen auf der Plattform gutgeschrieben; sie sind kein Geld, lassen sich nicht in Geld umtauschen und sind weder Lohn noch ein Arbeitsverhältnis. Zwischen Nutzern wird nie echtes Geld gezahlt oder empfangen.",
           "Wir können Objekte, die gegen diese Bedingungen verstoßen, prüfen, ablehnen, depublizieren oder im Preis anpassen und durch Betrug erlangte Einnahmen einbehalten.",
         ],
       },

@@ -138,7 +138,7 @@ export default function MarketplacePage() {
           </p>
           <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h1 className="text-4xl font-black tracking-tight md:text-6xl">Marketplace</h1>
+              <h1 className="text-4xl font-black tracking-tight md:text-6xl">{t("site.marketplaceTitleNav")}</h1>
               <p className="mt-3 max-w-2xl text-[rgb(var(--secondary-text))]">
                 {t("site.marketplaceDescription")}
               </p>

@@ -56,7 +56,7 @@ const studioLinks = [
   ["site.navDashboard", "/creator/marketplace"],
   ["site.navMyItems", "/creator/marketplace"],
   ["site.navCreate", "/creator/marketplace/create"],
-  ["site.marketplaceTitleNav", "/marketplace"],
+  ["site.marketplaceTitleNav", "/taller"],
   ["site.navWallet", "/creator/marketplace/wallet"],
   ["site.navReviews", "/creator/marketplace"],
   ["site.navStats", "/creator/marketplace"],
