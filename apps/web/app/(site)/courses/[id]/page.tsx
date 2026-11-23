@@ -35,6 +35,7 @@ import { CourseProjectSection } from "@/features/courses/components/course-proje
 import { ReferralCourseBanner } from "@/features/courses/components/referral-course-banner";
 import { AppIcon } from "../../../../components/AppIcon";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
+import { useInitialData } from "@/features/courses/initial-data-context";
 import { CourseLanguageNotice } from "@/features/courses/components/course-language";
 import { CourseCover } from "@/features/courses/components/course-cover";
 import { courseLevel, courseTech, LEVEL_LABEL_KEY, TECH_LABEL } from "@/features/home/course-meta";
@@ -61,7 +62,11 @@ export default function CourseDetailPage() {
   const t = useTranslation();
   const apiLang = useApiLang();
 
-  const [course, setCourse] = useState<any>(null);
+  // Curso en español que ya trajo el layout en el servidor: la página sale
+  // con contenido en el HTML (Google/AdSense) y luego se recarga en el idioma
+  // y con el progreso del usuario.
+  const initialCourse = useInitialData<any>();
+  const [course, setCourse] = useState<any>(initialCourse);
   const [loadError, setLoadError] = useState(false);
   const [openLesson, setOpenLesson] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);

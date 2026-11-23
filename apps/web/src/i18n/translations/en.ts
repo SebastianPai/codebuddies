@@ -102,6 +102,7 @@ export const en = {
       community: "Community",
       blog: "Blog",
       contact: "Contact",
+      about: "About CodeBuddies",
     },
 
     social: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getApiUrl } from "@/config/env";
+import { InitialDataProvider } from "@/features/courses/initial-data-context";
 
 interface LessonLayoutProps {
   children: React.ReactNode;
@@ -9,6 +10,16 @@ interface LessonLayoutProps {
 interface LessonMetadataPayload {
   title?: string | null;
   description?: string | null;
+}
+
+async function fetchJson<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${getApiUrl()}${path}`, { next: { revalidate: 300 } });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchLesson(
@@ -42,6 +53,14 @@ export async function generateMetadata({
   };
 }
 
-export default function LessonLayout({ children }: LessonLayoutProps) {
-  return children;
+// Lección y curso en español, traídos en el servidor: la lección sale con su
+// contenido en el HTML (la primera de cada curso es pública) y la página los
+// reemplaza en el navegador con el idioma y el progreso del usuario.
+export default async function LessonLayout({ children, params }: LessonLayoutProps) {
+  const { id, lessonId } = await params;
+  const [lesson, course] = await Promise.all([
+    fetchJson<unknown>(`/lessons/${lessonId}?lang=es`),
+    fetchJson<unknown>(`/courses/${id}?lang=es`),
+  ]);
+  return <InitialDataProvider value={{ lesson, course }}>{children}</InitialDataProvider>;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getApiUrl } from "@/config/env";
 import { SITE_NAME, SITE_URL } from "@/config/site";
+import { InitialDataProvider } from "@/features/courses/initial-data-context";
 
 interface CourseLayoutProps {
   children: React.ReactNode;
@@ -88,7 +89,7 @@ async function courseJsonLd(id: string) {
 
 export default async function CourseLayout({ children, params }: CourseLayoutProps) {
   const { id } = await params;
-  const jsonLd = await courseJsonLd(id);
+  const [jsonLd, initialCourse] = await Promise.all([courseJsonLd(id), fetchCourse(id)]);
   return (
     <>
       {jsonLd && (
@@ -98,7 +99,7 @@ export default async function CourseLayout({ children, params }: CourseLayoutPro
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       )}
-      {children}
+      <InitialDataProvider value={initialCourse}>{children}</InitialDataProvider>
     </>
   );
 }

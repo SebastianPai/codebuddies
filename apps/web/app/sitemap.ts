@@ -41,6 +41,8 @@ const STATIC_PAGES: Array<{
   { path: "shop", changeFrequency: "weekly", priority: 0.5 },
   { path: "register", changeFrequency: "yearly", priority: 0.6 },
   { path: "login", changeFrequency: "yearly", priority: 0.4 },
+  { path: "about", changeFrequency: "monthly", priority: 0.5 },
+  { path: "contact", changeFrequency: "yearly", priority: 0.4 },
   { path: "terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "cookies", changeFrequency: "yearly", priority: 0.3 },

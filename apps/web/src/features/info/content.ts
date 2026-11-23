@@ -1,0 +1,220 @@
+import { SUPPORT_EMAIL } from "@/config/site";
+import type { InfoDocSet } from "./InfoPage";
+
+const E = SUPPORT_EMAIL;
+
+export const ABOUT: InfoDocSet = {
+  es: {
+    title: "Sobre CodeBuddies",
+    summary:
+      "CodeBuddies es una plataforma para aprender a programar desde cero. Cada curso combina lecciones cortas, ejercicios que se comprueban al instante en el navegador y un certificado verificable al terminar. Está hecha en Colombia y se puede usar en español, inglés y alemán.",
+    sections: [
+      {
+        title: "Qué se aprende",
+        paragraphs: [
+          "El catálogo cubre los primeros pasos de la programación y el desarrollo web: Python para escribir tus propios programas, la lógica de programación con Buddy (nuestro robot guía) hasta crear un videojuego sencillo, HTML y CSS para construir páginas web, y JavaScript para darles interactividad. La ruta Full Stack sigue sumando cursos para llegar al desarrollo de aplicaciones completas.",
+        ],
+      },
+      {
+        title: "Cómo se aprende",
+        list: [
+          "Lecciones cortas con explicación, ejemplos reales y videos donde se muestra cada paso en la pantalla.",
+          "Ejercicios de código que se ejecutan y se corrigen en el navegador, sin instalar nada: Python, JavaScript y páginas web con HTML, CSS y JavaScript.",
+          "Cuestionarios para repasar y proyectos al final de los cursos.",
+          "Progreso, experiencia (XP), rachas y logros para mantener la constancia.",
+          "Un certificado con código de verificación público cuando terminas un curso.",
+        ],
+      },
+      {
+        title: "Para quién es",
+        paragraphs: [
+          "Para cualquier persona que empieza: estudiantes, personas que quieren cambiar de carrera o quienes simplemente sienten curiosidad por la programación. No hace falta experiencia previa ni un computador potente; basta con un navegador.",
+        ],
+      },
+      {
+        title: "Qué es gratis y qué es de pago",
+        paragraphs: [
+          "Hay cursos completos gratuitos y, en los demás, las primeras lecciones también son gratis. CodeBuddies Pro da acceso a todos los cursos y certificados, y los certificados también se pueden comprar por separado. Los precios están en la página de precios y las condiciones en los Términos y la Política de reembolsos.",
+        ],
+      },
+      {
+        title: "El juego",
+        paragraphs: [
+          "Además de los cursos, CodeBuddies tiene un mundo de juego donde los estudiantes decoran su espacio y comparten con otros jugadores. Allí se usan monedas del juego, que se ganan estudiando; no tienen valor en dinero y no se pueden cambiar por dinero.",
+        ],
+      },
+      {
+        title: "Quiénes somos",
+        paragraphs: [
+          "CodeBuddies nace en Altaquer, Barbacoas (Nariño, Colombia), con la idea de que aprender a programar sea posible desde cualquier lugar, en tu idioma y sin barreras de costo para empezar.",
+          `Para dudas, propuestas o soporte, escríbenos a ${E}.`,
+        ],
+      },
+    ],
+  },
+  en: {
+    title: "About CodeBuddies",
+    summary:
+      "CodeBuddies is a platform for learning to code from scratch. Every course combines short lessons, coding exercises that are checked instantly in the browser and a verifiable certificate when you finish. It is made in Colombia and available in Spanish, English and German.",
+    sections: [
+      {
+        title: "What you learn",
+        paragraphs: [
+          "The catalog covers the first steps in programming and web development: Python to write your own programs, programming logic with Buddy (our robot guide) up to building a simple video game, HTML and CSS to build web pages, and JavaScript to make them interactive. The Full Stack path keeps adding courses to reach complete application development.",
+        ],
+      },
+      {
+        title: "How you learn",
+        list: [
+          "Short lessons with explanations, real examples and videos that show every step on screen.",
+          "Coding exercises that run and are graded in the browser, with nothing to install: Python, JavaScript and web pages with HTML, CSS and JavaScript.",
+          "Quizzes to review and projects at the end of the courses.",
+          "Progress, experience points (XP), streaks and achievements to stay consistent.",
+          "A certificate with a public verification code when you finish a course.",
+        ],
+      },
+      {
+        title: "Who it is for",
+        paragraphs: [
+          "Anyone who is starting out: students, people changing careers or anyone curious about programming. No previous experience or powerful computer is needed; a browser is enough.",
+        ],
+      },
+      {
+        title: "What is free and what is paid",
+        paragraphs: [
+          "Some courses are completely free, and in the rest the first lessons are free too. CodeBuddies Pro gives access to every course and certificate, and certificates can also be bought one by one. Prices are on the pricing page and the conditions in the Terms and the Refund policy.",
+        ],
+      },
+      {
+        title: "The game",
+        paragraphs: [
+          "Besides the courses, CodeBuddies has a game world where students decorate their space and hang out with other players. It uses in-game coins, earned by studying; they have no monetary value and cannot be exchanged for money.",
+        ],
+      },
+      {
+        title: "Who we are",
+        paragraphs: [
+          "CodeBuddies was born in Altaquer, Barbacoas (Nariño, Colombia), with the idea that learning to code should be possible from anywhere, in your own language and without cost barriers to get started.",
+          `For questions, proposals or support, write to us at ${E}.`,
+        ],
+      },
+    ],
+  },
+  de: {
+    title: "Über CodeBuddies",
+    summary:
+      "CodeBuddies ist eine Plattform, um Programmieren von Grund auf zu lernen. Jeder Kurs verbindet kurze Lektionen, Programmieraufgaben, die sofort im Browser geprüft werden, und ein überprüfbares Zertifikat am Ende. Sie wird in Kolumbien entwickelt und ist auf Spanisch, Englisch und Deutsch verfügbar.",
+    sections: [
+      {
+        title: "Was du lernst",
+        paragraphs: [
+          "Der Katalog deckt die ersten Schritte in Programmierung und Webentwicklung ab: Python für eigene Programme, Programmierlogik mit Buddy (unserem Roboter-Guide) bis zu einem einfachen Videospiel, HTML und CSS für Webseiten und JavaScript, um sie interaktiv zu machen. Der Full-Stack-Pfad bekommt laufend neue Kurse bis zur Entwicklung kompletter Anwendungen.",
+        ],
+      },
+      {
+        title: "Wie du lernst",
+        list: [
+          "Kurze Lektionen mit Erklärungen, echten Beispielen und Videos, die jeden Schritt am Bildschirm zeigen.",
+          "Programmieraufgaben, die im Browser laufen und bewertet werden, ohne Installation: Python, JavaScript und Webseiten mit HTML, CSS und JavaScript.",
+          "Quizze zum Wiederholen und Projekte am Ende der Kurse.",
+          "Fortschritt, Erfahrungspunkte (XP), Serien und Erfolge, um dranzubleiben.",
+          "Ein Zertifikat mit öffentlichem Prüfcode, wenn du einen Kurs abschließt.",
+        ],
+      },
+      {
+        title: "Für wen",
+        paragraphs: [
+          "Für alle, die anfangen: Schülerinnen und Schüler, Studierende, Quereinsteiger oder alle, die neugierig auf Programmierung sind. Vorkenntnisse oder ein starker Computer sind nicht nötig; ein Browser reicht.",
+        ],
+      },
+      {
+        title: "Was kostenlos ist und was kostet",
+        paragraphs: [
+          "Einige Kurse sind komplett kostenlos, bei den übrigen sind die ersten Lektionen ebenfalls gratis. CodeBuddies Pro öffnet alle Kurse und Zertifikate; Zertifikate kann man auch einzeln kaufen. Die Preise stehen auf der Preisseite, die Bedingungen in den AGB und der Rückerstattungsrichtlinie.",
+        ],
+      },
+      {
+        title: "Das Spiel",
+        paragraphs: [
+          "Neben den Kursen hat CodeBuddies eine Spielwelt, in der Lernende ihren Raum gestalten und mit anderen spielen. Dort werden Spielmünzen genutzt, die man durch Lernen verdient; sie haben keinen Geldwert und lassen sich nicht in Geld umtauschen.",
+        ],
+      },
+      {
+        title: "Wer wir sind",
+        paragraphs: [
+          "CodeBuddies ist in Altaquer, Barbacoas (Nariño, Kolumbien) entstanden – mit der Idee, dass man Programmieren von überall lernen kann, in der eigenen Sprache und ohne Kostenhürde zum Einstieg.",
+          `Für Fragen, Vorschläge oder Support schreib uns an ${E}.`,
+        ],
+      },
+    ],
+  },
+};
+
+export const CONTACT: InfoDocSet = {
+  es: {
+    title: "Contacto",
+    summary: `La forma más rápida de hablar con el equipo de CodeBuddies es por correo: ${E}. Respondemos en un máximo de 15 días hábiles, normalmente mucho antes.`,
+    sections: [
+      {
+        title: "Sobre qué puedes escribirnos",
+        list: [
+          "Soporte con tu cuenta, el acceso a un curso o un ejercicio que no funciona como esperas.",
+          "Compras, facturas y reembolsos (incluye el correo de tu cuenta y, si la tienes, la fecha de la compra).",
+          "Certificados: verificación, datos incorrectos o reenvío.",
+          "Colegios, docentes y organizaciones que quieran usar CodeBuddies con un grupo.",
+          "Privacidad y datos personales: acceso, corrección o eliminación de tu información.",
+        ],
+      },
+      {
+        title: "Antes de escribir",
+        paragraphs: [
+          "Muchas respuestas ya están en los Términos, la Política de privacidad, la Política de reembolsos y la Política de cookies, enlazados al final de esta página.",
+        ],
+      },
+    ],
+  },
+  en: {
+    title: "Contact",
+    summary: `The fastest way to reach the CodeBuddies team is by email: ${E}. We reply within 15 business days at most, usually much sooner.`,
+    sections: [
+      {
+        title: "What you can write to us about",
+        list: [
+          "Support with your account, access to a course or an exercise that does not work as expected.",
+          "Purchases, invoices and refunds (include your account email and, if you have it, the purchase date).",
+          "Certificates: verification, wrong details or resending.",
+          "Schools, teachers and organizations that want to use CodeBuddies with a group.",
+          "Privacy and personal data: access, correction or deletion of your information.",
+        ],
+      },
+      {
+        title: "Before writing",
+        paragraphs: [
+          "Many answers are already in the Terms, the Privacy policy, the Refund policy and the Cookie policy, linked at the bottom of this page.",
+        ],
+      },
+    ],
+  },
+  de: {
+    title: "Kontakt",
+    summary: `Am schnellsten erreichst du das CodeBuddies-Team per E-Mail: ${E}. Wir antworten innerhalb von höchstens 15 Werktagen, meist deutlich früher.`,
+    sections: [
+      {
+        title: "Wobei wir helfen",
+        list: [
+          "Support zu deinem Konto, zum Zugang zu einem Kurs oder zu einer Aufgabe, die nicht wie erwartet funktioniert.",
+          "Käufe, Rechnungen und Rückerstattungen (nenne die E-Mail deines Kontos und, falls vorhanden, das Kaufdatum).",
+          "Zertifikate: Prüfung, falsche Angaben oder erneuter Versand.",
+          "Schulen, Lehrkräfte und Organisationen, die CodeBuddies mit einer Gruppe nutzen möchten.",
+          "Datenschutz: Auskunft, Berichtigung oder Löschung deiner Daten.",
+        ],
+      },
+      {
+        title: "Bevor du schreibst",
+        paragraphs: [
+          "Viele Antworten stehen schon in den AGB, der Datenschutzerklärung, der Rückerstattungsrichtlinie und der Cookie-Richtlinie, verlinkt unten auf dieser Seite.",
+        ],
+      },
+    ],
+  },
+};

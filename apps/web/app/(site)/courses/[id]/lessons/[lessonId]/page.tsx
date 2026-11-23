@@ -23,6 +23,7 @@ import { CurrencyIcon, ErrorState, Loader } from "@/shared/ui";
 import { classNames } from "@/shared/utils/class-names";
 import { useTranslation } from "@/i18n/useTranslation";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
+import { useInitialData } from "@/features/courses/initial-data-context";
 import {
   CalloutBlock,
   LessonContentRenderer,
@@ -95,8 +96,9 @@ export default function LessonTheoryPage() {
   const { showReward } = useReward();
   const apiLang = useApiLang();
 
-  const [lesson, setLesson] = useState<LessonResponse | null>(null);
-  const [course, setCourse] = useState<CourseResponse | null>(null);
+  const initial = useInitialData<{ lesson: LessonResponse | null; course: CourseResponse | null }>();
+  const [lesson, setLesson] = useState<LessonResponse | null>(initial?.lesson ?? null);
+  const [course, setCourse] = useState<CourseResponse | null>(initial?.course ?? null);
   // Teoría marcada como leída en esta visita (antes de recargar el curso).
   const [theoryJustDone, setTheoryJustDone] = useState(false);
   const [loadError, setLoadError] = useState(false);

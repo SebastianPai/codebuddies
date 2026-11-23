@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useThemeAsset } from "../hooks/useThemeAsset";
 import { ThemeImage } from "./ThemeImage";
 import { useTranslation } from "../src/i18n/useTranslation";
-import { SUPPORT_EMAIL } from "../src/config/site";
 import { openCookieSettings } from "./consent/consent";
 
 export default function Footer() {
@@ -72,9 +71,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
+                <Link href="/about" className={linkClass}>
+                  {t.footer.support.about}
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className={linkClass}>
                   {t.footer.support.contact}
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
