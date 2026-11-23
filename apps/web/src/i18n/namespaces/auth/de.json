@@ -66,6 +66,8 @@
   "benefit1": "Deine Lektionen und dein Code werden gespeichert.",
   "benefit2": "Jede Übung bringt dir XP und Münzen.",
   "benefit3": "Mit den Münzen richtest du dein Zimmer in der Welt ein.",
-  "captureAlt": "Eine echte Kursübung: der Code-Editor und Buddy",
-  "captureCaption": "So sieht eine Übung von innen aus."
+  "loginCaptureAlt": "Avatar in der CodeBuddies-Welt mit Level, XP und Münzen im Blick",
+  "loginCaptureCaption": "Dein Avatar, dein Level und deine Münzen warten auf dich.",
+  "registerCaptureAlt": "Modernes Haus aus Blöcken in der isometrischen CodeBuddies-Welt",
+  "registerCaptureCaption": "Ein Zimmer, eingerichtet mit Münzen aus den Lektionen."
 }

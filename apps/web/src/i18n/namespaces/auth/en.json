@@ -66,6 +66,8 @@
   "benefit1": "Your lessons and code are saved.",
   "benefit2": "Every exercise gives you XP and coins.",
   "benefit3": "Use the coins to build your room in the world.",
-  "captureAlt": "A real course exercise: the code editor and Buddy",
-  "captureCaption": "This is what an exercise looks like inside."
+  "loginCaptureAlt": "Avatar walking through the CodeBuddies world with level, XP and coins in view",
+  "loginCaptureCaption": "Your avatar, level and coins are right where you left them.",
+  "registerCaptureAlt": "Modern house built with blocks in the isometric CodeBuddies world",
+  "registerCaptureCaption": "A room furnished with coins earned in lessons."
 }

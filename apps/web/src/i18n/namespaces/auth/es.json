@@ -66,6 +66,8 @@
   "benefit1": "Se guardan tus lecciones y tu código.",
   "benefit2": "Cada ejercicio te da XP y monedas.",
   "benefit3": "Con las monedas armas tu sala en el mundo.",
-  "captureAlt": "Ejercicio real de un curso: el editor de código y Buddy",
-  "captureCaption": "Así se ve un ejercicio por dentro."
+  "loginCaptureAlt": "Avatar caminando por el mundo de CodeBuddies con su nivel, XP y monedas a la vista",
+  "loginCaptureCaption": "Tu avatar, tu nivel y tus monedas siguen donde los dejaste.",
+  "registerCaptureAlt": "Casa moderna armada con bloques en el mundo isométrico de CodeBuddies",
+  "registerCaptureCaption": "Una sala armada con monedas ganadas en las lecciones."
 }

@@ -13,6 +13,26 @@ import { ThemeFramedPhoto } from "../ThemeFramedPhoto";
 // izquierda y, a la derecha, una captura real del producto con lo que se gana
 // al tener cuenta. La foto de admin/theme-assets (AUTH_HERO_PHOTO), si hay
 // una activa, reemplaza a la captura.
+// Una captura real distinta para cada página, que muestra lo que dice el
+// título: en el login, tu avatar con su nivel, XP y monedas; en el registro,
+// una sala armada con lo que se compra con monedas.
+const CAPTURES = {
+  login: {
+    src: "/home/game-walk-poster.webp",
+    width: 1120,
+    height: 630,
+    altKey: "auth.loginCaptureAlt",
+    captionKey: "auth.loginCaptureCaption",
+  },
+  register: {
+    src: "/home/world-night-poster.webp",
+    width: 800,
+    height: 576,
+    altKey: "auth.registerCaptureAlt",
+    captionKey: "auth.registerCaptureCaption",
+  },
+} as const;
+
 export function AuthShell({
   mode,
   title,
@@ -27,6 +47,7 @@ export function AuthShell({
   const t = useTranslation();
   const authPhoto = useThemeAsset("AUTH_HERO_PHOTO");
   const benefits = [t("auth.benefit1"), t("auth.benefit2"), t("auth.benefit3")];
+  const capture = CAPTURES[mode];
 
   return (
     <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center py-8">
@@ -49,7 +70,7 @@ export function AuthShell({
           <div className="mt-8">{children}</div>
         </div>
 
-        <aside className="relative hidden flex-col justify-between gap-8 bg-[#0f1219] p-10 text-white md:flex">
+        <aside className="relative hidden flex-col justify-center gap-10 bg-[#0f1219] p-10 text-white md:flex">
           <div>
             <p className="text-3xl leading-[0.95] [font-family:var(--font-home-impact),system-ui,sans-serif] font-black uppercase italic">
               {mode === "login" ? t("auth.loginAsideTitle") : t("auth.registerAsideTitle")}
@@ -70,16 +91,16 @@ export function AuthShell({
                 <ThemeFramedPhoto asset={authPhoto} alt="" className="aspect-[4/3] w-full" />
               ) : (
                 <Image
-                  src="/home/learn-code-poster.webp"
-                  alt={t("auth.captureAlt")}
-                  width={810}
-                  height={620}
+                  src={capture.src}
+                  alt={t(capture.altKey)}
+                  width={capture.width}
+                  height={capture.height}
                   sizes="420px"
                   className="h-auto w-full"
                 />
               )}
             </div>
-            {!authPhoto && <figcaption className="mt-3 text-sm text-white/60">{t("auth.captureCaption")}</figcaption>}
+            {!authPhoto && <figcaption className="mt-3 text-sm text-white/60">{t(capture.captionKey)}</figcaption>}
           </figure>
         </aside>
       </div>
