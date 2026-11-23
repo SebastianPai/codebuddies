@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portadas de cursos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #111; padding: 0; }
+  .cover {
+    position: relative; width: 1200px; height: 675px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 120%, #2c3a8c 0%, #1d2350 35%, #171b2e 65%, #15192a 100%);
+    font-family: "Nunito", system-ui, sans-serif; color: #fff;
+  }
+  .stars { position: absolute; inset: 0; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .55; }
+  .pill {
+    position: absolute; left: 96px; top: 86px; background: #fff; color: #1b1f33;
+    border-radius: 22px; padding: 22px 30px; font-size: 34px; font-weight: 900; letter-spacing: -.01em;
+  }
+  .win {
+    position: absolute; background: #0d1020; border: 2px solid #2b3150; border-radius: 22px;
+    box-shadow: 0 10px 0 #0a0c18; overflow: hidden;
+  }
+  .bar { display: flex; align-items: center; gap: 12px; background: #1e2238; height: 56px; padding: 0 24px; font-size: 22px; font-weight: 900; }
+  .bar .d { width: 14px; height: 14px; border-radius: 50%; }
+  .tab { margin-left: 10px; color: #fff; }
+  .tab.off { color: #7d84a6; margin-left: 18px; }
+  pre { font-variant-ligatures: none; font-family: "JetBrains Mono", monospace; font-size: 27px; line-height: 48px; padding: 26px 32px; color: #e6e8f2; }
+  .k { color: #5eead4; } .s { color: #fde68a; } .t { color: #93c5fd; } .a { color: #f9a8d4; } .c { color: #8d93b5; } .n { color: #fdba74; }
+  .title { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center; font-size: 64px; font-weight: 900; letter-spacing: -.01em; }
+  .title em { font-style: normal; color: #3ecf8e; }
+  /* vista previa del navegador */
+  .browser { position: absolute; background: #f5f6fa; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 0 #0a0c18; border: 2px solid #2b3150; }
+  .browser .url { height: 44px; background: #e3e6ef; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+  .browser .url span { flex: 1; height: 22px; border-radius: 11px; background: #fff; }
+  .page { padding: 34px 36px; color: #12152a; font-family: "Nunito", sans-serif; }
+  .page h1 { font-size: 38px; font-weight: 900; }
+  .page p { margin-top: 10px; font-size: 20px; color: #4b5270; font-weight: 800; }
+  .page .btn { display: inline-block; margin-top: 22px; background: #facc15; color: #12152a; font-weight: 900; font-size: 22px; padding: 12px 28px; border-radius: 999px; }
+  .console { font-variant-ligatures: none; position: absolute; background: #0b0d18; border: 2px solid #2b3150; border-radius: 18px; padding: 22px 28px; font-family: "JetBrains Mono", monospace; font-size: 26px; box-shadow: 0 10px 0 #0a0c18; }
+  .console .lbl { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 20px; color: #7d84a6; margin-bottom: 10px; }
+  .console .out { color: #3ecf8e; }
+</style>
+</head>
+<body>
+
+<!-- 1. Fundamentos web: HTML y CSS -->
+<div class="cover" id="web">
+  <div class="stars" data-seed="7"></div>
+  <div class="pill">Desarrollador Full Stack · 1</div>
+  <div class="win" style="left:96px; top:206px; width:610px; height:330px">
+    <div class="bar"><span class="d" style="background:#f87171"></span><span class="d" style="background:#fbbf24"></span><span class="d" style="background:#34d399"></span><span class="tab">index.html</span><span class="tab off">estilos.css</span></div>
+<pre><span class="t">&lt;main&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Hola, soy Ana<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;a</span> <span class="a">class</span>=<span class="s">"btn"</span><span class="t">&gt;</span>Contactar<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;/main&gt;</span></pre>
+  </div>
+  <div class="browser" style="left:748px; top:170px; width:360px; height:250px">
+    <div class="url"><b style="width:12px;height:12px;border-radius:50%;background:#f87171"></b><b style="width:12px;height:12px;border-radius:50%;background:#fbbf24"></b><span></span></div>
+    <div class="page">
+      <h1>Hola, soy Ana</h1>
+      <span class="btn">Contactar</span>
+    </div>
+  </div>
+  <div class="title">Web con <em>HTML y CSS</em></div>
+</div>
+
+<div style="height:40px"></div>
+
+<!-- 2. JavaScript profesional -->
+<div class="cover" id="js">
+  <div class="stars" data-seed="19"></div>
+  <div class="pill">Desarrollador Full Stack · 2</div>
+  <div class="win" style="left:96px; top:206px; width:720px; height:268px">
+    <div class="bar"><span class="d" style="background:#f87171"></span><span class="d" style="background:#fbbf24"></span><span class="d" style="background:#34d399"></span><span class="tab">carrito.js</span></div>
+<pre><span class="k">const</span> precio = <span class="t">Number</span>(<span class="s">"19.99"</span>);
+<span class="k">const</span> total = (cant) <span class="k">=&gt;</span> precio * cant;
+console.<span class="t">log</span>(total(<span class="n">3</span>).<span class="t">toFixed</span>(<span class="n">2</span>));</pre>
+  </div>
+  <div class="console" style="left:760px; top:388px; width:300px">
+    <div class="lbl">Consola</div>
+    <div class="out">59.97</div>
+  </div>
+  <div class="title"><em>JavaScript</em> profesional</div>
+</div>
+
+<script>
+  // Una portada por vez para capturarla: cover.html#web o cover.html#js.
+  const only = location.hash.slice(1);
+  if (only) for (const c of document.querySelectorAll(".cover")) if (c.id !== only) c.style.display = "none";
+  if (only) for (const gap of document.querySelectorAll("body > div:not(.cover)")) gap.style.display = "none";
+  // Estrellas fijas (misma semilla, mismo resultado en cada captura).
+  for (const box of document.querySelectorAll(".stars")) {
+    let seed = Number(box.dataset.seed);
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement("i");
+      s.style.left = rnd() * 1200 + "px";
+      s.style.top = rnd() * 560 + "px";
+      s.style.opacity = (0.25 + rnd() * 0.55).toFixed(2);
+      box.appendChild(s);
+    }
+  }
+</script>
+</body>
+</html>
