@@ -60,9 +60,9 @@ export default function PremiumPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] px-4 text-[rgb(var(--text))]">
-      <main className="max-w-xl rounded-xl border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8 text-center">
+      <main className="max-w-xl rounded-3xl bg-[rgb(var(--card))] ring-1 ring-[rgb(var(--border)/0.7)] p-8 text-center">
         <Crown className="mx-auto text-[rgb(var(--primary))]" size={40} />
-        <h1 className="mt-4 text-3xl font-black uppercase text-[rgb(var(--primary))]">
+        <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight [font-family:var(--font-home-display),system-ui,sans-serif]">
           {t("site.premiumTitle")}
         </h1>
         <p className="mt-4 text-[rgb(var(--secondary-text))]">
@@ -95,7 +95,7 @@ export default function PremiumPage() {
           <button
             onClick={handleSubscribe}
             disabled={checkingOut}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[rgb(var(--primary))] px-6 py-3 font-black uppercase text-black disabled:opacity-60"
+            className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60"
           >
             {checkingOut && <Loader2 className="animate-spin" size={18} />}
             {t("site.subscribeNowCta")}

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BadgeCheck, Heart, Sparkles, Zap } from "lucide-react";
+import { BadgeCheck, Heart, Zap } from "lucide-react";
 import { api } from "../../../utils/api";
 import CachedImage from "../../../components/shared/CachedImage";
 import { useTranslation } from "../../../src/i18n/useTranslation";
@@ -143,7 +143,7 @@ export default function MarketplacePage() {
                 {t("site.marketplaceDescription")}
               </p>
               <p className="mt-2 flex max-w-2xl items-start gap-2 text-sm text-[rgb(var(--secondary-text))]">
-                <Sparkles size={15} className="mt-0.5 shrink-0 text-[rgb(var(--primary))]" />
+                <Zap size={15} className="mt-0.5 shrink-0 text-[rgb(var(--primary))]" />
                 {t("site.marketplaceHowUpgrades")}
               </p>
             </div>
@@ -247,7 +247,7 @@ export default function MarketplacePage() {
                     </div>
                     {!!item.upgradeCount && (
                       <p className="flex items-center gap-1.5 rounded-xl border border-[rgb(var(--primary)/0.35)] bg-[rgb(var(--primary)/0.08)] px-3 py-2 text-xs font-bold">
-                        <Sparkles size={13} className="text-[rgb(var(--primary))]" />
+                        <Zap size={13} className="text-[rgb(var(--primary))]" />
                         {item.upgradeCount === 1
                           ? t("site.marketplaceUpgradesOne", { price: item.upgradeMinPrice ?? 0 })
                           : t("site.marketplaceUpgrades", { count: item.upgradeCount, price: item.upgradeMinPrice ?? 0 })}
