@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: "CodeBuddies — Aprendé a programar jugando",
+    default: "CodeBuddies — Aprende a programar jugando",
     template: "%s · CodeBuddies",
   },
   description: SITE_DESCRIPTION,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "google-adsense-account": "ca-pub-5652535704352954",
   },
   openGraph: {
-    title: "CodeBuddies — Aprendé a programar jugando",
+    title: "CodeBuddies — Aprende a programar jugando",
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     type: "website",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeBuddies — Aprendé a programar jugando",
+    title: "CodeBuddies — Aprende a programar jugando",
     description: SITE_DESCRIPTION,
   },
 };

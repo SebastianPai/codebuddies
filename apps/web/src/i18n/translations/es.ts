@@ -82,7 +82,7 @@ export const es = {
   footer: {
     brand: {
       description:
-        "// Protocolo de aprendizaje activado.\n// Hackeando el futuro desde la periferia.",
+        "Cursos de programación con ejercicios en el navegador y un mundo para jugar con lo que ganas.",
       status: "Estado",
       online: "En línea",
       languages: "Disponible en",
@@ -109,7 +109,7 @@ export const es = {
     },
 
     madeWith: {
-      line1: "Hecho con",
+      line1: "Hecho en",
       line2: "Desde",
       line3: "para el mundo entero.",
       country: "Colombia",
@@ -118,7 +118,7 @@ export const es = {
     legal: {
       privacy: "Privacidad",
       terms: "Términos",
-      location: "ALTAQUER - BARBACOAS",
+      location: "Altaquer (Barbacoas)",
     },
   },
 

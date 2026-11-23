@@ -2,26 +2,28 @@
 
 import { Fragment, useState, useEffect, useMemo, useCallback } from "react";
 import { useParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
 
 import {
-  ChevronDown,
-  PlayCircle,
-  CheckCircle2,
-  Lock,
-  Trophy,
-  Zap,
-  User,
-  BookOpen,
-  Flame,
+  ArrowLeft,
   Award,
-  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
   Crown,
   Download,
   ExternalLink,
   FileCheck2,
+  Flame,
+  Layers,
+  Lock,
+  PlayCircle,
+  Trophy,
+  Zap,
 } from "lucide-react";
 
 import { fetcher } from "../../../../utils/fetcher";
@@ -34,6 +36,8 @@ import { ReferralCourseBanner } from "@/features/courses/components/referral-cou
 import { AppIcon } from "../../../../components/AppIcon";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
 import { CourseLanguageNotice } from "@/features/courses/components/course-language";
+import { CourseCover } from "@/features/courses/components/course-cover";
+import { courseLevel, courseTech, LEVEL_LABEL_KEY, TECH_LABEL } from "@/features/home/course-meta";
 
 interface CourseExercise {
   id: string;
@@ -200,11 +204,11 @@ export default function CourseDetailPage() {
 
   if (loadError) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-6 px-6 text-center">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 px-6 text-center">
         <ErrorState message={t.courseDetail.loadError} />
         <button
           onClick={loadData}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[rgb(var(--button))] text-[rgb(var(--button-text))] font-bold uppercase tracking-wide rounded-lg hover:bg-[rgb(var(--button)/0.9)] transition"
+          className="inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 py-3 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
         >
           {t("common.refresh")}
         </button>
@@ -214,417 +218,417 @@ export default function CourseDetailPage() {
 
   if (!course) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-mono text-[rgb(var(--primary-text))] animate-pulse">
-        {t.courseDetail.loading}...
+      <div className="min-h-[60vh] flex items-center justify-center text-[rgb(var(--secondary-text))]">
+        <p role="status">{t.courseDetail.loading}…</p>
       </div>
     );
   }
 
+  const lessons: any[] = course.lessons ?? [];
+  const level = courseLevel(course.difficulty);
+  const moduleNames = [...new Set(lessons.map((lesson) => lesson.section).filter(Boolean))] as string[];
+  const courseXp = lessons.reduce(
+    (sum, lesson) =>
+      sum +
+      (lesson.exercises ?? [])
+        .filter((ex: CourseExercise) => ex.type !== "LIVE")
+        .reduce((acc: number, ex: CourseExercise) => acc + (ex.experience ?? 0), 0),
+    0,
+  );
+  const firstLesson = lessons[0];
+  const tryHref = firstLesson && !firstLesson.locked ? lessonPath(id, firstLesson.id) : null;
+  const tech = courseTech(course.title);
+
+  // Rediseño sin la estética "hacker" de antes (título con cursor "_",
+  // descripción en monoespaciada, códigos "L-01", "ACCESO RESTRINGIDO" aunque
+  // la lección 1 es abierta, la dificultad sin traducir y el ID interno).
   return (
-    <div className="min-h-screen pb-16 pt-6 md:pt-12 px-4 md:px-8 lg:px-12 bg-gradient-to-b from-[rgb(var(--background))] to-[rgb(var(--background)/0.4)]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12">
-        {/* columna principal */}
-        <div className="lg:col-span-8 space-y-8 md:space-y-10">
-          {/* Hero mejorado */}
-          <header className="relative overflow-hidden rounded-2xl border-4 border-[rgb(var(--primary)/0.3)] bg-gradient-to-br from-[rgb(var(--card))] to-[rgb(var(--card)/0.7)] p-5 sm:p-8 md:p-10 shadow-xl">
-            <div className="absolute -right-12 -top-12 opacity-10 text-[20rem] font-black leading-none text-[rgb(var(--primary))]">
-              {course.title.slice(0, 3)}
-            </div>
+    <div className="pb-20 pt-8">
+      {/* Portada del curso */}
+      <header className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div>
+          <Link
+            href="/courses"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]"
+          >
+            <ArrowLeft size={15} aria-hidden="true" /> {t("site.courseBack")}
+          </Link>
 
-            <div className="relative z-10">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[rgb(var(--primary)/0.1)] border-2 border-[rgb(var(--primary))] rounded-full text-sm font-mono font-bold uppercase tracking-wide">
-                  <Award size={16} />
-                  {course.difficulty || t("site.difficultyIntermediate")}
-                </span>
-                {streak > 0 && (
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[rgb(var(--cb-warning)/0.15)] border-2 border-[rgb(var(--cb-warning))] rounded-full text-sm font-mono font-bold uppercase tracking-wide text-[rgb(var(--warning-text))]">
-                    <Flame size={16} className="text-[rgb(var(--cb-warning))]" />
-                    {streak} {t(streak > 1 ? "site.streakDaysPlural" : "site.streakDaysSingular")}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black italic uppercase tracking-tighter text-[rgb(var(--primary-text))] leading-tight break-words">
-                {course.title}_
-              </h1>
-
-              <p className="mt-5 text-lg md:text-xl font-mono text-[rgb(var(--secondary-text))] max-w-3xl">
-                {course.description}
-              </p>
-
-              {course.prerequisites?.length > 0 && (
-                <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border-2 border-[rgb(var(--cb-warning))] bg-[rgb(var(--cb-warning)/0.1)] p-4">
-                  <Lock size={16} className="text-[rgb(var(--warning-text))]" />
-                  <span className="text-sm font-bold uppercase text-[rgb(var(--warning-text))]">
-                    {t("site.coursePrerequisitesTitle")}:
-                  </span>
-                  {course.prerequisites.map((prerequisite: { id: string; title: string | null }) => (
-                    <Link
-                      key={prerequisite.id}
-                      href={`/courses/${prerequisite.id}`}
-                      className="rounded-full border border-[rgb(var(--warning-text))] px-3 py-1 text-xs font-bold text-[rgb(var(--warning-text))] transition hover:opacity-80"
-                    >
-                      {prerequisite.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {isLoggedIn && path.total > 0 && (
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  {continueHref ? (
-                    <Link
-                      href={continueHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[rgb(var(--button))] px-6 py-3 text-sm font-black uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110"
-                    >
-                      <PlayCircle size={18} />
-                      {path.done > 0
-                        ? t("site.academyLesson.continueWhereLeft")
-                        : t("site.academyLesson.startCourse")}
-                      <ArrowRight size={16} />
-                    </Link>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 rounded-lg border-2 border-[rgb(var(--success)/0.5)] bg-[rgb(var(--success)/0.1)] px-5 py-2.5 text-sm font-black uppercase text-[rgb(var(--success-text))]">
-                      <CheckCircle2 size={18} />
-                      {t("site.courseCompletedTitle")}
-                    </span>
-                  )}
-                  <span className="text-sm font-mono text-[rgb(var(--secondary-text))]">
-                    {t("site.academyLesson.courseSteps", {
-                      done: path.done,
-                      total: path.total,
-                    })}
-                  </span>
-                </div>
-              )}
-
-              <ReferralCourseBanner courseId={id} />
-            </div>
-          </header>
-
-          <CourseLanguageNotice languages={course.languages} />
-
-          {/* Lista de lecciones – tarjetas más pulidas */}
-          {!course.lessons || course.lessons.length === 0 ? (
-            <EmptyState title={t.courseDetail.noLessons} />
-          ) : (
-          <div className="space-y-5">
-            {course.lessons?.map((lesson: any, index: number) => {
-              const isOpen = openLesson === lesson.id;
-              // Las lecciones seguidas con el mismo módulo van bajo un solo título.
-              const sectionStart =
-                Boolean(lesson.section) &&
-                lesson.section !== course.lessons[index - 1]?.section;
-              // El backend ya calcula esto (course.service.ts) contra la
-              // suscripción premium real del usuario — antes acá se
-              // re-derivaba solo mirando isLoggedIn, así que cualquier
-              // usuario logueado (sin importar si tenía premium) veía todo
-              // desbloqueado.
-              const isLocked = Boolean(lesson.locked);
-              const isProgressionLocked =
-                isLocked && lesson.lockedReason === "progression";
-              const gradable: CourseExercise[] = (lesson.exercises ?? []).filter(
-                (ex: CourseExercise) => ex.type !== "LIVE",
-              );
-              const theoryDone = Boolean(lesson.theoryCompleted);
-              const completedCount =
-                gradable.filter((ex) => ex.completed).length +
-                (theoryDone ? 1 : 0);
-              const totalInLesson = gradable.length + 1;
-              const lessonDone = isLoggedIn && completedCount === totalInLesson;
-
-              return (
-                <Fragment key={lesson.id}>
-                {sectionStart && (
-                  <h2 className="pt-6 first:pt-0 text-sm font-black uppercase tracking-widest text-[rgb(var(--primary-text))]">
-                    {lesson.section}
-                  </h2>
-                )}
-                <div
-                  className={`group rounded-xl overflow-hidden border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] transition-all duration-300 hover:border-[rgb(var(--primary)/0.6)] hover:shadow-xl hover:shadow-[rgb(var(--primary)/0.08)] ${
-                    isLocked ? "opacity-60 saturate-50" : ""
-                  }`}
-                  role="region"
-                  aria-labelledby={`lesson-${lesson.id}`}
-                >
-                  <button
-                    disabled={isLocked}
-                    onClick={() => setOpenLesson(isOpen ? null : lesson.id)}
-                    className="w-full flex items-center justify-between gap-3 p-4 sm:p-6 text-left transition disabled:cursor-not-allowed"
-                    aria-expanded={isOpen}
-                    aria-controls={`lesson-content-${lesson.id}`}
-                  >
-                    <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0">
-                      <div className="flex-shrink-0">
-                        {lessonDone ? (
-                          <span className="inline-flex h-11 w-[4.25rem] items-center justify-center rounded-lg border-2 border-[rgb(var(--success))] bg-[rgb(var(--success)/0.12)] text-[rgb(var(--success))]">
-                            <CheckCircle2 size={22} />
-                          </span>
-                        ) : (
-                          <span className="inline-block bg-[rgb(var(--code-background))] text-[rgb(var(--primary-text))] font-mono px-4 py-2 text-base border-2 border-[rgb(var(--primary))] rounded-lg font-bold">
-                            L-{String(lesson.order).padStart(2, "0")}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <h3
-                          id={`lesson-${lesson.id}`}
-                          className="text-lg sm:text-2xl font-black uppercase italic break-words group-hover:text-[rgb(var(--primary-text))] transition-colors"
-                        >
-                          {lesson.title || t.courseDetail.lessonFallback}
-                        </h3>
-
-                        {isLoggedIn && (
-                          <div className="mt-1.5 flex items-center gap-3 text-sm font-mono text-[rgb(var(--secondary-text))]">
-                            <span>
-                              {completedCount}/{totalInLesson} {t("site.completedMasculineSuffix")}
-                            </span>
-                            <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[rgb(var(--border))]">
-                              <span
-                                className="block h-full rounded-full bg-[rgb(var(--primary))]"
-                                style={{
-                                  width: `${Math.round((completedCount / totalInLesson) * 100)}%`,
-                                }}
-                              />
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {isLocked ? (
-                      <Lock size={28} className="text-[rgb(var(--disabled))]" />
-                    ) : (
-                      <ChevronDown
-                        size={28}
-                        className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                      />
-                    )}
-                  </button>
-
-                  {isLocked && (
-                    isProgressionLocked ? (
-                      <div className="flex items-center justify-center gap-2 border-t-2 border-[rgb(var(--border))] bg-[rgb(var(--primary)/0.06)] px-6 py-3 text-xs font-black uppercase text-[rgb(var(--secondary-text))]">
-                        <Lock size={14} />
-                        {t("site.academyLesson.lockedProgressionTitle")}
-                      </div>
-                    ) : (
-                      <Link
-                        href="/premium"
-                        className="flex items-center justify-center gap-2 border-t-2 border-[rgb(var(--border))] bg-[rgb(var(--primary)/0.08)] px-6 py-3 text-xs font-black uppercase text-[rgb(var(--primary-text))] transition hover:bg-[rgb(var(--primary)/0.15)]"
-                      >
-                        <Lock size={14} />
-                        {t("site.premiumTitle")}
-                      </Link>
-                    )
-                  )}
-
-                  <AnimatePresence>
-                    {isOpen && !isLocked && (
-                      <motion.div
-                        id={`lesson-content-${lesson.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="border-t-2 border-[rgb(var(--border))] bg-[rgb(var(--code-background)/0.6)]"
-                      >
-                        <div className="p-4 sm:p-6 md:p-8 space-y-5">
-                          {lesson.description && (
-                            <p className="text-base font-mono italic text-[rgb(var(--secondary-text))] border-l-4 border-[rgb(var(--primary)/0.4)] pl-5 py-1">
-                              {lesson.description}
-                            </p>
-                          )}
-
-                          <ol className="space-y-3">
-                            <li>
-                              <Link
-                                href={lessonPath(id, lesson.id)}
-                                className={`flex items-center gap-3 sm:gap-4 rounded-lg border-2 p-3 sm:p-4 transition-all duration-200 ${
-                                  theoryDone
-                                    ? "border-[rgb(var(--success)/0.5)] bg-[rgb(var(--success)/0.08)]"
-                                    : "border-[rgb(var(--primary))] bg-[rgb(var(--primary)/0.08)] hover:bg-[rgb(var(--primary)/0.14)]"
-                                }`}
-                              >
-                                {theoryDone ? (
-                                  <CheckCircle2 size={22} className="shrink-0 text-[rgb(var(--success))]" />
-                                ) : (
-                                  <BookOpen size={22} className="shrink-0 text-[rgb(var(--primary))]" />
-                                )}
-                                <span className="min-w-0 flex-1">
-                                  <span className="block text-[0.65rem] font-black uppercase tracking-wide text-[rgb(var(--secondary-text))]">
-                                    {t("site.academyLesson.stepTheory")}
-                                  </span>
-                                  <span className="block truncate font-mono font-semibold text-base">
-                                    {theoryDone
-                                      ? t("site.academyLesson.reviewTheory")
-                                      : t("courseDetail.startLesson")}
-                                  </span>
-                                </span>
-                                <ArrowRight size={16} className="shrink-0" />
-                              </Link>
-                            </li>
-
-                            {lesson.exercises?.map((ex: CourseExercise) => {
-                              const completed = Boolean(ex.completed);
-                              const exLocked = !completed && Boolean(ex.locked);
-                              const row = (
-                                <>
-                                  {completed ? (
-                                    <CheckCircle2 size={22} className="shrink-0 text-[rgb(var(--success))]" />
-                                  ) : exLocked ? (
-                                    <Lock size={20} className="shrink-0 text-[rgb(var(--disabled))]" />
-                                  ) : (
-                                    <PlayCircle size={22} className="shrink-0 text-[rgb(var(--primary))]" />
-                                  )}
-                                  <span className="min-w-0 flex-1 truncate font-mono font-semibold text-base">
-                                    {ex.title}
-                                  </span>
-                                  <span className="shrink-0 text-xs sm:text-sm font-mono text-[rgb(var(--secondary-text))]">
-                                    {completed ? t.courseDetail.xpClaimed : `+${ex.experience} XP`}
-                                  </span>
-                                </>
-                              );
-                              return (
-                                <li key={ex.id}>
-                                  {exLocked ? (
-                                    <div
-                                      aria-disabled
-                                      title={t("site.academyLesson.stepLockedHint")}
-                                      className="flex items-center gap-3 sm:gap-4 rounded-lg border-2 border-dashed border-[rgb(var(--border))] p-3 sm:p-4 text-[rgb(var(--disabled))] cursor-not-allowed"
-                                    >
-                                      {row}
-                                    </div>
-                                  ) : (
-                                    <Link
-                                      href={exercisePath(ex.id, ex.type)}
-                                      className={`flex items-center gap-3 sm:gap-4 rounded-lg border-2 p-3 sm:p-4 transition-all duration-200 ${
-                                        completed
-                                          ? "border-[rgb(var(--success)/0.5)] bg-[rgb(var(--success)/0.08)]"
-                                          : "border-[rgb(var(--border))] hover:border-[rgb(var(--primary))] hover:bg-[rgb(var(--card)/0.5)]"
-                                      }`}
-                                    >
-                                      {row}
-                                    </Link>
-                                  )}
-                                </li>
-                              );
-                            })}
-                          </ol>
-
-                          <div className="space-y-3">
-                            {(!lesson.exercises ||
-                              lesson.exercises.length === 0) && (
-                              <p className="text-center py-8 text-[rgb(var(--disabled))] font-mono italic text-sm uppercase tracking-wide">
-                                {t.courseDetail.exercisesEmpty}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-                </Fragment>
-              );
-            })}
-          </div>
-          )}
-
-          <CourseReviews courseId={id} />
-          <CourseProjectSection courseId={id} />
-        </div>
-
-        {/* Sidebar – más compacto y profesional */}
-        <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-8 self-start">
-          {/* Card de estado / login */}
-          <div className="rounded-xl border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6 shadow-lg">
-            {!isLoggedIn ? (
-              <div className="text-center space-y-6 py-4">
-                <div className="mx-auto w-16 h-16 rounded-full bg-[rgb(var(--primary)/0.1)] flex items-center justify-center border-2 border-[rgb(var(--primary)/0.4)]">
-                  <User size={32} className="text-[rgb(var(--primary))]" />
-                </div>
-
-                <div>
-                  <h4 className="font-black uppercase italic text-2xl mb-2 text-[rgb(var(--primary-text))]">
-                    {t.courseDetail.sidebar.restrictedAccess}
-                  </h4>
-                  <p className="text-sm font-mono text-[rgb(var(--secondary-text))] mb-5">
-                    {t("site.loginToUnlockContent")}
-                  </p>
-
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[rgb(var(--button))] text-[rgb(var(--button-text))] font-bold uppercase tracking-wide rounded-lg hover:bg-[rgb(var(--button)/0.9)] transition"
-                  >
-                    {t("site.loginAction")} <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-7">
-                {/* Nivel / Streak */}
-                <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[rgb(var(--primary))] to-[rgb(var(--primary)/0.6)] flex items-center justify-center shadow-md">
-                    <AppIcon slot="ICON_XP" size={28} className="text-black" fallback={<Zap size={28} className="text-black" />} />
-                  </div>
-                  <div>
-                    <h4 className="font-black uppercase italic text-xl">
-                      {t.courseDetail.sidebar.statusActive}
-                    </h4>
-                    <p className="font-mono text-sm text-[rgb(var(--secondary-text))]">
-                      {t("site.approximateLevelPrefix", { level: userLevel })}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Progress bar animada */}
-                <div>
-                  <div className="flex justify-between text-xs font-mono uppercase mb-2">
-                    <span>{t.courseDetail.sidebar.progress}</span>
-                    <span className="font-bold">{progressPercent}%</span>
-                  </div>
-
-                  <div className="h-5 bg-[rgb(var(--progress-background))] rounded-full border-2 border-[rgb(var(--border))] overflow-hidden">
-                    <motion.div
-                      className="h-full bg-gradient-to-r from-[rgb(var(--primary))] to-[rgb(var(--primary)/0.7)] rounded-r-full"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${progressPercent}%` }}
-                      transition={{ duration: 1.2, ease: "easeOut" }}
-                    />
-                  </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-[rgb(var(--background))] border-2 border-[rgb(var(--border))] rounded-lg p-4 text-center">
-                    <Trophy
-                      size={20}
-                      className="mx-auto mb-2 text-[rgb(var(--primary))]"
-                    />
-                    <div className="text-2xl font-black">
-                      {path.exercisesDone}
-                    </div>
-                    <div className="text-xs uppercase font-mono text-[rgb(var(--secondary-text))] mt-1">
-                      {t.courseDetail.sidebar.exercises}
-                    </div>
-                  </div>
-
-                  <div className="bg-[rgb(var(--background))] border-2 border-[rgb(var(--border))] rounded-lg p-4 text-center">
-                    <AppIcon slot="ICON_XP" size={20} className="mx-auto mb-2 text-[rgb(var(--primary))]" fallback={<Zap size={20} className="mx-auto mb-2 text-[rgb(var(--primary))]" />} />
-                    <div className="text-2xl font-black">
-                      {userXP.toLocaleString()}
-                    </div>
-                    <div className="text-xs uppercase font-mono text-[rgb(var(--secondary-text))] mt-1">
-                      {t.courseDetail.sidebar.xp}
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-[rgb(var(--text)/0.08)] px-2.5 py-1 text-xs font-bold">{TECH_LABEL[tech]}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[rgb(var(--text)/0.08)] px-2.5 py-1 text-xs font-bold">
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${LEVEL_DOT[level]}`} />
+              {t(LEVEL_LABEL_KEY[level])}
+            </span>
+            {streak > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[rgb(var(--cb-warning)/0.14)] px-2.5 py-1 text-xs font-bold text-[rgb(var(--warning-text))]">
+                <Flame size={13} aria-hidden="true" />
+                {streak} {t(streak > 1 ? "site.streakDaysPlural" : "site.streakDaysSingular")}
+              </span>
             )}
           </div>
+
+          <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl [font-family:var(--font-home-display),system-ui,sans-serif]">
+            {course.title}
+          </h1>
+
+          {course.description && (
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[rgb(var(--text)/0.8)]">{course.description}</p>
+          )}
+
+          <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-[rgb(var(--secondary-text))]">
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen size={16} aria-hidden="true" /> {t("site.courseLessonsCount", { count: lessons.length })}
+            </span>
+            {moduleNames.length > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <Layers size={16} aria-hidden="true" /> {t("site.courseModulesCount", { count: moduleNames.length })}
+              </span>
+            )}
+            {courseXp > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} aria-hidden="true" />} />
+                {t("site.courseXpTotal", { xp: courseXp })}
+              </span>
+            )}
+          </p>
+
+          {course.prerequisites?.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-semibold text-[rgb(var(--warning-text))]">{t("site.coursePrerequisitesTitle")}:</span>
+              {course.prerequisites.map((prerequisite: { id: string; title: string | null }) => (
+                <Link
+                  key={prerequisite.id}
+                  href={`/courses/${prerequisite.id}`}
+                  className="rounded-full border border-[rgb(var(--border))] px-3 py-1 text-xs font-bold hover:border-[rgb(var(--text)/0.5)]"
+                >
+                  {prerequisite.title}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {isLoggedIn && path.total > 0 ? (
+              continueHref ? (
+                <Link href={continueHref} className={PRIMARY_BTN}>
+                  {path.done > 0 ? t("site.academyLesson.continueWhereLeft") : t("site.academyLesson.startCourse")}
+                </Link>
+              ) : (
+                <span className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[rgb(var(--success)/0.12)] px-6 font-bold text-[rgb(var(--success-text))]">
+                  <CheckCircle2 size={18} aria-hidden="true" /> {t("site.courseCompletedTitle")}
+                </span>
+              )
+            ) : (
+              tryHref && (
+                <Link href={tryHref} className={PRIMARY_BTN}>
+                  {t("site.courseTryFirst")}
+                </Link>
+              )
+            )}
+            {isLoggedIn && path.total > 0 && (
+              <span className="text-sm text-[rgb(var(--secondary-text))]">
+                {t("site.courseStepsDone", { done: path.done, total: path.total })}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-6">
+            <ReferralCourseBanner courseId={id} />
+          </div>
+        </div>
+
+        <div className="relative aspect-video overflow-hidden rounded-3xl bg-black ring-1 ring-[rgb(var(--border)/0.7)]">
+          <CourseCover title={course.title} imageUrl={course.imageUrl} large />
+        </div>
+      </header>
+
+      <div className="mt-6">
+        <CourseLanguageNotice languages={course.languages} />
+      </div>
+
+      <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 xl:gap-14">
+        {/* Temario */}
+        <section className="lg:col-span-8" aria-labelledby="course-syllabus">
+          <h2
+            id="course-syllabus"
+            className="text-4xl leading-none [font-family:var(--font-home-impact),system-ui,sans-serif] font-black uppercase italic"
+          >
+            {t("site.courseSyllabus")}
+          </h2>
+
+          {lessons.length === 0 ? (
+            <div className="mt-8">
+              <EmptyState title={t.courseDetail.noLessons} />
+            </div>
+          ) : (
+            <ol className="mt-8">
+              {lessons.map((lesson: any, index: number) => {
+                const isOpen = openLesson === lesson.id;
+                // Las lecciones seguidas con el mismo módulo van bajo un solo título.
+                const sectionStart = Boolean(lesson.section) && lesson.section !== lessons[index - 1]?.section;
+                // El backend ya calcula el candado (course.service.ts) contra
+                // la suscripción real del usuario.
+                const isLocked = Boolean(lesson.locked);
+                const isProgressionLocked = isLocked && lesson.lockedReason === "progression";
+                const gradable: CourseExercise[] = (lesson.exercises ?? []).filter(
+                  (ex: CourseExercise) => ex.type !== "LIVE",
+                );
+                const lessonXp = gradable.reduce((acc, ex) => acc + (ex.experience ?? 0), 0);
+                const theoryDone = Boolean(lesson.theoryCompleted);
+                const completedCount = gradable.filter((ex) => ex.completed).length + (theoryDone ? 1 : 0);
+                const totalInLesson = gradable.length + 1;
+                const lessonDone = isLoggedIn && completedCount === totalInLesson;
+                const isCurrent = path.next?.lessonId === lesson.id;
+                const isLast = index === lessons.length - 1;
+
+                return (
+                  <Fragment key={lesson.id}>
+                    {sectionStart && (
+                      <li className={`list-none ${index === 0 ? "" : "pt-8"} pb-4`}>
+                        <p className="text-xs uppercase tracking-[0.1em] text-[rgb(var(--primary))] [font-family:var(--font-home-pixel),ui-monospace,monospace]">
+                          {t("site.courseModuleLabel", { n: moduleNames.indexOf(lesson.section) + 1 })}
+                        </p>
+                        <h3 className="mt-1 text-xl font-bold tracking-tight">{lesson.section}</h3>
+                      </li>
+                    )}
+                    <li className="relative grid grid-cols-[2.5rem_1fr] gap-4">
+                      {/* Línea del recorrido + nodo de la lección */}
+                      {!isLast && (
+                        <span aria-hidden="true" className="absolute left-[1.2rem] top-11 bottom-0 w-px bg-[rgb(var(--border))]" />
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className={`pixel-corners relative z-10 mt-3 flex h-10 w-10 items-center justify-center text-sm font-bold [font-family:var(--font-home-pixel),ui-monospace,monospace] ${
+                          lessonDone
+                            ? "bg-[rgb(var(--success)/0.15)] text-[rgb(var(--success-text))]"
+                            : isLocked
+                              ? "bg-[rgb(var(--card))] text-[rgb(var(--disabled))] ring-1 ring-[rgb(var(--border))]"
+                              : isCurrent
+                                ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                                : "bg-[rgb(var(--card))] text-[rgb(var(--text))] ring-1 ring-[rgb(var(--border))]"
+                        }`}
+                      >
+                        {lessonDone ? <Check size={18} /> : isLocked ? <Lock size={15} /> : lesson.order}
+                      </span>
+
+                      <div className={`mb-3 rounded-2xl ${isOpen ? "bg-[rgb(var(--card))] ring-1 ring-[rgb(var(--border)/0.7)]" : ""}`}>
+                        <button
+                          disabled={isLocked}
+                          onClick={() => setOpenLesson(isOpen ? null : lesson.id)}
+                          className={`flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-colors disabled:cursor-not-allowed ${
+                            isOpen ? "" : "hover:bg-[rgb(var(--text)/0.04)]"
+                          }`}
+                          aria-expanded={isOpen}
+                          aria-controls={`lesson-content-${lesson.id}`}
+                          title={isLocked && isProgressionLocked ? t("site.courseLockedHint") : undefined}
+                        >
+                          <span className="min-w-0">
+                            <span
+                              id={`lesson-${lesson.id}`}
+                              className={`block text-lg font-semibold leading-snug ${isLocked ? "text-[rgb(var(--secondary-text))]" : ""}`}
+                            >
+                              {lesson.title || t.courseDetail.lessonFallback}
+                            </span>
+                            <span className="mt-0.5 block text-sm text-[rgb(var(--secondary-text))]">
+                              {isLoggedIn && !isLocked
+                                ? t("site.courseStepsDone", { done: completedCount, total: totalInLesson })
+                                : [
+                                    gradable.length > 0 ? t("site.courseExercisesCount", { count: gradable.length }) : null,
+                                    lessonXp > 0 ? `${lessonXp} XP` : null,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" · ")}
+                              {isLocked && isProgressionLocked && (
+                                <span className="sr-only"> · {t("site.courseLockedHint")}</span>
+                              )}
+                            </span>
+                          </span>
+                          {!isLocked && (
+                            <ChevronDown
+                              size={20}
+                              aria-hidden="true"
+                              className={`shrink-0 text-[rgb(var(--secondary-text))] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                            />
+                          )}
+                        </button>
+
+                        {isLocked && !isProgressionLocked && (
+                          <Link
+                            href="/premium"
+                            className="mx-4 mb-3 inline-flex items-center gap-1.5 text-sm font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4"
+                          >
+                            <Crown size={14} aria-hidden="true" /> {t("site.premiumTitle")}
+                          </Link>
+                        )}
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && !isLocked && (
+                            <motion.div
+                              id={`lesson-content-${lesson.id}`}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.25, ease: "easeOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-4 px-4 pb-4">
+                                {lesson.description && (
+                                  <p className="leading-relaxed text-[rgb(var(--text)/0.75)]">{lesson.description}</p>
+                                )}
+                                <ul className="divide-y divide-[rgb(var(--border)/0.6)] overflow-hidden rounded-xl border border-[rgb(var(--border)/0.7)]">
+                                  <li>
+                                    <Link href={lessonPath(id, lesson.id)} className={STEP_ROW}>
+                                      {theoryDone ? (
+                                        <CheckCircle2 size={19} className="shrink-0 text-[rgb(var(--success))]" aria-hidden="true" />
+                                      ) : (
+                                        <BookOpen size={19} className="shrink-0 text-[rgb(var(--text))]" aria-hidden="true" />
+                                      )}
+                                      <span className="min-w-0 flex-1 truncate font-semibold">
+                                        {theoryDone ? t("site.academyLesson.reviewTheory") : t("courseDetail.startLesson")}
+                                      </span>
+                                      <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+                                        {t("site.academyLesson.stepTheory")}
+                                      </span>
+                                    </Link>
+                                  </li>
+                                  {lesson.exercises?.map((ex: CourseExercise) => {
+                                    const completed = Boolean(ex.completed);
+                                    const exLocked = !completed && Boolean(ex.locked);
+                                    const row = (
+                                      <>
+                                        {completed ? (
+                                          <CheckCircle2 size={19} className="shrink-0 text-[rgb(var(--success))]" aria-hidden="true" />
+                                        ) : exLocked ? (
+                                          <Lock size={17} className="shrink-0" aria-hidden="true" />
+                                        ) : (
+                                          <PlayCircle size={19} className="shrink-0 text-[rgb(var(--text))]" aria-hidden="true" />
+                                        )}
+                                        <span className="min-w-0 flex-1 truncate font-semibold">{ex.title}</span>
+                                        <span className="shrink-0 text-sm text-[rgb(var(--secondary-text))]">
+                                          {completed ? t.courseDetail.xpClaimed : `+${ex.experience} XP`}
+                                        </span>
+                                      </>
+                                    );
+                                    return (
+                                      <li key={ex.id}>
+                                        {exLocked ? (
+                                          <div
+                                            aria-disabled
+                                            title={t("site.academyLesson.stepLockedHint")}
+                                            className={`${STEP_ROW} cursor-not-allowed text-[rgb(var(--disabled))] hover:bg-transparent`}
+                                          >
+                                            {row}
+                                          </div>
+                                        ) : (
+                                          <Link href={exercisePath(ex.id, ex.type)} className={STEP_ROW}>
+                                            {row}
+                                          </Link>
+                                        )}
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                                {(!lesson.exercises || lesson.exercises.length === 0) && (
+                                  <p className="py-4 text-center text-sm text-[rgb(var(--secondary-text))]">
+                                    {t.courseDetail.exercisesEmpty}
+                                  </p>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </li>
+                  </Fragment>
+                );
+              })}
+            </ol>
+          )}
+
+          <div className="mt-14 space-y-12">
+            <CourseReviews courseId={id} />
+            <CourseProjectSection courseId={id} />
+          </div>
+        </section>
+
+        {/* Columna lateral */}
+        <aside className="space-y-5 self-start lg:sticky lg:top-28 lg:col-span-4">
+          {!isLoggedIn ? (
+            <div className="rounded-2xl bg-[rgb(var(--card))] p-6 ring-1 ring-[rgb(var(--border)/0.7)]">
+              <div className="flex items-center gap-3">
+                {/* Buddy: el mismo robot de los cursos y del logo. */}
+                <Image src="/robot-head.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                <h2 className="text-xl font-bold tracking-tight">{t("site.courseGuestTitle")}</h2>
+              </div>
+              <p className="mt-2 leading-relaxed text-[rgb(var(--secondary-text))]">{t("site.courseGuestText")}</p>
+              <div className="mt-5 flex flex-col gap-2.5">
+                {tryHref && (
+                  <Link href={tryHref} className={`${PRIMARY_BTN} w-full`}>
+                    {t("site.courseTryFirst")}
+                  </Link>
+                )}
+                <Link
+                  href={`/register?redirect=${encodeURIComponent(`/courses/${id}`)}`}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[rgb(var(--border))] px-5 font-bold transition-colors hover:border-[rgb(var(--text)/0.5)]"
+                >
+                  {t("site.courseCreateAccount")}
+                </Link>
+                <Link
+                  href={`/login?redirect=${encodeURIComponent(`/courses/${id}`)}`}
+                  className="text-center text-sm font-semibold text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]"
+                >
+                  {t("site.courseHaveAccount")}
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-[rgb(var(--card))] p-6 ring-1 ring-[rgb(var(--border)/0.7)]">
+              <div className="flex items-baseline justify-between">
+                <h2 className="text-xl font-bold tracking-tight">{t("site.courseYourProgress")}</h2>
+                <span className="text-sm font-semibold text-[rgb(var(--secondary-text))]">
+                  {t("site.courseLevelYou", { level: userLevel })}
+                </span>
+              </div>
+              <div className="mt-5 flex items-end justify-between">
+                <span className="text-5xl leading-none [font-family:var(--font-home-impact),system-ui,sans-serif] font-black italic">
+                  {progressPercent}%
+                </span>
+                <span className="text-sm text-[rgb(var(--secondary-text))]">
+                  {t("site.courseStepsDone", { done: path.done, total: path.total })}
+                </span>
+              </div>
+              <div
+                className="mt-3 h-2.5 overflow-hidden rounded-full bg-[rgb(var(--progress-background))]"
+                role="progressbar"
+                aria-valuenow={progressPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={t("site.courseYourProgress")}
+              >
+                <motion.div
+                  className="h-full rounded-full bg-[rgb(var(--primary))]"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                />
+              </div>
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[rgb(var(--border)/0.6)] pt-5">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+                    {t("site.courseExercisesDone")}
+                  </dt>
+                  <dd className="mt-1 text-2xl font-bold">{path.exercisesDone}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+                    {t("site.courseXpEarned")}
+                  </dt>
+                  <dd className="mt-1 text-2xl font-bold">{userXP.toLocaleString()}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
 
           {isLoggedIn && certificateStatus && (
             <CertificatePanel
@@ -636,37 +640,34 @@ export default function CourseDetailPage() {
             />
           )}
 
-          {/* Resumen del curso */}
-          <div className="rounded-xl border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6 shadow-lg">
-            <h4 className="font-black uppercase italic text-xl flex items-center gap-3 mb-5 text-[rgb(var(--primary-text))]">
-              <BookOpen size={22} /> {t.courseDetail.summary.title}
-            </h4>
-
-            <dl className="space-y-3 font-mono text-sm">
-              <div className="flex justify-between">
-                <dt className="text-[rgb(var(--secondary-text))]">
-                  {t.courseDetail.summary.totalLessons}
-                </dt>
-                <dd className="font-bold">{course.lessons?.length || 0}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-[rgb(var(--secondary-text))]">
-                  {t.courseDetail.summary.difficulty}
-                </dt>
-                <dd className="font-bold">{course.difficulty}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-[rgb(var(--secondary-text))]">
-                  {t.courseDetail.summary.id}
-                </dt>
-                <dd className="font-mono font-bold">
-                  {course.id.slice(0, 8).toUpperCase()}
-                </dd>
-              </div>
+          <div className="rounded-2xl p-6 ring-1 ring-[rgb(var(--border)/0.7)]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[rgb(var(--secondary-text))]">
+              {t.courseDetail.summary.title}
+            </h2>
+            <dl className="mt-4 space-y-3 text-sm">
+              <SummaryRow label={t("site.courseSummaryLessons")} value={lessons.length} />
+              {moduleNames.length > 0 && <SummaryRow label={t("site.courseSummaryModules")} value={moduleNames.length} />}
+              <SummaryRow label={t("site.courseLevelLabel")} value={t(LEVEL_LABEL_KEY[level])} />
+              {courseXp > 0 && <SummaryRow label={t("site.courseSummaryXp")} value={courseXp} />}
             </dl>
           </div>
         </aside>
       </div>
+    </div>
+  );
+}
+
+const PRIMARY_BTN =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))]";
+const STEP_ROW =
+  "flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[rgb(var(--text)/0.04)]";
+const LEVEL_DOT = { EASY: "bg-emerald-400", MEDIUM: "bg-amber-400", HARD: "bg-rose-400" } as const;
+
+function SummaryRow({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex justify-between gap-4">
+      <dt className="text-[rgb(var(--secondary-text))]">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
     </div>
   );
 }
@@ -685,16 +686,20 @@ function CertificatePanel({
   onIssue: () => void;
 }) {
   const t = useTranslation();
-  const baseClass =
-    "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-black uppercase text-sm transition";
+  const card = "rounded-2xl bg-[rgb(var(--card))] p-6 ring-1 ring-[rgb(var(--border)/0.7)]";
+  const title = "flex items-center gap-2.5 text-lg font-bold tracking-tight";
+  const primary =
+    "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60";
+  const secondary =
+    "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[rgb(var(--border))] px-5 font-bold transition-colors hover:border-[rgb(var(--text)/0.5)]";
 
   if (!status.completed) {
     return (
-      <div className="rounded-xl border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6 shadow-lg">
-        <h4 className="font-black uppercase italic text-xl flex items-center gap-3 mb-3 text-[rgb(var(--primary))]">
-          <FileCheck2 size={22} /> {t("site.certificateHeading")}
-        </h4>
-        <p className="font-mono text-sm text-[rgb(var(--secondary-text))]">
+      <div className={card}>
+        <h2 className={title}>
+          <FileCheck2 size={20} aria-hidden="true" /> {t("site.certificateHeading")}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[rgb(var(--secondary-text))]">
           {t("site.completeCourseUnlockCertificateHint")}
         </p>
       </div>
@@ -703,22 +708,16 @@ function CertificatePanel({
 
   if (status.hasCertificate && status.certificateId) {
     return (
-      <div className="rounded-xl border-4 border-[rgb(var(--primary)/0.5)] bg-[rgb(var(--primary)/0.1)] p-6 shadow-lg">
-        <h4 className="font-black uppercase italic text-xl flex items-center gap-3 mb-3 text-[rgb(var(--primary-text))]">
-          <Trophy size={22} /> {t("site.certificateIssuedTitle")}
-        </h4>
-        <div className="space-y-3">
-          <Link
-            href={`/certificates/${status.certificateId}`}
-            className={`${baseClass} bg-[rgb(var(--button))] text-[rgb(var(--button-text))]`}
-          >
-            {t("site.viewCertificateLink")} <ExternalLink size={16} />
+      <div className={card}>
+        <h2 className={title}>
+          <Trophy size={20} aria-hidden="true" className="text-[rgb(var(--primary))]" /> {t("site.certificateIssuedTitle")}
+        </h2>
+        <div className="mt-4 space-y-2.5">
+          <Link href={`/certificates/${status.certificateId}`} className={primary}>
+            {t("site.viewCertificateLink")} <ExternalLink size={16} aria-hidden="true" />
           </Link>
-          <Link
-            href={`/certificates/${status.certificateId}?print=1`}
-            className={`${baseClass} border-2 border-[rgb(var(--primary))] text-[rgb(var(--primary-text))]`}
-          >
-            {t("site.downloadPdf")} <Download size={16} />
+          <Link href={`/certificates/${status.certificateId}?print=1`} className={secondary}>
+            {t("site.downloadPdf")} <Download size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -727,15 +726,11 @@ function CertificatePanel({
 
   if (status.eligible) {
     return (
-      <div className="rounded-xl border-4 border-[rgb(var(--primary)/0.5)] bg-[rgb(var(--card))] p-6 shadow-lg">
-        <h4 className="font-black uppercase italic text-xl flex items-center gap-3 mb-3 text-[rgb(var(--primary-text))]">
-          <Award size={22} /> {t("site.certificateAvailableTitle")}
-        </h4>
-        <button
-          onClick={onIssue}
-          disabled={issuing}
-          className={`${baseClass} bg-[rgb(var(--button))] text-[rgb(var(--button-text))] disabled:opacity-60`}
-        >
+      <div className={card}>
+        <h2 className={title}>
+          <Award size={20} aria-hidden="true" className="text-[rgb(var(--primary))]" /> {t("site.certificateAvailableTitle")}
+        </h2>
+        <button onClick={onIssue} disabled={issuing} className={`${primary} mt-4`}>
           {issuing ? t("site.generatingEllipsis") : t("site.generateCertificateButton")}
         </button>
         {error && <p className="mt-3 text-sm text-[rgb(var(--error-text))]">{error}</p>}
@@ -744,25 +739,17 @@ function CertificatePanel({
   }
 
   return (
-    <div className="rounded-xl border-4 border-[rgb(var(--primary)/0.35)] bg-[rgb(var(--card))] p-6 shadow-lg">
-      <h4 className="font-black uppercase italic text-xl mb-2 text-[rgb(var(--primary-text))]">
-        {t("site.courseCompletedTitle")}
-      </h4>
-      <p className="font-mono text-sm text-[rgb(var(--secondary-text))] mb-5">
+    <div className={card}>
+      <h2 className={title}>{t("site.courseCompletedTitle")}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-[rgb(var(--secondary-text))]">
         {t("site.getVerifiableCertificateHint")}
       </p>
-      <div className="space-y-3">
-        <Link
-          href={`/certificates/buy/${courseId}`}
-          className={`${baseClass} bg-[rgb(var(--button))] text-[rgb(var(--button-text))]`}
-        >
+      <div className="mt-4 space-y-2.5">
+        <Link href={`/certificates/buy/${courseId}`} className={primary}>
           {t("site.buyCertificateTitle")}
         </Link>
-        <Link
-          href="/premium"
-          className={`${baseClass} border-2 border-[rgb(var(--primary))] text-[rgb(var(--primary-text))]`}
-        >
-          {t("site.getPremiumLink")} <Crown size={16} />
+        <Link href="/premium" className={secondary}>
+          {t("site.getPremiumLink")} <Crown size={16} aria-hidden="true" />
         </Link>
       </div>
     </div>

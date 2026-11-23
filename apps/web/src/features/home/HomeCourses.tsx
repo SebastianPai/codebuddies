@@ -15,7 +15,7 @@ import {
   type CourseTech,
   type HomeCourse,
 } from "./course-meta";
-import { CONTAINER, DISPLAY, Eyebrow, Reveal, SectionTitle } from "./ui";
+import { CONTAINER, DISPLAY, Reveal, SectionTitle } from "./ui";
 
 // Portada de respaldo para cursos sin imagen: colores de la tecnología y una
 // línea de código del lenguaje (decorativa, no se presenta como dato).
@@ -83,7 +83,7 @@ function CourseMeta({ course, compact = false }: { course: HomeCourse; compact?:
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[rgb(var(--secondary-text))]">
-      <span className="rounded-md bg-[rgb(var(--primary)/0.14)] px-2 py-0.5 text-xs font-bold text-[rgb(var(--primary))]">
+      <span className="rounded-md bg-[rgb(var(--text)/0.08)] px-2 py-0.5 text-xs font-bold text-[rgb(var(--text))]">
         {TECH_LABEL[tech]}
       </span>
       <span className="text-xs font-semibold uppercase tracking-wider">{t(LEVEL_LABEL_KEY[courseLevel(course.difficulty)])}</span>
@@ -108,7 +108,7 @@ function FeaturedCourse({ course }: { course: HomeCourse }) {
       <div className="flex flex-1 flex-col p-6 sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[rgb(var(--secondary-text))]">{t("home.courses.featured")}</p>
         <h3 className={`${DISPLAY} mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl`}>
-          <Link href={`/courses/${course.id}`} className="hover:text-[rgb(var(--primary))] focus-visible:text-[rgb(var(--primary))]">
+          <Link href={`/courses/${course.id}`} className="decoration-[rgb(var(--text)/0.4)] underline-offset-4 hover:underline focus-visible:underline">
             {course.title}
           </Link>
         </h3>
@@ -121,7 +121,7 @@ function FeaturedCourse({ course }: { course: HomeCourse }) {
         <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-7">
           <Link
             href={`/courses/${course.id}`}
-            className="inline-flex items-center gap-2 font-bold text-[rgb(var(--primary))] hover:gap-3 transition-[gap]"
+            className="inline-flex items-center gap-2 font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4 hover:decoration-[rgb(var(--text))]"
           >
             {t("home.courses.view")} <ArrowRight size={18} aria-hidden="true" />
           </Link>
@@ -151,7 +151,7 @@ function CourseRow({ course }: { course: HomeCourse }) {
       </Link>
       <div className="min-w-0">
         <h3 className={`${DISPLAY} text-lg font-bold leading-snug tracking-tight sm:text-xl`}>
-          <Link href={`/courses/${course.id}`} className="hover:text-[rgb(var(--primary))] focus-visible:text-[rgb(var(--primary))]">
+          <Link href={`/courses/${course.id}`} className="decoration-[rgb(var(--text)/0.4)] underline-offset-4 hover:underline focus-visible:underline">
             {course.title}
           </Link>
         </h3>
@@ -162,7 +162,7 @@ function CourseRow({ course }: { course: HomeCourse }) {
           <CourseMeta course={course} compact />
         </div>
         {tryHref && (
-          <Link href={tryHref} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[rgb(var(--primary))]">
+          <Link href={tryHref} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4 hover:decoration-[rgb(var(--text))]">
             {t("home.courses.tryFirst")} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         )}
@@ -180,7 +180,6 @@ export function HomeCourses({ courses }: { courses: HomeCourse[] }) {
       <div className={CONTAINER}>
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <Eyebrow>{t("home.courses.eyebrow")}</Eyebrow>
             <SectionTitle>{t("home.courses.title")}</SectionTitle>
             <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--secondary-text))]">{t("home.courses.text")}</p>
           </div>
@@ -208,7 +207,7 @@ export function HomeCourses({ courses }: { courses: HomeCourse[] }) {
         ) : (
           <div className="mt-12 rounded-3xl border border-dashed border-[rgb(var(--border))] p-10 text-center">
             <p className="text-[rgb(var(--secondary-text))]">{t("home.courses.empty")}</p>
-            <Link href="/courses" className="mt-4 inline-flex items-center gap-2 font-bold text-[rgb(var(--primary))]">
+            <Link href="/courses" className="mt-4 inline-flex items-center gap-2 font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4 hover:decoration-[rgb(var(--text))]">
               {t("home.courses.emptyCta")} <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>

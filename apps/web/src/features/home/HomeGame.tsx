@@ -1,17 +1,11 @@
 "use client";
 
-import { Blocks, Shirt, Store, Users } from "lucide-react";
 import { getGameUrl } from "@/config/env";
 import { useTranslation } from "@/i18n/useTranslation";
 import { LoopVideo } from "./LoopVideo";
-import { CONTAINER, DISPLAY, PIXEL, PrimaryButton, Reveal } from "./ui";
+import { CONTAINER, IMPACT, PIXEL, PrimaryButton, Reveal, withAccent } from "./ui";
 
-const FEATURES = [
-  { key: "build", icon: Blocks },
-  { key: "avatar", icon: Shirt },
-  { key: "rooms", icon: Users },
-  { key: "shop", icon: Store },
-] as const;
+const FEATURES = [{ key: "build" }, { key: "avatar" }, { key: "rooms" }, { key: "shop" }] as const;
 
 // "Aprende jugando": el diferencial. Banda oscura fija y solo clips reales del
 // juego (MP4 livianos que se cargan al verse): una casa armándose, el avatar
@@ -26,8 +20,8 @@ export function HomeGame() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
           <Reveal className="lg:col-span-5">
             <p className={`${PIXEL} text-sm uppercase tracking-[0.12em] text-[#facc15]`}>{t("home.game.eyebrow")}</p>
-            <h2 className={`${DISPLAY} mt-3 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl`}>
-              {t("home.game.title")}
+            <h2 className={`${IMPACT} mt-3 text-balance text-5xl leading-[0.9] sm:text-6xl lg:text-7xl [&_[data-accent]]:text-[#facc15]!`}>
+              {withAccent(t("home.game.title"))}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-white/75">{t("home.game.text")}</p>
             <PrimaryButton
@@ -41,11 +35,8 @@ export function HomeGame() {
 
           <Reveal delay={0.08} className="lg:col-span-7">
             <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-              {FEATURES.map(({ key, icon: Icon }) => (
-                <li key={key} className="flex gap-4">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-[#facc15] ring-1 ring-white/10">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
+              {FEATURES.map(({ key }) => (
+                <li key={key} className="border-l border-white/25 pl-4">
                   <div>
                     <p className="font-bold">{t(`home.game.features.${key}.title`)}</p>
                     <p className="mt-1 text-sm leading-relaxed text-white/65">{t(`home.game.features.${key}.text`)}</p>

@@ -1,21 +1,24 @@
 {
   "hero": {
     "eyebrow": "Cursos de programación desde cero",
-    "title": "Aprende a programar",
-    "titleAccent": "practicando.",
-    "text": "Cursos de Python, JavaScript y desarrollo web con lecciones cortas y ejercicios que se corrigen al instante. Y lo que ganas aprendiendo lo usas en un mundo para jugar con otras personas.",
+    "text": "Lecciones cortas de Python, JavaScript y HTML, con ejercicios que te dicen al momento si tu código funciona. Con las monedas que ganas te armas una sala en un mundo compartido con otras personas.",
     "ctaPrimary": "Empezar gratis",
     "ctaSecondary": "Ver los cursos",
-    "note": "La primera lección de cada curso se hace sin cuenta.",
-    "worldAlt": "Casa moderna construida con bloques en el mundo isométrico de CodeBuddies",
     "exerciseAlt": "Ejercicio real del curso: se escribe el código, se pulsa Comprobar y el robot Buddy responde",
-    "worldCaption": "Lo que ganas, en tu mundo",
-    "exerciseCaption": "Ejercicio real: escribes, compruebas y Buddy responde"
+    "exerciseCaption": "Ejercicio real: escribes, compruebas y Buddy responde",
+    "headline": "Aprende a programar (practicando)",
+    "slides": {
+      "exercise": "Ejercicio de un curso",
+      "studio": "CodeStudio",
+      "world": "El mundo de CodeBuddies"
+    },
+    "slideNav": "Ver el clip {n}",
+    "stageLabel": "Clips reales de CodeBuddies"
   },
   "courses": {
     "eyebrow": "Cursos",
-    "title": "Explora lo que puedes aprender",
-    "text": "Cursos completos que van de cero a proyectos reales, con explicaciones paso a paso y ejercicios que se corrigen solos.",
+    "title": "Empieza por uno de estos cursos",
+    "text": "Los de nivel inicial no piden saber nada antes.",
     "lessons": "{count} lecciones",
     "modules": "{count} módulos",
     "xp": "{xp} XP",
@@ -41,10 +44,10 @@
       },
       "HARD": {
         "title": "Avanzado",
-        "text": "Para quien ya programa y quiere ir más lejos."
+        "text": "Para quien ya programa y busca temas avanzados."
       }
     },
-    "methodTitle": "Así funciona cada lección",
+    "methodTitle": "Cómo es una lección",
     "steps": {
       "read": {
         "title": "Entiende la idea",
@@ -63,21 +66,21 @@
   "game": {
     "eyebrow": "Aprende jugando",
     "title": "Un mundo que construyes tú",
-    "text": "CodeBuddies trae un videojuego isométrico integrado. Lo que ganas aprendiendo lo usas aquí: construyes con bloques, decoras tu sala y la compartes con tus amigos.",
+    "text": "Con las monedas de las lecciones compras bloques y muebles, armas tu sala y la abres para que entren tus amigos.",
     "screenAlt": "El avatar camina alrededor de un castillo construido por un jugador; a la izquierda, su nivel, XP y monedas",
     "nightAlt": "Una casa moderna pasa del día a la noche y se encienden sus faroles",
     "pcAlt": "Se abre el PC de la sala y, dentro, CodeStudio con la startup Pixel Pizza",
     "nightCaption": "De noche, las luces se encienden",
-    "pcCaption": "En tu sala hay un PC: ahí vive CodeStudio",
+    "pcCaption": "El PC de tu sala abre CodeStudio",
     "realCaption": "Capturas reales del juego",
     "features": {
       "build": {
         "title": "Construye bloque a bloque",
-        "text": "Casas, castillos o lo que imagines, con piezas que apilas y pintas."
+        "text": "Apilas piezas y las pintas del color que quieras."
       },
       "avatar": {
-        "title": "Tu avatar, tu estilo",
-        "text": "Un vestidor con ropa, cabello y colores."
+        "title": "Vestidor para tu avatar",
+        "text": "Ropa y peinados que se compran con monedas."
       },
       "rooms": {
         "title": "Salas con amigos",
@@ -90,13 +93,13 @@
     },
     "cta": "Entrar al mundo",
     "buildAlt": "Una casa moderna apareciendo bloque a bloque en el mundo del juego",
-    "buildCaption": "Construye bloque a bloque",
+    "buildCaption": "Una casa armándose en el editor de bloques",
     "screenCaption": "Camina por tu mundo con tu nivel, XP y monedas a la vista"
   },
   "studio": {
     "eyebrow": "CodeStudio",
-    "title": "De aprender conceptos a fundar tu startup",
-    "text": "Dentro del juego hay un simulador: eliges qué app crear, construyes sus funciones, contratas a tu equipo, arreglas bugs y compites en el ranking global.",
+    "title": "Un simulador de startups dentro del juego",
+    "text": "Eliges qué app crear y la vas construyendo función por función. Después llegan el equipo, los bugs y el ranking.",
     "points": {
       "tree": {
         "title": "Árbol de producto",
@@ -117,7 +120,7 @@
   },
   "progress": {
     "eyebrow": "Tu progreso",
-    "title": "Todo lo que haces suma",
+    "title": "Un solo nivel para todo",
     "text": "Lecciones, misiones y CodeStudio suben el mismo nivel.",
     "tabs": {
       "missions": {
@@ -132,7 +135,7 @@
       },
       "achievements": {
         "label": "Logros",
-        "text": "Un logro por cada hito: tu primera startup, tu primer bug resuelto, tu primer empleado.",
+        "text": "Por ejemplo, al fundar tu primera startup o al resolver tu primer bug.",
         "alt": "Logros desbloqueados con su XP y monedas"
       }
     },
@@ -140,9 +143,16 @@
     "rankings": "Ver rankings"
   },
   "final": {
-    "title": "Tu primera línea de código está a un clic",
-    "text": "Haz la primera lección sin crear cuenta. Si te gusta, guarda tu progreso y entra al mundo.",
+    "title": "La primera lección no pide cuenta",
+    "text": "Ábrela, escribe tu primera línea y mira qué hace Buddy. Si te gusta, creas la cuenta y guardas tu progreso.",
     "primary": "Crear cuenta gratis",
-    "secondary": "Ya tengo cuenta"
+    "secondary": "Ya tengo cuenta",
+    "imageAlt": "Casa moderna construida con bloques en el mundo isométrico de CodeBuddies"
+  },
+  "marquee": {
+    "0": "buddy.decir(\"¡Hola, mundo!\")",
+    "1": "print(\"Hola\")",
+    "2": "<h1>Hola</h1>",
+    "3": "console.log(\"Hola\")"
   }
 }

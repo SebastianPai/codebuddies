@@ -12,6 +12,8 @@ import { HomeGame } from "./HomeGame";
 import { HomeStudio } from "./HomeStudio";
 import { HomeProgress } from "./HomeProgress";
 import { HomeFinalCta } from "./HomeFinalCta";
+import { Marquee } from "./ui";
+import { useTranslation } from "@/i18n/useTranslation";
 
 // Portada pública. Los cursos llegan renderizados desde el servidor (en
 // español, el idioma por defecto de la API) para que el HTML ya los traiga;
@@ -19,6 +21,7 @@ import { HomeFinalCta } from "./HomeFinalCta";
 // pedir desde el navegador (el cliente de la API manda Accept-Language).
 export function HomePage({ initialCourses }: { initialCourses: HomeCourse[] }) {
   const lang = useLanguage()?.lang ?? "es";
+  const t = useTranslation();
   // Cursos pedidos desde el navegador, guardados con el idioma que se pidió.
   const [fetched, setFetched] = useState<{ lang: string; courses: HomeCourse[] } | null>(null);
   const serverCoursesFit = lang === "es" && initialCourses.length > 0;
@@ -48,6 +51,7 @@ export function HomePage({ initialCourses }: { initialCourses: HomeCourse[] }) {
       <div className="relative z-10 overflow-x-clip">
         <HomeHero />
         <HomeCourses courses={featured} />
+        <Marquee words={[0, 1, 2, 3].map((i) => t(`home.marquee.${i}`))} className="border-t" />
         <HomePaths courses={forPaths} />
         <HomeGame />
         <HomeStudio />

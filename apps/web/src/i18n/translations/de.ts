@@ -82,7 +82,7 @@ export const de = {
   footer: {
     brand: {
       description:
-        "// Lernprotokoll aktiviert.\n// Wir hacken die Zukunft von der Kante aus.",
+        "Programmierkurse mit Übungen im Browser und einer Welt, in der du mit deinen Belohnungen spielst.",
       status: "Status",
       online: "Online",
       languages: "Verfügbar auf",
@@ -109,7 +109,7 @@ export const de = {
     },
 
     madeWith: {
-      line1: "Gemacht mit",
+      line1: "Gemacht in",
       line2: "Aus",
       line3: "für die ganze Welt.",
       country: "Kolumbien",
@@ -118,7 +118,7 @@ export const de = {
     legal: {
       privacy: "Datenschutz",
       terms: "Nutzungsbedingungen",
-      location: "ALTAQUER - BARBACOAS",
+      location: "Altaquer (Barbacoas)",
     },
   },
 

@@ -31,10 +31,10 @@ export function ReferralCourseBanner({ courseId }: { courseId: string }) {
   return (
     <Link
       href="/referrals"
-      className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border-2 border-[rgb(var(--primary))] bg-[rgb(var(--primary)/0.1)] p-4 transition hover:bg-[rgb(var(--primary)/0.18)]"
+      className="inline-flex items-center gap-2 text-sm font-semibold text-[rgb(var(--secondary-text))] transition-colors hover:text-[rgb(var(--text))]"
     >
-      <Gift size={18} className="text-[rgb(var(--primary))]" />
-      <span className="text-sm font-bold text-[rgb(var(--primary-text))]">
+      <Gift size={16} aria-hidden="true" />
+      <span className="underline decoration-[rgb(var(--text)/0.25)] underline-offset-4">
         {t("site.referralCourseBanner")}
       </span>
     </Link>

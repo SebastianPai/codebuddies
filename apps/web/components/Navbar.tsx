@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useAuth } from "../hooks/useAuth";
 import { Award, BarChart3, Bell, Building2, ChevronDown, CreditCard, Flame, Gamepad2, Globe, GraduationCap, Languages, LogIn, LogOut, Menu, MessageSquare, Moon, Settings, Shield, Sparkles, Sun, Tag, Trophy, User, UserPlus, Users, X, Zap } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useId, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useReward } from "../contexts/RewardContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,6 +20,7 @@ import { BoostMultiplierChip } from "@/features/boosts/BoostBanner";
 import { CurrencyIcon } from "@/shared/ui/currency-icon";
 import { RarityText } from "@/shared/ui/rarity-text";
 import { codeStudioLink } from "@/features/codestudio/use-codestudio-summary";
+import { NavPreviewPanel, type NavPreviewKind } from "./navbar/NavPreview";
 
 const INACTIVE_MS = 5 * 60 * 1000;
 const PRESENCE_SESSION_KEY = "codebuddies:presence-session-id";
@@ -245,8 +246,8 @@ export default function Navbar() {
 
   // El logo ya lleva al inicio: el navbar solo muestra lo que se usa.
   const primaryLinks = [
-    { href: "/courses", label: t("navbar.courses"), icon: <AppIcon slot="ICON_COURSES" size={16} fallback={<GraduationCap size={16} />} /> },
-    { href: codeStudioLink("guide"), label: t("navbar.codestudio"), icon: <Building2 size={16} /> },
+    { href: "/courses", preview: "courses" as NavPreviewKind, label: t("navbar.courses"), icon: <AppIcon slot="ICON_COURSES" size={16} fallback={<GraduationCap size={16} />} /> },
+    { href: codeStudioLink("guide"), preview: "studio" as NavPreviewKind, label: t("navbar.codestudio"), icon: <Building2 size={16} /> },
     { href: "/pricing", label: t("navbar.pricing"), icon: <Tag size={16} /> },
     { href: "/rankings", label: t("navbar.rankings"), icon: <AppIcon slot="ICON_RANKINGS" size={16} fallback={<BarChart3 size={16} />} /> },
   ];
@@ -291,11 +292,22 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-1">
             <span data-tour="nav-links" className="flex items-center gap-1">
-            {primaryLinks.map((link) => (
-              <NavLink key={link.href} href={link.href} active={pathname === link.href}>
-                {link.label}
-              </NavLink>
-            ))}
+            {primaryLinks.map((link) =>
+              "preview" in link && link.preview ? (
+                <NavItemWithPreview
+                  key={link.href}
+                  href={link.href}
+                  active={pathname === link.href}
+                  preview={link.preview}
+                  label={link.label}
+                  pathname={pathname}
+                />
+              ) : (
+                <NavLink key={link.href} href={link.href} active={pathname === link.href}>
+                  {link.label}
+                </NavLink>
+              ),
+            )}
             </span>
 
             <span data-tour="nav-play" className="ml-1 inline-flex">
@@ -718,22 +730,122 @@ function NavLink({
   href,
   children,
   active,
+  open = false,
+  suffix,
+  ...rest
 }: {
   href: string;
   children: React.ReactNode;
   active: boolean;
-}) {
+  open?: boolean;
+  suffix?: React.ReactNode;
+} & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children">) {
+  // Hover como en red.org: una píldora clara y translúcida aparece suave
+  // detrás del texto (fundido + leve escala), sin mover el link.
   return (
     <Link
       href={href}
-      className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
+      {...rest}
+      className={`group relative isolate inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-full transition-colors duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))] ${
         active
-          ? "bg-[rgb(var(--primary))]/10 text-[rgb(var(--primary))]"
-          : "text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))] hover:bg-[rgb(var(--background))]"
+          ? "text-[rgb(var(--primary))]"
+          : open
+            ? "text-[rgb(var(--text))]"
+            : "text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))] focus-visible:text-[rgb(var(--text))]"
       }`}
     >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 rounded-full transition-[opacity,transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          active
+            ? "scale-100 bg-[rgb(var(--primary)/0.12)] opacity-100 group-hover:bg-[rgb(var(--primary)/0.18)]"
+            : open
+              ? "scale-100 bg-[rgb(var(--text)/0.1)] opacity-100"
+              : "scale-90 bg-[rgb(var(--text)/0.1)] opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+        }`}
+      />
       {children}
+      {suffix}
     </Link>
+  );
+}
+
+// Link con vista previa al pasar el mouse (como los menús de red.org). Se
+// abre con una pequeña demora para que no parpadee al cruzar el navbar, y se
+// cierra un poco después de salir para poder llevar el mouse hasta el panel.
+// También responde al teclado: se abre con el foco y se cierra con Escape.
+function NavItemWithPreview({
+  href,
+  label,
+  active,
+  preview,
+  pathname,
+}: {
+  href: string;
+  label: string;
+  active: boolean;
+  preview: NavPreviewKind;
+  pathname: string;
+}) {
+  // Guardar la ruta en la que se abrió: al navegar, el panel queda cerrado solo.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const panelId = useId();
+
+  const schedule = (next: boolean, ms: number) => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpenOn(next ? pathname : null), ms);
+  };
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => schedule(true, 90)}
+      onMouseLeave={() => schedule(false, 160)}
+      onFocus={() => schedule(true, 0)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) schedule(false, 0);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") schedule(false, 0);
+      }}
+    >
+      <NavLink
+        href={href}
+        active={active}
+        open={open}
+        aria-expanded={open}
+        aria-controls={panelId}
+        suffix={
+          <ChevronDown
+            size={13}
+            aria-hidden="true"
+            className={`opacity-70 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          />
+        }
+      >
+        {label}
+      </NavLink>
+      <AnimatePresence>
+        {open && (
+          <div id={panelId} className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="w-[34rem] rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-2 shadow-[0_18px_60px_rgba(0,0,0,0.45)]"
+            >
+              <NavPreviewPanel kind={preview} />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 

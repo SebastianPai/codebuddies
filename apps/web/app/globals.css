@@ -21,7 +21,7 @@
   /* Dark */
   --background: var(--cb-bg);
   --text: 255 255 255;
-  --secondary-text: 163 163 163; /* #a3a3a3 - Gris neutro claro */
+  --secondary-text: 156 165 179; /* #9ca5b3: gris frío, de la misma familia que el fondo (antes #a3a3a3 neutro, se veía sucio sobre el negro azulado) */
   --primary: 250 204 21; /* #facc15 amarillo gamificación (¡Ahora va a brillar más!) */
   --accent: 250 204 21;
   --accenttwo: 250 204 21;
@@ -558,3 +558,15 @@ body {
 .monaco-editor .buddy-gutter-run { border-left: 5px solid #facc15; margin-left: 3px; }
 .monaco-editor .buddy-gutter-ok { border-left: 5px solid #10b981; margin-left: 3px; }
 .monaco-editor .buddy-gutter-bad { border-left: 5px solid #ef4444; margin-left: 3px; }
+
+
+/* Guiño leve al juego isométrico (pixel art): esquinas escalonadas solo en
+   piezas chicas, como los nodos del temario. Nada retro ni neón. */
+.pixel-corners {
+  clip-path: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}

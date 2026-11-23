@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Award, CalendarCheck, Target } from "lucide-react";
 import { useTranslation } from "@/i18n/useTranslation";
-import { CONTAINER, Eyebrow, Reveal, SectionTitle } from "./ui";
+import { CONTAINER, Reveal, SectionTitle } from "./ui";
 
 const TABS = [
   { key: "missions", icon: Target, src: "/home/progress-missions.webp", width: 1215, height: 295 },
@@ -78,7 +78,6 @@ export function HomeProgress() {
       <style>{`@keyframes home-tab-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }`}</style>
       <div className={`${CONTAINER} grid gap-12 lg:grid-cols-12 lg:gap-14`}>
         <Reveal className="lg:col-span-4">
-          <Eyebrow>{t("home.progress.eyebrow")}</Eyebrow>
           <SectionTitle>{t("home.progress.title")}</SectionTitle>
           <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--secondary-text))]">{t("home.progress.text")}</p>
 
@@ -105,7 +104,7 @@ export function HomeProgress() {
                   <Icon
                     size={22}
                     aria-hidden="true"
-                    className={`mt-0.5 shrink-0 ${selected ? "text-[rgb(var(--primary))]" : "text-[rgb(var(--secondary-text))]"}`}
+                    className={`mt-0.5 shrink-0 ${selected ? "text-[rgb(var(--text))]" : "text-[rgb(var(--secondary-text))]"}`}
                   />
                   <span>
                     <span className="block font-bold">{t(`home.progress.tabs.${key}.label`)}</span>
@@ -117,7 +116,7 @@ export function HomeProgress() {
                     <span
                       key={active}
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[rgb(var(--primary))]"
+                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[rgb(var(--text)/0.6)]"
                       style={{ animation: `home-tab-timer ${AUTO_MS}ms linear forwards` }}
                     />
                   )}
@@ -127,12 +126,12 @@ export function HomeProgress() {
           </div>
 
           <p className="mt-8 text-[rgb(var(--secondary-text))]">{t("home.progress.more")}</p>
-          <Link href="/rankings" className="mt-3 inline-flex items-center gap-2 font-bold text-[rgb(var(--primary))]">
+          <Link href="/rankings" className="mt-3 inline-flex items-center gap-2 font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4 hover:decoration-[rgb(var(--text))]">
             {t("home.progress.rankings")} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </Reveal>
 
-        <Reveal delay={0.08} className="lg:col-span-8 lg:pt-56">
+        <Reveal delay={0.08} className="lg:col-span-8 lg:self-center">
           <div
             id={`${baseId}-panel`}
             role="tabpanel"

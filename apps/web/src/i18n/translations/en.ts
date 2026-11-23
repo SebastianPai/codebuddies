@@ -82,7 +82,7 @@ export const en = {
   footer: {
     brand: {
       description:
-        "// Learning protocol activated.\n// Hacking the future from the edge.",
+        "Coding courses with in-browser exercises and a world to play in with what you earn.",
       status: "Status",
       online: "Online",
       languages: "Available in",
@@ -109,7 +109,7 @@ export const en = {
     },
 
     madeWith: {
-      line1: "Made with",
+      line1: "Made in",
       line2: "From",
       line3: "for the whole world.",
       country: "Colombia",
@@ -118,7 +118,7 @@ export const en = {
     legal: {
       privacy: "Privacy",
       terms: "Terms",
-      location: "ALTAQUER - BARBACOAS",
+      location: "Altaquer (Barbacoas)",
     },
   },
 
