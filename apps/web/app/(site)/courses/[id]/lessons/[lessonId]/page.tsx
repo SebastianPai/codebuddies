@@ -10,11 +10,8 @@ import {
   CheckCircle2,
   Circle,
   FlaskConical,
-  Gift,
   Lock,
   RotateCcw,
-  Sparkles,
-  Trophy,
   Zap,
 } from "lucide-react";
 
@@ -25,7 +22,6 @@ import { useTranslation } from "@/i18n/useTranslation";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
 import { useInitialData } from "@/features/courses/initial-data-context";
 import {
-  CalloutBlock,
   LessonContentRenderer,
   normalizeLessonContent,
   SignupToSave,
@@ -179,7 +175,6 @@ export default function LessonTheoryPage() {
   const isCompleted = Boolean(currentLesson?.theoryCompleted) || theoryJustDone;
   const lessonExercises = currentLesson?.exercises ?? [];
   const gradableExercises = lessonExercises.filter((ex) => ex.type !== "LIVE");
-  const exercisesDone = gradableExercises.filter((ex) => ex.completed).length;
   const nextLesson =
     currentIndex >= 0 ? (sidebarLessons[currentIndex + 1] ?? null) : null;
 
@@ -321,7 +316,7 @@ export default function LessonTheoryPage() {
         <ErrorState message={t("courseDetail.loadError")} />
         <button
           onClick={() => void load()}
-          className="rounded-lg bg-[rgb(var(--button))] px-6 py-3 text-sm font-bold uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110"
+          className="rounded-full bg-[rgb(var(--button))] px-6 py-3 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
         >
           {t("common.refresh")}
         </button>
@@ -442,7 +437,7 @@ export default function LessonTheoryPage() {
   );
 
   return (
-    <div className="grid gap-6 pt-4 lg:grid-cols-[248px_minmax(0,1fr)_296px] xl:gap-8">
+    <div className="grid gap-6 pt-4 lg:grid-cols-[248px_minmax(0,1fr)] xl:gap-12">
       {/* Sidebar de navegación del curso */}
       <aside className="hidden lg:block">
         <div className="sticky top-28">{sidebar}</div>
@@ -461,7 +456,7 @@ export default function LessonTheoryPage() {
       </details>
 
       {/* Contenido de la lección */}
-      <article className="min-w-0">
+      <article className="min-w-0 max-w-3xl">
         {isAdmin && (
           <div className="mb-5 rounded-xl border border-dashed border-[rgb(var(--primary)/0.5)] bg-[rgb(var(--primary)/0.05)] p-3">
             <p className="mb-2 flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wide text-[rgb(var(--primary))]">
@@ -522,35 +517,35 @@ export default function LessonTheoryPage() {
             </div>
           </div>
         )}
-        <p className="text-xs font-bold uppercase tracking-wide text-[rgb(var(--primary))]">
+        <p className="text-sm font-semibold text-[rgb(var(--secondary-text))]">
           {t("site.academyLesson.lessonXofY", {
             index: currentIndex >= 0 ? currentIndex + 1 : lesson.order,
             total: totalLessons || lesson.order,
           })}
         </p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-[rgb(var(--text))] sm:text-4xl">
+        <h1 className="mt-2 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] text-[rgb(var(--text))] sm:text-5xl [font-family:var(--font-home-display),system-ui,sans-serif]">
           {lesson.title ?? t("courseDetail.lessonFallback")}
         </h1>
         {lesson.description && (
-          <p className="mt-3 text-lg text-[rgb(var(--secondary-text))]">
+          <p className="mt-4 text-lg leading-relaxed text-[rgb(var(--text)/0.75)]">
             {lesson.description}
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--primary)/0.4)] bg-[rgb(var(--primary)/0.1)] px-3 py-1 text-xs font-bold text-[rgb(var(--primary-text))]">
-            <AppIcon slot="ICON_XP" size={13} fallback={<Zap size={13} />} />+{xp} XP
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[rgb(var(--border)/0.6)] pb-6 text-sm font-semibold text-[rgb(var(--secondary-text))]">
+          <span className="inline-flex items-center gap-1.5">
+            <AppIcon slot="ICON_XP" size={15} fallback={<Zap size={15} />} />+{xp} XP
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--border))] px-3 py-1 text-xs font-bold text-[rgb(var(--text))]">
-            <CurrencyIcon currency="coins" size={13} />+{coins}
+          <span className="inline-flex items-center gap-1.5">
+            <CurrencyIcon currency="coins" size={15} />+{coins}
           </span>
           {isCompleted && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--success)/0.4)] bg-[rgb(var(--success)/0.1)] px-3 py-1 text-xs font-bold text-[rgb(var(--success-text))]">
-              <CheckCircle2 size={13} />
+            <span className="inline-flex items-center gap-1.5 text-[rgb(var(--success-text))]">
+              <CheckCircle2 size={15} />
               {t("site.academyLesson.completed")}
             </span>
           )}
-        </div>
+        </p>
 
         {lesson.locked && !isAuthenticated ? (
           <div className="mt-8">
@@ -570,7 +565,7 @@ export default function LessonTheoryPage() {
             </p>
             <Link
               href={`/courses/${courseId}`}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
             >
               {t("site.academyLesson.backToCourse")}
               <ArrowRight size={15} />
@@ -590,7 +585,7 @@ export default function LessonTheoryPage() {
             </p>
             <Link
               href="/premium"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
             >
               {t("site.premiumTitle")}
               <ArrowRight size={15} />
@@ -598,12 +593,6 @@ export default function LessonTheoryPage() {
           </div>
         ) : (
           <>
-            <div className="mt-6 overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-gradient-to-br from-[rgb(var(--primary)/0.14)] via-[rgb(var(--card))] to-[rgb(var(--card))] p-6">
-              <Sparkles size={22} className="text-[rgb(var(--primary))]" />
-              <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">
-                {t("site.academyLesson.heroTagline")}
-              </p>
-            </div>
 
             {doc.blocks.length > 0 ? (
               <LessonContentRenderer doc={doc} className="mt-8" />
@@ -617,91 +606,38 @@ export default function LessonTheoryPage() {
                 completa y habilita "Continuar". */}
             <div ref={endRef} aria-hidden className="h-px w-full" />
 
-            {/* Transición a los ejercicios */}
-            <div className="mt-12 overflow-hidden rounded-2xl border border-[rgb(var(--primary)/0.35)] bg-[rgb(var(--primary)/0.06)] p-6 sm:p-8">
-              <h2 className="flex items-center gap-2 text-xl font-black text-[rgb(var(--text))]">
-                <Trophy size={20} className="text-[rgb(var(--primary))]" />
+            {/* Transición a los ejercicios: el mismo recorrido de nodos que el
+                temario del curso, y un solo botón para seguir. */}
+            <section className="mt-14 border-t border-[rgb(var(--border)/0.6)] pt-10" aria-labelledby="lesson-practice">
+              <h2
+                id="lesson-practice"
+                className="text-4xl leading-none [font-family:var(--font-home-impact),system-ui,sans-serif] font-black uppercase italic"
+              >
                 {t("site.academyLesson.readyToPractice")}
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-[rgb(var(--secondary-text))]">
-                {t("site.academyLesson.recap")}
-              </p>
-              <button
-                onClick={() => void handleContinue()}
-                disabled={completing || !reachedEnd}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[rgb(var(--button))] px-6 py-3 text-sm font-black uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
-              >
-                {completing ? (
-                  <Loader label="" size={16} />
-                ) : (
-                  <>
-                    {continueLabel}
-                    <ArrowRight size={16} />
-                  </>
-                )}
-              </button>
-              {!reachedEnd && !completing && (
-                <p className="mt-2 text-xs text-[rgb(var(--secondary-text))]">
-                  {t("site.academyLesson.readToEndHint")}
-                </p>
-              )}
+              <p className="mt-3 max-w-xl text-[rgb(var(--text)/0.75)]">{t("site.academyLesson.recap")}</p>
 
               {lessonExercises.length > 0 && (
-                <LessonExerciseSteps
-                  exercises={lessonExercises}
-                  theoryDone={isCompleted}
-                />
+                <LessonExerciseSteps exercises={lessonExercises} theoryDone={isCompleted} />
               )}
-            </div>
+
+              <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                <button
+                  onClick={() => void handleContinue()}
+                  disabled={completing || !reachedEnd}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
+                >
+                  {completing ? <Loader label="" size={16} /> : continueLabel}
+                </button>
+                {!reachedEnd && !completing && (
+                  <p className="text-sm text-[rgb(var(--secondary-text))]">{t("site.academyLesson.readToEndHint")}</p>
+                )}
+              </div>
+            </section>
           </>
         )}
       </article>
 
-      {/* Riel derecho */}
-      <aside className="hidden lg:block">
-        <div className="sticky top-28 space-y-4">
-          <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-4">
-            <p className="text-sm font-bold text-[rgb(var(--text))]">
-              {t("site.academyLesson.yourProgress")}
-            </p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <ChecklistRow
-                done={isCompleted}
-                label={t("site.academyLesson.readContent")}
-              />
-              <ChecklistRow
-                done={isCompleted && exercisesDone === gradableExercises.length}
-                label={
-                  gradableExercises.length > 0
-                    ? t("site.academyLesson.lessonExercisesProgress", {
-                        done: exercisesDone,
-                        total: gradableExercises.length,
-                      })
-                    : t("site.academyLesson.completeExercises")
-                }
-              />
-            </ul>
-          </div>
-
-          <CalloutBlock
-            variant="tip"
-            title={t("site.academyLesson.quickTip")}
-            markdown={t("site.academyLesson.quickTipBody")}
-          />
-
-          {!lesson.locked && (
-          <button
-            onClick={() => void handleContinue()}
-            disabled={completing || !reachedEnd}
-            title={!reachedEnd ? t("site.academyLesson.readToEndHint") : undefined}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[rgb(var(--button))] px-4 py-3 text-sm font-black uppercase tracking-wide text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
-          >
-            <Gift size={15} />
-            {continueLabel}
-          </button>
-          )}
-        </div>
-      </aside>
     </div>
   );
 }
@@ -727,28 +663,8 @@ function AdminButton({
   );
 }
 
-function ChecklistRow({ done, label }: { done?: boolean; label: string }) {
-  return (
-    <li className="flex items-center gap-2">
-      {done ? (
-        <CheckCircle2 size={16} className="text-[rgb(var(--success))]" />
-      ) : (
-        <Circle size={16} className="text-[rgb(var(--border))]" />
-      )}
-      <span
-        className={
-          done
-            ? "text-[rgb(var(--text))]"
-            : "text-[rgb(var(--secondary-text))]"
-        }
-      >
-        {label}
-      </span>
-    </li>
-  );
-}
-
-// Los ejercicios de la lección como camino: hecho / siguiente / bloqueado.
+// Los ejercicios de la lección como recorrido (igual que el temario del
+// curso): hecho / siguiente / bloqueado. Solo el siguiente va en amarillo.
 function LessonExerciseSteps({
   exercises,
   theoryDone,
@@ -757,52 +673,56 @@ function LessonExerciseSteps({
   theoryDone: boolean;
 }) {
   const t = useTranslation();
+  const isLocked = (ex: SidebarExercise) => !ex.completed && (Boolean(ex.locked) || !theoryDone);
+  const nextId = exercises.find((ex) => !ex.completed && !isLocked(ex))?.id;
   return (
-    <div className="mt-6 border-t border-[rgb(var(--primary)/0.2)] pt-5">
-      <p className="text-[0.7rem] font-bold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
-        {t("site.academyLesson.exercisesHeading")}
-      </p>
+    <div className="mt-8">
       {!theoryDone && (
-        <p className="mt-1 text-xs text-[rgb(var(--secondary-text))]">
-          {t("site.academyLesson.stepReadFirst")}
-        </p>
+        <p className="mb-4 text-sm text-[rgb(var(--secondary-text))]">{t("site.academyLesson.stepReadFirst")}</p>
       )}
-      <ol className="mt-3 space-y-2">
+      <ol>
         {exercises.map((ex, index) => {
-          const locked = !ex.completed && (Boolean(ex.locked) || !theoryDone);
+          const locked = isLocked(ex);
+          const isNext = ex.id === nextId;
+          const isLast = index === exercises.length - 1;
+          const typeKey = `site.exerciseType.${ex.type}`;
+          const typeLabel = t(typeKey) === typeKey ? ex.type : t(typeKey);
           const row = (
             <>
               <span
                 className={classNames(
-                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black",
+                  "pixel-corners relative z-10 flex h-9 w-9 shrink-0 items-center justify-center text-sm [font-family:var(--font-home-pixel),ui-monospace,monospace]",
                   ex.completed
-                    ? "bg-[rgb(var(--success)/0.15)] text-[rgb(var(--success))]"
+                    ? "bg-[rgb(var(--success)/0.15)] text-[rgb(var(--success-text))]"
                     : locked
-                      ? "bg-[rgb(var(--border)/0.5)] text-[rgb(var(--disabled))]"
-                      : "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]",
+                      ? "bg-[rgb(var(--card))] text-[rgb(var(--disabled))]"
+                      : isNext
+                        ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                        : "bg-[rgb(var(--card))] text-[rgb(var(--text))]",
                 )}
               >
-                {ex.completed ? (
-                  <CheckCircle2 size={15} />
-                ) : locked ? (
-                  <Lock size={13} />
-                ) : (
-                  index + 1
-                )}
+                {ex.completed ? <CheckCircle2 size={16} /> : locked ? <Lock size={14} /> : index + 1}
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold">
-                {ex.title ?? "#" + (index + 1)}
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{ex.title ?? "#" + (index + 1)}</span>
+                <span className="block text-xs text-[rgb(var(--secondary-text))]">{typeLabel}</span>
               </span>
-              <span className="text-[0.65rem] font-bold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
-                {ex.type}
-              </span>
+              {!locked && !ex.completed && (
+                <ArrowRight
+                  size={16}
+                  className="shrink-0 text-[rgb(var(--secondary-text))] transition-transform group-hover:translate-x-0.5"
+                />
+              )}
             </>
           );
           return (
-            <li key={ex.id}>
+            <li key={ex.id} className="relative">
+              {!isLast && (
+                <span aria-hidden="true" className="absolute left-[1.1rem] top-12 bottom-0 w-px bg-[rgb(var(--border))]" />
+              )}
               {locked ? (
                 <div
-                  className="flex items-center gap-3 rounded-xl border border-[rgb(var(--border))] px-3 py-2.5 text-[rgb(var(--disabled))]"
+                  className="flex items-center gap-4 py-2.5 text-[rgb(var(--disabled))]"
                   title={t("site.academyLesson.stepLockedHint")}
                   aria-disabled
                 >
@@ -811,7 +731,7 @@ function LessonExerciseSteps({
               ) : (
                 <Link
                   href={exercisePath(ex.id, ex.type)}
-                  className="flex items-center gap-3 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] px-3 py-2.5 text-[rgb(var(--text))] transition hover:border-[rgb(var(--primary)/0.6)]"
+                  className="group -mx-3 flex items-center gap-4 rounded-xl px-3 py-2.5 text-[rgb(var(--text))] transition-colors hover:bg-[rgb(var(--text)/0.04)]"
                 >
                   {row}
                 </Link>
@@ -823,3 +743,4 @@ function LessonExerciseSteps({
     </div>
   );
 }
+
