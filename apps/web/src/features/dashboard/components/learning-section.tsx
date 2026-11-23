@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { CourseCover } from "@/features/courses/components/course-cover";
 import { motion } from "framer-motion";
 import { BookOpen, ChevronRight, PlayCircle } from "lucide-react";
 import { useTranslation } from "@/i18n/useTranslation";
-import { CachedImage, EmptyState, Skeleton } from "@/shared/ui";
+import { EmptyState, Skeleton } from "@/shared/ui";
 import { classNames } from "@/shared/utils/class-names";
 import { FOCUS_RING } from "@/shared/ui/styles";
 import { exercisePath } from "@/shared/utils/exercise-path";
@@ -122,11 +123,7 @@ export function LearningSection({
                 )}
               >
                 <div className="relative aspect-video overflow-hidden">
-                  <CachedImage
-                    src={course.imageUrl ?? "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"}
-                    alt={course.title ?? ""}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <CourseCover title={course.title ?? ""} imageUrl={course.imageUrl} zoomOnHover />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-all group-hover:opacity-100">
                     <PlayCircle size={55} className="text-white" />
                   </div>

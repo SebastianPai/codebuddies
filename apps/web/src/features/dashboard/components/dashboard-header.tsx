@@ -20,7 +20,7 @@ export function DashboardHeader({ user, xp, coins, streak, rank }: DashboardHead
     { icon: <AppIcon slot="ICON_STREAK" size={18} fallback={<Flame size={18} />} />, label: t("dashboard.streak"), value: String(streak) },
     {
       icon: <CurrencyIcon currency="coins" size={18} />,
-      label: "Coins",
+      label: t("site.coinsLabel"),
       value: <RarityText effect="goldRank">{coins.toLocaleString()}</RarityText>,
     },
     { icon: <AppIcon slot="ICON_RANKINGS" size={18} fallback={<Trophy size={18} />} />, label: t("dashboard.rank"), value: rank ? `#${rank}` : "-" },
@@ -30,9 +30,6 @@ export function DashboardHeader({ user, xp, coins, streak, rank }: DashboardHead
       <div className="rounded-3xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6 md:p-8">
         <div className="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <div className="mb-5 inline-flex rounded-full bg-[rgb(var(--button))] px-3 py-1 text-xs font-black uppercase text-[rgb(var(--button-text))]">
-              {t("dashboard.activeSystem")}
-            </div>
             <h1 className="text-4xl font-black leading-none tracking-tight md:text-6xl">
               {t("dashboard.hello")}{" "}
               <RarityText effect={user.nameEffectId} className="text-[rgb(var(--primary))]">
