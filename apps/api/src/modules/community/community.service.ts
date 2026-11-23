@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
+import { Role } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+
+// El feed es público: la actividad de las cuentas de administración (pruebas
+// de cursos, de certificados, etc.) no se muestra, porque llenaba el feed.
+const NOT_STAFF = { role: { not: Role.ADMIN } };
 
 @Injectable()
 export class CommunityService {
@@ -8,11 +13,13 @@ export class CommunityService {
   async feed() {
     const [activities, certificates, users, completions] = await Promise.all([
       this.prisma.activity.findMany({
+        where: { user: NOT_STAFF },
         take: 20,
         orderBy: { createdAt: 'desc' },
         include: { user: { select: { username: true, avatarUrl: true } } },
       }),
       this.prisma.certificate.findMany({
+        where: { user: NOT_STAFF },
         take: 10,
         orderBy: { issuedAt: 'desc' },
         include: {
@@ -21,13 +28,14 @@ export class CommunityService {
         },
       }),
       this.prisma.user.findMany({
+        where: NOT_STAFF,
         take: 10,
         orderBy: { createdAt: 'desc' },
         select: { username: true, avatarUrl: true, createdAt: true },
       }),
       this.prisma.completion.findMany({
         take: 10,
-        where: { courseId: { not: null } },
+        where: { courseId: { not: null }, user: NOT_STAFF },
         orderBy: { createdAt: 'desc' },
         include: {
           user: { select: { username: true, avatarUrl: true } },
