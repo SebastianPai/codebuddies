@@ -8,6 +8,7 @@ import { useTranslation } from "../../../../../src/i18n/useTranslation";
 import { api } from "../../../../../utils/api";
 import { useAuth } from "../../../../../hooks/useAuth";
 import { useTrackToolUsed, trackToolAction } from "../../../../../components/analytics/tool-tracking";
+import { usePaddle } from "../../../../../src/features/pricing/lib/usePaddle";
 
 interface CourseSummary {
   id: string;
@@ -17,7 +18,7 @@ interface CourseSummary {
 interface PurchaseCertificateResponse {
   alreadyPurchased: boolean;
   order: { id: string; amount: string; currency: string };
-  checkout?: { checkoutUrl: string };
+  checkout?: { providerPaymentId: string; checkoutUrl: string };
 }
 
 export default function CertificatePurchasePage() {
@@ -26,6 +27,7 @@ export default function CertificatePurchasePage() {
   const router = useRouter();
   const { isAuthenticated, loading: authLoading } = useAuth();
   useTrackToolUsed("certificates", "certification");
+  const { paddle } = usePaddle();
 
   const [course, setCourse] = useState<CourseSummary | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
@@ -61,15 +63,33 @@ export default function CertificatePurchasePage() {
         return;
       }
 
-      const checkoutUrl = res.checkout?.checkoutUrl;
-      if (!checkoutUrl) throw new Error("missing checkoutUrl");
+      // Checkout emergente de Paddle sobre la transacción creada en el
+      // servidor, igual que en /pricing. Antes se redirigía a checkout.url,
+      // que Paddle solo devuelve si la cuenta tiene un "default payment
+      // link" configurado; sin eso la compra fallaba siempre.
+      const transactionId = res.checkout?.providerPaymentId;
+      if (!transactionId || !paddle) throw new Error("checkout no disponible");
       // Éxito real: se creó una orden nueva y Paddle devolvió un checkout
       // válido -- "alreadyPurchased" arriba corta antes de llegar acá, y
       // cualquier error cae al catch, ninguno de los dos dispara esto.
       trackToolAction("certificates", "certification", "purchase");
-      window.location.href = checkoutUrl;
-    } catch {
-      setError(t("site.buyCertificateError"));
+      paddle.Checkout.open({
+        transactionId,
+        settings: {
+          displayMode: "overlay",
+          variant: "one-page",
+          successUrl: `${window.location.origin}/courses/${courseId}`,
+        },
+      });
+      setCheckingOut(false);
+    } catch (err) {
+      const status = (err as { status?: number }).status;
+      const message = (err as { message?: string }).message;
+      setError(
+        status && status >= 400 && status < 500 && status !== 401 && message
+          ? message
+          : t("site.buyCertificateError"),
+      );
       setCheckingOut(false);
     }
   };
@@ -109,7 +129,7 @@ export default function CertificatePurchasePage() {
         ) : (
           <button
             onClick={handlePurchase}
-            disabled={checkingOut}
+            disabled={checkingOut || !paddle}
             className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[rgb(var(--primary))] px-6 py-3 font-black uppercase text-black disabled:opacity-60"
           >
             {checkingOut && <Loader2 className="animate-spin" size={18} />}

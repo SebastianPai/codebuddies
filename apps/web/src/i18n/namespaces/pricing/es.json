@@ -1,21 +1,21 @@
 {
   "title": "Precios",
-  "subtitle": "Elegi el plan que se adapte a vos",
-  "loadError": "No se pudieron cargar los precios. Intenta de nuevo mas tarde.",
-  "loginRequired": "Inicia sesion para continuar con la compra",
+  "subtitle": "Elige el plan que mejor se adapte a ti",
+  "loadError": "No se pudieron cargar los precios. Inténtalo de nuevo más tarde.",
+  "loginRequired": "Inicia sesión para continuar con la compra",
   "welcome": {
     "title": "Bienvenido a CodeBuddies Pro",
-    "body": "Tu suscripcion se activo correctamente. Ya podes disfrutar de todos los beneficios premium.",
+    "body": "Tu suscripción se activó correctamente. Ya puedes disfrutar de todos los beneficios premium.",
     "cta": "Ir al panel"
   },
   "shop": {
     "title": "Compra completada",
-    "body": "Tus monedas se acreditaron a tu cuenta. Ya podes usarlas en la tienda del juego.",
+    "body": "Tus monedas ya están en tu cuenta. Puedes usarlas en la tienda del juego.",
     "cta": "Volver al juego"
   },
   "billing": {
-    "redirecting": "Te estamos llevando al portal de facturacion...",
-    "error": "No se pudo abrir el portal de facturacion",
+    "redirecting": "Te estamos llevando al portal de facturación...",
+    "error": "No se pudo abrir el portal de facturación",
     "backToPricing": "Volver a precios"
   },
   "pro": {
@@ -24,16 +24,16 @@
     "monthly": "Mensual",
     "yearly": "Anual",
     "yearlyBadge": "Recomendado",
-    "trialBadge": "Prueba gratis de 7 dias",
+    "trialBadge": "Prueba gratis de 7 días",
     "perMonth": "/mes",
-    "perYear": "/ano",
-    "cta": "Start Free Trial",
-    "alreadySubscribed": "Ya sos Premium hasta {date}",
+    "perYear": "/año",
+    "cta": "Empezar prueba gratis",
+    "alreadySubscribed": "Ya eres Premium hasta el {date}",
     "featuresTitle": "Todo lo que incluye",
     "features": [
-      "Cursos de programacion ilimitados",
-      "Ejercicios de codigo ilimitados",
-      "Desafios interactivos",
+      "Cursos de programación ilimitados",
+      "Ejercicios de código ilimitados",
+      "Desafíos interactivos",
       "XP y logros",
       "Insignia Premium",
       "Certificados ilimitados",
@@ -42,12 +42,12 @@
     ]
   },
   "certificate": {
-    "name": "Official CodeBuddies Certificate",
-    "oneTime": "Pago unico",
-    "cta": "Buy Certificate",
+    "name": "Certificado oficial de CodeBuddies",
+    "oneTime": "Pago único",
+    "cta": "Comprar certificado",
     "features": [
-      "Verificacion digital",
-      "Pagina publica de verificacion",
+      "Verificación digital",
+      "Página pública de verificación",
       "Certificado en PDF",
       "Acceso de por vida"
     ]
@@ -55,14 +55,14 @@
   "coins": {
     "title": "Paquetes de monedas",
     "subtitle": "Compra monedas para usar en la tienda del juego",
-    "cta": "Buy Coins",
-    "mostPopular": "Mas popular",
-    "bonus": "incluye {bonus} de bonus",
+    "cta": "Comprar monedas",
+    "mostPopular": "Más popular",
+    "bonus": "incluye {bonus} de regalo",
     "packs": {
-      "coins_500": "Small",
+      "coins_500": "Pequeño",
       "coins_1100": "Popular",
-      "coins_3400": "Large",
-      "coins_6000": "Ultimate"
+      "coins_3400": "Grande",
+      "coins_6000": "Máximo"
     }
   },
   "boosts": {
@@ -91,5 +91,7 @@
       "cta": "Ver boosts"
     },
     "sponsor": "Mecenas"
-  }
+  },
+  "checkoutError": "No pudimos abrir el pago. Inténtalo de nuevo en unos minutos.",
+  "paymentsSoon": "Los pagos estarán disponibles muy pronto. Mientras tanto, todos los cursos siguen siendo gratis."
 }

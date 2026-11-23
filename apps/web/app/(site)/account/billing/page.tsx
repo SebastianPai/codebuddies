@@ -27,8 +27,9 @@ export default function BillingPortalPage() {
       .then((res) => {
         window.location.href = res.url;
       })
-      .catch(() => {
-        setError(t("pricing.billing.error"));
+      .catch((err: { status?: number; message?: string }) => {
+        // 400 = todavía no hay ninguna compra: el servidor explica por qué.
+        setError(err?.status === 400 && err.message ? err.message : t("pricing.billing.error"));
       });
   }, [authLoading, isAuthenticated, t]);
 

@@ -33,7 +33,7 @@ export class SubscriptionsService {
 
     if (!user?.paddleCustomerId) {
       throw new BadRequestException(
-        'Todavía no tenés una compra registrada en Paddle -- el portal de facturación queda disponible después de tu primera compra o suscripción.',
+        'Todavía no tienes ninguna compra. El portal de facturación estará disponible después de tu primera compra o suscripción.',
       );
     }
 
@@ -63,7 +63,7 @@ export class SubscriptionsService {
     const activeSubscription = await this.getActivePremiumSubscription(userId);
     if (activeSubscription) {
       throw new BadRequestException(
-        `Ya tenés una suscripción Premium activa hasta ${activeSubscription.expiresAt.toISOString().slice(0, 10)}. No hace falta pagar de nuevo -- usá el portal de facturación para cambiar o cancelar tu plan.`,
+        `Ya tienes Premium activo hasta el ${activeSubscription.expiresAt.toISOString().slice(0, 10)}. No hace falta pagar de nuevo: usa el portal de facturación para cambiar o cancelar tu plan.`,
       );
     }
 

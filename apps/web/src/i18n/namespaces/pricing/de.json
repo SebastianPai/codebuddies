@@ -91,5 +91,7 @@
       "cta": "Boosts ansehen"
     },
     "sponsor": "Mäzen"
-  }
+  },
+  "checkoutError": "Der Bezahlvorgang konnte nicht geöffnet werden. Bitte versuche es in ein paar Minuten erneut.",
+  "paymentsSoon": "Zahlungen sind sehr bald verfügbar. Bis dahin sind alle Kurse weiterhin kostenlos."
 }

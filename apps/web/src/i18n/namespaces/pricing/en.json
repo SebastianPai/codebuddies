@@ -91,5 +91,7 @@
       "cta": "See boosts"
     },
     "sponsor": "Patron"
-  }
+  },
+  "checkoutError": "We couldn't open the checkout. Please try again in a few minutes.",
+  "paymentsSoon": "Payments will be available very soon. In the meantime, every course is still free."
 }

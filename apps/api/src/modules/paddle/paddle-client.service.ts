@@ -2,6 +2,7 @@ import {
   Injectable,
   InternalServerErrorException,
   Logger,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 
 // Referencia de la API: https://developer.paddle.com/api-reference/overview
@@ -99,6 +100,17 @@ export class PaddleClientService {
   // respuesta es el link de checkout hosteado por Paddle al que redirigir
   // al usuario.
   createTransaction(input: CreateTransactionInput): Promise<PaddleTransaction> {
+    // En producción con Paddle en sandbox, cualquiera podía "pagar" con una
+    // tarjeta de prueba y el webhook le entregaba Premium o monedas reales.
+    // Se corta acá, que es por donde pasan todos los checkouts.
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.PADDLE_ENVIRONMENT !== 'production'
+    ) {
+      throw new ServiceUnavailableException(
+        'Los pagos estarán disponibles muy pronto.',
+      );
+    }
     return this.request<PaddleTransaction>('POST', '/transactions', {
       items: input.items,
       customer_email: input.customerEmail,

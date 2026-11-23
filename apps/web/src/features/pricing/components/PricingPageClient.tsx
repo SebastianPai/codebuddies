@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "../../../i18n/useTranslation";
-import { api } from "../../../shared/api";
+import { api, type ApiException } from "../../../shared/api";
 import { useAuth } from "../../../../hooks/useAuth";
 import {
   getCertificateProduct,
@@ -34,6 +34,13 @@ interface CoinCheckoutResponse {
   purchase: { id: string };
   checkout: { providerPaymentId: string; checkoutUrl: string };
 }
+
+// Producción con Paddle en sandbox = todavía no se cobra de verdad: se avisa
+// en vez de abrir un checkout que la API va a rechazar (ver
+// PaddleClientService.createTransaction).
+const PAYMENTS_SOON =
+  process.env.NODE_ENV === "production" &&
+  process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT !== "production";
 
 const OVERLAY_CHECKOUT_SETTINGS = {
   displayMode: "overlay" as const,
@@ -91,13 +98,33 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
   });
 
   function requireAuthOrRedirect(): boolean {
+    if (PAYMENTS_SOON) {
+      setCheckoutError(t("pricing.paymentsSoon"));
+      return false;
+    }
     if (isAuthenticated) return true;
     router.push("/login?redirect=/pricing");
     return false;
   }
 
+  // Un 4xx del servidor trae un motivo pensado para el usuario (por ejemplo
+  // "ya tienes Premium activo"); un 5xx o un fallo de red no, y ahí se
+  // muestra el mensaje genérico.
+  function describeCheckoutError(err: unknown): string {
+    const status = (err as ApiException | undefined)?.status;
+    const message = (err as ApiException | undefined)?.message;
+    if (status === 503) return t("pricing.paymentsSoon");
+    if (status && status >= 400 && status < 500 && status !== 401 && message) {
+      return message;
+    }
+    return t("pricing.checkoutError");
+  }
+
   function openOverlayCheckout(transactionId: string, successPath: string) {
-    if (!paddle) return;
+    if (!paddle) {
+      setCheckoutError(t("pricing.checkoutError"));
+      return;
+    }
     paddle.Checkout.open({
       transactionId,
       settings: {
@@ -117,8 +144,8 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
         billingInterval,
       });
       openOverlayCheckout(res.providerSubscriptionId, "/welcome");
-    } catch {
-      setCheckoutError(t("common.unexpectedError"));
+    } catch (err) {
+      setCheckoutError(describeCheckoutError(err));
     } finally {
       setCheckingOutKey(null);
     }
@@ -131,8 +158,8 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
     try {
       const res = await api.post<CoinCheckoutResponse>("/coins/purchases", { packageKey });
       openOverlayCheckout(res.checkout.providerPaymentId, "/shop");
-    } catch {
-      setCheckoutError(t("common.unexpectedError"));
+    } catch (err) {
+      setCheckoutError(describeCheckoutError(err));
     } finally {
       setCheckingOutKey(null);
     }
@@ -145,8 +172,8 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
     try {
       const res = await api.post<{ checkout: { providerPaymentId: string } }>("/boosts/purchase", { packageKey });
       openOverlayCheckout(res.checkout.providerPaymentId, "/pricing#boosts");
-    } catch {
-      setCheckoutError(t("common.unexpectedError"));
+    } catch (err) {
+      setCheckoutError(describeCheckoutError(err));
     } finally {
       setCheckingOutKey(null);
     }
@@ -168,7 +195,12 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
           {paddleError}
         </p>
       )}
-      {checkoutError && (
+      {PAYMENTS_SOON && (
+        <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-[rgb(var(--primary))]/40 bg-[rgb(var(--primary))]/10 p-3 text-center text-sm font-semibold text-[rgb(var(--primary))]">
+          {t("pricing.paymentsSoon")}
+        </p>
+      )}
+      {checkoutError && !PAYMENTS_SOON && (
         <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-center text-sm text-red-400">
           {checkoutError}
         </p>
