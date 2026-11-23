@@ -23,17 +23,14 @@ export function CoinPackCard({ t, pack, pricesByPriceId, priceStatus, onBuy, che
     <div
       className={`relative rounded-2xl border p-6 text-center ${
         pack.popular
-          ? "border-[rgb(var(--primary))] bg-[rgb(var(--primary))]/10"
+          ? "border-[rgb(var(--primary)/0.6)] bg-[rgb(var(--card))]"
           : "border-[rgb(var(--border))] bg-[rgb(var(--card))]"
       }`}
     >
-      {pack.popular && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[rgb(var(--primary))] px-3 py-1 text-[10px] font-black uppercase text-[rgb(var(--button-text))] shadow">
-          {t("pricing.coins.mostPopular")}
-        </span>
-      )}
-
-      <CurrencyIcon currency="coins" className="mx-auto" size={28} />
+      <p className={`h-4 text-xs font-bold ${pack.popular ? "text-[rgb(var(--primary))]" : ""}`}>
+        {pack.popular ? t("pricing.coins.mostPopular") : ""}
+      </p>
+      <CurrencyIcon currency="coins" className="mx-auto mt-3" size={28} />
       {/* Locale fijo ("en-US"): toLocaleString() sin locale explicito usa el
          default del runtime, que difiere entre el servidor (Node) y el
          navegador del visitante -- React tira un mismatch de hidratacion
@@ -41,7 +38,7 @@ export function CoinPackCard({ t, pack, pricesByPriceId, priceStatus, onBuy, che
       <p className="mt-3 text-2xl font-black">
         <RarityText effect="goldRank">{pack.coins.toLocaleString("en-US")}</RarityText>
       </p>
-      <p className="text-xs font-bold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+      <p className="text-sm font-semibold text-[rgb(var(--secondary-text))]">
         {(t.pricing?.coins?.packs?.[pack.key] as string) ?? pack.name}
       </p>
       {pack.bonusCoins ? (
@@ -63,7 +60,7 @@ export function CoinPackCard({ t, pack, pricesByPriceId, priceStatus, onBuy, che
       <button
         onClick={onBuy}
         disabled={checkingOut || priceStatus !== "ready"}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-4 py-2.5 text-sm font-black text-[rgb(var(--button-text))] disabled:opacity-60"
+        className={`mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition disabled:opacity-60 ${pack.popular ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))] hover:brightness-110" : "border border-[rgb(var(--border))] text-[rgb(var(--text))] hover:border-[rgb(var(--text)/0.5)]"}`}
       >
         {checkingOut && <Loader2 className="animate-spin" size={16} />}
         {t("pricing.coins.cta")}

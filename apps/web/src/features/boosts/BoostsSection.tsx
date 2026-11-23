@@ -85,15 +85,21 @@ function BoostCard({
         <p className="mt-3 text-xs font-bold text-[rgb(var(--primary))]">{t("pricing.boosts.active", { time: countdown.label })}</p>
       )}
 
-      <button
-        type="button"
-        onClick={onBuy}
-        disabled={!available || checkingOut}
-        className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[rgb(var(--button))] px-5 py-3 text-sm font-black uppercase text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {checkingOut && <Loader2 size={16} className="animate-spin" />}
-        {available ? t("pricing.boosts.buy", { price }) : t("pricing.boosts.soon")}
-      </button>
+      {available ? (
+        <button
+          type="button"
+          onClick={onBuy}
+          disabled={checkingOut}
+          className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+        >
+          {checkingOut && <Loader2 size={16} className="animate-spin" />}
+          {t("pricing.boosts.buy", { price })}
+        </button>
+      ) : (
+        <p className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border border-dashed border-[rgb(var(--border))] px-5 text-sm font-semibold text-[rgb(var(--secondary-text))]">
+          {t("pricing.boosts.soon")}
+        </p>
+      )}
     </article>
   );
 }

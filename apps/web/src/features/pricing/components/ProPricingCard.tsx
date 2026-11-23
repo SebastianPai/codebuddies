@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, Loader2 } from "lucide-react";
 import type { PriceByPriceId } from "../lib/usePricePreview";
 import type { Translate } from "./translate.type";
 
@@ -39,7 +39,6 @@ export function ProPricingCard({
   return (
     <div className="rounded-2xl border-2 border-[rgb(var(--primary))] bg-[rgb(var(--card))] p-8 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
       <div className="flex items-center gap-2">
-        <Sparkles className="text-[rgb(var(--primary))]" size={22} />
         <h2 className="text-2xl font-black text-[rgb(var(--text))]">{t("pricing.pro.name")}</h2>
       </div>
       <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">{t("pricing.pro.description")}</p>
