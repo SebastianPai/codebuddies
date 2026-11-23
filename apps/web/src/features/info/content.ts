@@ -44,10 +44,10 @@ export const ABOUT: InfoDocSet = {
         ],
       },
       {
-        title: "Quiénes somos",
+        title: "Quién está detrás",
         paragraphs: [
-          "CodeBuddies nace en Altaquer, Barbacoas (Nariño, Colombia), con la idea de que aprender a programar sea posible desde cualquier lugar, en tu idioma y sin barreras de costo para empezar.",
-          `Para dudas, propuestas o soporte, escríbenos a ${E}.`,
+          "CodeBuddies lo hace una sola persona: un ingeniero de sistemas colombiano que escribe los cursos, programa la plataforma y responde los correos. La idea es que aprender a programar sea posible desde cualquier lugar, en tu idioma y sin barreras de costo para empezar.",
+          `Para dudas, propuestas o soporte, escribe a ${E}.`,
         ],
       },
     ],
@@ -92,10 +92,10 @@ export const ABOUT: InfoDocSet = {
         ],
       },
       {
-        title: "Who we are",
+        title: "Who is behind it",
         paragraphs: [
-          "CodeBuddies was born in Altaquer, Barbacoas (Nariño, Colombia), with the idea that learning to code should be possible from anywhere, in your own language and without cost barriers to get started.",
-          `For questions, proposals or support, write to us at ${E}.`,
+          "CodeBuddies is made by one person: a Colombian systems engineer who writes the courses, builds the platform and answers the emails. The idea is that learning to code should be possible from anywhere, in your own language and without cost barriers to get started.",
+          `For questions, proposals or support, write to ${E}.`,
         ],
       },
     ],
@@ -140,10 +140,10 @@ export const ABOUT: InfoDocSet = {
         ],
       },
       {
-        title: "Wer wir sind",
+        title: "Wer dahintersteht",
         paragraphs: [
-          "CodeBuddies ist in Altaquer, Barbacoas (Nariño, Kolumbien) entstanden – mit der Idee, dass man Programmieren von überall lernen kann, in der eigenen Sprache und ohne Kostenhürde zum Einstieg.",
-          `Für Fragen, Vorschläge oder Support schreib uns an ${E}.`,
+          "Hinter CodeBuddies steht eine einzige Person: ein kolumbianischer Systemingenieur, der die Kurse schreibt, die Plattform programmiert und die E-Mails beantwortet. Die Idee: Programmieren lernen soll von überall möglich sein, in der eigenen Sprache und ohne Kostenhürde zum Einstieg.",
+          `Für Fragen, Vorschläge oder Support schreib an ${E}.`,
         ],
       },
     ],
@@ -153,10 +153,10 @@ export const ABOUT: InfoDocSet = {
 export const CONTACT: InfoDocSet = {
   es: {
     title: "Contacto",
-    summary: `La forma más rápida de hablar con el equipo de CodeBuddies es por correo: ${E}. Respondemos en un máximo de 15 días hábiles, normalmente mucho antes.`,
+    summary: `La forma más rápida de contactar a CodeBuddies es por correo: ${E}. Detrás hay una sola persona, así que la respuesta llega en un máximo de 15 días hábiles, normalmente mucho antes.`,
     sections: [
       {
-        title: "Sobre qué puedes escribirnos",
+        title: "Sobre qué puedes escribir",
         list: [
           "Soporte con tu cuenta, el acceso a un curso o un ejercicio que no funciona como esperas.",
           "Compras, facturas y reembolsos (incluye el correo de tu cuenta y, si la tienes, la fecha de la compra).",
@@ -175,10 +175,10 @@ export const CONTACT: InfoDocSet = {
   },
   en: {
     title: "Contact",
-    summary: `The fastest way to reach the CodeBuddies team is by email: ${E}. We reply within 15 business days at most, usually much sooner.`,
+    summary: `The fastest way to reach CodeBuddies is by email: ${E}. There is one person behind it, so replies take at most 15 business days, usually much less.`,
     sections: [
       {
-        title: "What you can write to us about",
+        title: "What you can write about",
         list: [
           "Support with your account, access to a course or an exercise that does not work as expected.",
           "Purchases, invoices and refunds (include your account email and, if you have it, the purchase date).",
@@ -197,7 +197,7 @@ export const CONTACT: InfoDocSet = {
   },
   de: {
     title: "Kontakt",
-    summary: `Am schnellsten erreichst du das CodeBuddies-Team per E-Mail: ${E}. Wir antworten innerhalb von höchstens 15 Werktagen, meist deutlich früher.`,
+    summary: `Am schnellsten erreichst du CodeBuddies per E-Mail: ${E}. Dahinter steht eine einzige Person, daher kommt die Antwort innerhalb von höchstens 15 Werktagen, meist deutlich früher.`,
     sections: [
       {
         title: "Wobei wir helfen",

@@ -87,8 +87,7 @@ export default function Footer() {
         {/* Barra Legal Final */}
         <div className="mt-8 flex flex-col items-center justify-between gap-5 text-xs text-white/50 md:flex-row">
           <p>
-            © {new Date().getFullYear()} CodeBuddies · {t.footer.madeWith.line1} {t.footer.legal.location},{" "}
-            {t.footer.madeWith.country}
+            © {new Date().getFullYear()} CodeBuddies · {t.footer.madeWith.line1} {t.footer.madeWith.country}
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
             <Link href="/privacy" className="hover:text-white">
