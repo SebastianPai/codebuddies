@@ -644,7 +644,7 @@ function StreakTab({
                     milestone.status === "CLAIMED"
                       ? "bg-[rgb(var(--success))] text-white"
                       : reached
-                        ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                        ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
                         : "bg-[rgb(var(--border))] text-[rgb(var(--secondary-text))]"
                   }`}
                 >

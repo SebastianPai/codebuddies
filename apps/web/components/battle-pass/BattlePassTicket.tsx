@@ -103,7 +103,7 @@ export function BattlePassTicket({
           type="button"
           onClick={() => onClaim(tier.id)}
           disabled={claiming}
-          className="w-full rounded-full bg-[rgb(var(--primary))] px-2 py-1.5 text-xs font-bold text-[rgb(var(--button-text))] transition-transform hover:scale-[1.03] disabled:opacity-60"
+          className="w-full rounded-full bg-[rgb(var(--button))] px-2 py-1.5 text-xs font-bold text-[rgb(var(--button-text))] transition-transform hover:scale-[1.03] disabled:opacity-60"
         >
           {claiming ? t("battlePass.claiming") : t("battlePass.claim")}
         </button>

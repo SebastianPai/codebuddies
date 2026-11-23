@@ -51,14 +51,17 @@
   --background: 243 244 246; /* #f3f4f6 */
   --text: 17 24 39;
   --secondary-text: 55 65 81;
-  --primary: 37 99 235; /* #2563eb azul */
+  /* Misma marca amarilla que el tema oscuro (antes era azul #2563eb: dos
+     marcas distintas según el tema). Sobre fondo claro el amarillo puro no se
+     lee como texto, así que hay tres tonos de la misma familia: */
+  --primary: 202 138 4; /* #ca8a04 dorado: acentos, bordes y rellenos */
   --accent: 124 58 237;
-  --accenttwo: 37 99 235;
-  --primary-text: 37 99 235;
+  --accenttwo: 202 138 4;
+  --primary-text: 133 77 14; /* #854d0e: texto dorado con contraste AA */
   --card: 255 255 255;
   --border: 209 213 219;
-  --button: 37 99 235;
-  --button-text: 255 255 255;
+  --button: 250 204 21; /* #facc15: el mismo botón amarillo que en oscuro */
+  --button-text: 17 24 39;
   --success: 76 175 80;
   --error: 248 113 113;
   /* Tonos oscurecidos para mantener AA cuando el color va como texto sobre fondos claros */
@@ -70,7 +73,7 @@
   --highlight-text: 245 158 11;
   --secondary-button: 107 114 128;
   --progress-background: 209 213 219;
-  --progress-fill: 37 99 235;
+  --progress-fill: 234 179 8;
   --disabled: 156 163 175;
 }
 

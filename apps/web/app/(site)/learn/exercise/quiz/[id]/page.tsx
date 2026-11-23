@@ -429,7 +429,7 @@ export default function QuizExercisePage() {
                             className={classNames(
                               "absolute inset-y-2 left-0 w-[3px] rounded-full transition-opacity",
                               state === "selected" &&
-                                "bg-[rgb(var(--primary))] opacity-100",
+                                "bg-[rgb(var(--button))] opacity-100",
                               state === "correct" &&
                                 "bg-[rgb(var(--success))] opacity-100",
                               state === "wrong" &&
@@ -446,7 +446,7 @@ export default function QuizExercisePage() {
                               state === "idle" &&
                                 "border-[rgb(var(--border))] text-[rgb(var(--secondary-text))] group-hover:border-[rgb(var(--primary)/0.6)] group-hover:text-[rgb(var(--primary))]",
                               state === "selected" &&
-                                "border-[rgb(var(--primary))] bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]",
+                                "border-[rgb(var(--primary))] bg-[rgb(var(--button))] text-[rgb(var(--button-text))]",
                               state === "correct" &&
                                 "border-[rgb(var(--success))] bg-[rgb(var(--success))] text-[rgb(var(--button-text))]",
                               state === "wrong" &&
@@ -485,7 +485,7 @@ export default function QuizExercisePage() {
                                   "flex h-5 w-5 items-center justify-center border-2 transition-colors",
                                   isMultiple ? "rounded-md" : "rounded-full",
                                   isSelected
-                                    ? "border-[rgb(var(--primary))] bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                                    ? "border-[rgb(var(--primary))] bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
                                     : "border-[rgb(var(--border))] group-hover:border-[rgb(var(--primary)/0.6)]",
                                 )}
                               >
@@ -734,7 +734,7 @@ export default function QuizExercisePage() {
 
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-[rgb(var(--border))]">
                 <div
-                  className="h-full rounded-full bg-[rgb(var(--primary))] transition-all duration-500"
+                  className="h-full rounded-full bg-[rgb(var(--button))] transition-all duration-500"
                   style={{ width: `${Math.max(percent, answered > 0 ? 8 : 0)}%` }}
                 />
               </div>

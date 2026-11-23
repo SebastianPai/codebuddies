@@ -109,7 +109,7 @@ export function PrimaryButton({
   external?: boolean;
   className?: string;
 }) {
-  const classes = `${BUTTON_BASE} bg-[rgb(var(--primary))] text-[rgb(var(--button-text))] hover:brightness-110 ${className}`;
+  const classes = `${BUTTON_BASE} bg-[rgb(var(--button))] text-[rgb(var(--button-text))] hover:brightness-110 ${className}`;
   const content = children;
   return external ? (
     <a href={href} className={classes}>

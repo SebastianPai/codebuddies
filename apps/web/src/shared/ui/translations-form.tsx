@@ -229,7 +229,7 @@ export function TranslationsForm({
               "rounded-lg px-3 py-1.5 text-sm font-semibold transition",
               FOCUS_RING,
               index === active
-                ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
                 : "border border-[rgb(var(--border))] text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]",
             )}
           >

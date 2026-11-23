@@ -410,7 +410,7 @@ export default function CourseDetailPage() {
                             : isLocked
                               ? "bg-[rgb(var(--card))] text-[rgb(var(--disabled))] ring-1 ring-[rgb(var(--border))]"
                               : isCurrent
-                                ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                                ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
                                 : "bg-[rgb(var(--card))] text-[rgb(var(--text))] ring-1 ring-[rgb(var(--border))]"
                         }`}
                       >

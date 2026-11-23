@@ -27,7 +27,7 @@ export function HomeFinalCta() {
 
         <Reveal
           delay={0.08}
-          className="flex flex-col justify-between gap-10 rounded-[2rem] bg-[rgb(var(--primary))] px-7 py-10 text-[rgb(var(--button-text))] sm:px-10 sm:py-12"
+          className="flex flex-col justify-between gap-10 rounded-[2rem] bg-[rgb(var(--button))] px-7 py-10 text-[rgb(var(--button-text))] sm:px-10 sm:py-12"
         >
           <h2 className={`${IMPACT} text-balance text-5xl leading-[0.9] sm:text-6xl [&_[data-accent]]:text-inherit!`}>
             {withAccent(t("home.final.title"))}

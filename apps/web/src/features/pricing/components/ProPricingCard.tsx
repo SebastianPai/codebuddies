@@ -53,7 +53,7 @@ export function ProPricingCard({
           onClick={() => onBillingIntervalChange("monthly")}
           className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
             billingInterval === "monthly"
-              ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+              ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
               : "text-[rgb(var(--secondary-text))]"
           }`}
         >
@@ -64,7 +64,7 @@ export function ProPricingCard({
           onClick={() => onBillingIntervalChange("yearly")}
           className={`relative flex-1 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
             billingInterval === "yearly"
-              ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+              ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
               : "text-[rgb(var(--secondary-text))]"
           }`}
         >
@@ -99,7 +99,7 @@ export function ProPricingCard({
         <button
           onClick={onCheckout}
           disabled={checkingOut || priceStatus !== "ready"}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-6 py-3 font-black text-[rgb(var(--button-text))] shadow-lg transition-all hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 py-3 font-black text-[rgb(var(--button-text))] shadow-lg transition-all hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
         >
           {checkingOut && <Loader2 className="animate-spin" size={18} />}
           {t("pricing.pro.cta")}

@@ -18,7 +18,7 @@ export default function ShopPage() {
         <p className="mt-4 text-[rgb(var(--secondary-text))]">{t("pricing.shop.body")}</p>
         <a
           href={getGameUrl()}
-          className="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-[rgb(var(--primary))] px-6 py-3 font-black uppercase text-[rgb(var(--button-text))]"
+          className="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-[rgb(var(--button))] px-6 py-3 font-black uppercase text-[rgb(var(--button-text))]"
         >
           {t("pricing.shop.cta")}
         </a>

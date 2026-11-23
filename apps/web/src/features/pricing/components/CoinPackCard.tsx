@@ -60,7 +60,7 @@ export function CoinPackCard({ t, pack, pricesByPriceId, priceStatus, onBuy, che
       <button
         onClick={onBuy}
         disabled={checkingOut || priceStatus !== "ready"}
-        className={`mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition disabled:opacity-60 ${pack.popular ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))] hover:brightness-110" : "border border-[rgb(var(--border))] text-[rgb(var(--text))] hover:border-[rgb(var(--text)/0.5)]"}`}
+        className={`mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition disabled:opacity-60 ${pack.popular ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))] hover:brightness-110" : "border border-[rgb(var(--border))] text-[rgb(var(--text))] hover:border-[rgb(var(--text)/0.5)]"}`}
       >
         {checkingOut && <Loader2 className="animate-spin" size={16} />}
         {t("pricing.coins.cta")}

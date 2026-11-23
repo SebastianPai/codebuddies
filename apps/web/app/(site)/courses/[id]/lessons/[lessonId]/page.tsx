@@ -697,7 +697,7 @@ function LessonExerciseSteps({
                     : locked
                       ? "bg-[rgb(var(--card))] text-[rgb(var(--disabled))]"
                       : isNext
-                        ? "bg-[rgb(var(--primary))] text-[rgb(var(--button-text))]"
+                        ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
                         : "bg-[rgb(var(--card))] text-[rgb(var(--text))]",
                 )}
               >

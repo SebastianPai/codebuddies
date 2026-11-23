@@ -329,7 +329,7 @@ export default function BattlePassPage() {
                   <div
                     className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-black ${
                       isToday
-                        ? "border-[rgb(var(--primary))] bg-[rgb(var(--primary))] text-[rgb(var(--button-text))] shadow-[0_0_0_6px_rgb(var(--primary)/0.2)]"
+                        ? "border-[rgb(var(--primary))] bg-[rgb(var(--button))] text-[rgb(var(--button-text))] shadow-[0_0_0_6px_rgb(var(--primary)/0.2)]"
                         : reached
                           ? "border-[rgb(var(--primary))] bg-[rgb(var(--card))] text-[rgb(var(--primary))]"
                           : "border-[rgb(var(--border))] bg-[rgb(var(--card))] text-[rgb(var(--secondary-text))]"
@@ -337,7 +337,7 @@ export default function BattlePassPage() {
                   >
                     {day}
                     {isToday && (
-                      <span className="absolute -top-[26px] whitespace-nowrap rounded-full bg-[rgb(var(--primary))] px-2 py-0.5 text-[10px] font-black uppercase text-[rgb(var(--button-text))]">
+                      <span className="absolute -top-[26px] whitespace-nowrap rounded-full bg-[rgb(var(--button))] px-2 py-0.5 text-[10px] font-black uppercase text-[rgb(var(--button-text))]">
                         {t("battlePass.page.today")}
                       </span>
                     )}

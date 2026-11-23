@@ -424,7 +424,7 @@ export default function Navbar() {
 
                 <Link
                   href="/register"
-                  className="px-6 py-2.5 bg-[rgb(var(--primary))] text-[rgb(var(--button-text))] rounded-full text-sm font-bold shadow-lg"
+                  className="px-6 py-2.5 bg-[rgb(var(--button))] text-[rgb(var(--button-text))] rounded-full text-sm font-bold shadow-lg"
                 >
                   {t("navbar.register")}
                 </Link>
@@ -543,7 +543,7 @@ export default function Navbar() {
                       </Link>
                       <Link
                         href="/register"
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[rgb(var(--primary))] px-4 py-2.5 text-sm font-bold text-[rgb(var(--button-text))]"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[rgb(var(--button))] px-4 py-2.5 text-sm font-bold text-[rgb(var(--button-text))]"
                       >
                         <UserPlus size={14} /> {t("navbar.register")}
                       </Link>

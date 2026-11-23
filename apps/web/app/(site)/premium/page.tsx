@@ -95,7 +95,7 @@ export default function PremiumPage() {
           <button
             onClick={handleSubscribe}
             disabled={checkingOut}
-            className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60"
+            className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60"
           >
             {checkingOut && <Loader2 className="animate-spin" size={18} />}
             {t("site.subscribeNowCta")}

@@ -87,7 +87,7 @@ function CoursesPreview() {
 
       <Link
         href={tryHref ?? "/courses"}
-        className="flex flex-col justify-between rounded-xl bg-[rgb(var(--primary))] p-5 text-[rgb(var(--button-text))] transition-[filter] hover:brightness-105"
+        className="flex flex-col justify-between rounded-xl bg-[rgb(var(--button))] p-5 text-[rgb(var(--button-text))] transition-[filter] hover:brightness-105"
       >
         <span className="text-balance text-2xl font-extrabold leading-tight tracking-tight">
           {t("navbar.previewTryTitle")}

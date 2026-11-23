@@ -172,7 +172,7 @@ export default function RewardsPage() {
             type="button"
             onClick={() => void redeemCode()}
             disabled={redeeming || !promoCode.trim()}
-            className="rounded-md bg-[rgb(var(--primary))] px-6 py-3 font-black text-[rgb(var(--button-text))] disabled:opacity-60"
+            className="rounded-md bg-[rgb(var(--button))] px-6 py-3 font-black text-[rgb(var(--button-text))] disabled:opacity-60"
           >
             {redeeming ? t("site.promoRedeemingButton") : t("site.promoRedeemButton")}
           </button>

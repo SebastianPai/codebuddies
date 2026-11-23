@@ -17,7 +17,7 @@ export default function WelcomePage() {
         <p className="mt-4 text-[rgb(var(--secondary-text))]">{t("pricing.welcome.body")}</p>
         <Link
           href="/dashboard"
-          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
         >
           {t("pricing.welcome.cta")}
         </Link>
