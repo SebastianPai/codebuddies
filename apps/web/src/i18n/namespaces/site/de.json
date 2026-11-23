@@ -509,7 +509,7 @@
     "lockedBody": "Schalte mit CodeBuddies Premium alle Lektionen des Kurses frei und lerne ohne Grenzen weiter.",
     "heroTagline": "Jedes große Projekt beginnt mit einem soliden Fundament.",
     "noContentYet": "Der Inhalt dieser Lektion wird noch vorbereitet.",
-    "readyToPractice": "Bereit, es in die Praxis umzusetzen?",
+    "readyToPractice": "Jetzt bist du dran",
     "recap": "Du hast die Theorie gesehen. Jetzt ist es Zeit, sie anzuwenden und dein Wissen zu prüfen.",
     "continueToExercises": "Weiter zu den Übungen",
     "backToCourse": "Zurück zum Kurs",
@@ -829,5 +829,12 @@
   "courseSummaryLessons": "Lektionen",
   "courseSummaryModules": "Module",
   "courseSummaryXp": "Kurs-XP",
-  "courseLevelYou": "Level {level}"
+  "courseLevelYou": "Level {level}",
+  "exerciseType": {
+    "QUIZ": "Quiz",
+    "CODE": "Code",
+    "WEB": "Web",
+    "PYTHON": "Python",
+    "BUDDY": "Buddy"
+  }
 }

@@ -509,7 +509,7 @@
     "lockedBody": "Unlock every lesson in the course with CodeBuddies Premium and keep learning without limits.",
     "heroTagline": "Every great project starts with a solid foundation.",
     "noContentYet": "The content for this lesson is still being prepared.",
-    "readyToPractice": "Ready to put it into practice?",
+    "readyToPractice": "Your turn",
     "recap": "You've seen the theory. Now it's time to apply it and check what you remember.",
     "continueToExercises": "Continue to exercises",
     "backToCourse": "Back to course",
@@ -829,5 +829,12 @@
   "courseSummaryLessons": "Lessons",
   "courseSummaryModules": "Modules",
   "courseSummaryXp": "Course XP",
-  "courseLevelYou": "Level {level}"
+  "courseLevelYou": "Level {level}",
+  "exerciseType": {
+    "QUIZ": "Quiz",
+    "CODE": "Code",
+    "WEB": "Web",
+    "PYTHON": "Python",
+    "BUDDY": "Buddy"
+  }
 }

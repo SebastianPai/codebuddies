@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AlertCircle, Check, Eye, EyeOff, Github, Chrome, Lock } from "lucide-react";
+import { AlertCircle, Check, Eye, EyeOff, Lock } from "lucide-react";
 import { useTranslation } from "../../src/i18n/useTranslation";
 import {
   passwordRules,
@@ -17,8 +17,7 @@ type FieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
   trailing?: React.ReactNode;
 };
 
-// Campo de los formularios de login/registro (estilo brutalista existente),
-// con mensaje de error accesible debajo.
+// Campo de los formularios de login/registro, con mensaje de error accesible debajo.
 export function AuthField({ icon: Icon, label, error, hint, trailing, id, ...props }: FieldProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
@@ -27,12 +26,12 @@ export function AuthField({ icon: Icon, label, error, hint, trailing, id, ...pro
     <div className="relative group">
       <label
         htmlFor={inputId}
-        className="block text-[rgb(var(--primary))] text-xs font-black uppercase mb-2 ml-1"
+        className="mb-1.5 block text-sm font-semibold text-[rgb(var(--text))]"
       >
-        {label}_
+        {label}
       </label>
       <div className="relative">
-        <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[rgb(var(--secondary-text))] group-focus-within:text-[rgb(var(--primary))] transition-colors">
+        <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(var(--secondary-text))] group-focus-within:text-[rgb(var(--text))] transition-colors">
           <Icon size={18} />
         </div>
         <input
@@ -40,12 +39,12 @@ export function AuthField({ icon: Icon, label, error, hint, trailing, id, ...pro
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? messageId : undefined}
           {...props}
-          className={`w-full bg-[rgb(var(--code-background))] border-2 p-4 pl-12 ${
+          className={`w-full rounded-xl border bg-[rgb(var(--background))] py-3 pl-11 pr-4 ${
             trailing ? "pr-12" : ""
-          } text-[rgb(var(--text))] outline-none transition-all font-mono text-sm ${
+          } text-[rgb(var(--text))] outline-none transition-colors placeholder:text-[rgb(var(--secondary-text)/0.7)] ${
             error
               ? "border-[rgb(var(--error))] focus:border-[rgb(var(--error))]"
-              : "border-[rgb(var(--border))] focus:border-[rgb(var(--primary))]"
+              : "border-[rgb(var(--border))] focus:border-[rgb(var(--text)/0.6)]"
           }`}
         />
         {trailing && (
@@ -107,7 +106,7 @@ export function PasswordField({
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? t("auth.hidePasswordLabel") : t("auth.showPasswordLabel")}
-          className="p-1 text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--primary))]"
+          className="p-1 text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]"
         >
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>
@@ -153,13 +152,13 @@ export function PasswordStrength({
           {[1, 2, 3, 4].map((step) => (
             <span
               key={step}
-              className={`h-1.5 transition-colors ${
+              className={`h-1.5 rounded-full transition-colors ${
                 password && score >= step ? SCORE_COLORS[score] : "bg-[rgb(var(--border))]"
               }`}
             />
           ))}
         </div>
-        <span className="w-20 text-right text-[11px] font-black uppercase text-[rgb(var(--secondary-text))]">
+        <span className="w-20 text-right text-xs font-semibold text-[rgb(var(--secondary-text))]">
           {t(`auth.validation.strength${password ? score : 0}`)}
         </span>
       </div>
@@ -189,35 +188,6 @@ export function PasswordStrength({
           {t("auth.validation.passwordCommon")}
         </p>
       )}
-    </div>
-  );
-}
-
-// Google/GitHub todavía no tienen OAuth en el API: antes eran botones que
-// no hacían nada al tocarlos. Quedan visibles pero deshabilitados.
-export function SocialButtons() {
-  const t = useTranslation();
-  const soon = t("auth.socialComingSoon");
-  return (
-    <div className="flex gap-4">
-      {[
-        { label: "Google", icon: <Chrome size={16} /> },
-        { label: "GitHub", icon: <Github size={16} /> },
-      ].map((provider) => (
-        <button
-          key={provider.label}
-          type="button"
-          disabled
-          title={soon}
-          aria-label={`${provider.label} — ${soon}`}
-          className="flex-1 cursor-not-allowed border-2 border-[rgb(var(--border))] py-3 text-[rgb(var(--secondary-text))] opacity-60 flex flex-col items-center justify-center gap-0.5 font-black text-xs uppercase italic sm:flex-row sm:gap-2"
-        >
-          <span className="flex items-center gap-2">
-            {provider.icon} {provider.label}
-          </span>
-          <span className="text-[9px] not-italic tracking-wide">{soon}</span>
-        </button>
-      ))}
     </div>
   );
 }

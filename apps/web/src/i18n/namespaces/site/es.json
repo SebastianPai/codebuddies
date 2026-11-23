@@ -509,8 +509,8 @@
     "lockedBody": "Desbloqueá todas las lecciones del curso con CodeBuddies Premium y seguí aprendiendo sin límites.",
     "heroTagline": "Todo gran proyecto empieza por una base sólida.",
     "noContentYet": "El contenido de esta lección todavía está en preparación.",
-    "readyToPractice": "¿Listo para ponerlo en práctica?",
-    "recap": "Ya viste la teoría. Ahora es momento de aplicarla y comprobar lo que recordás.",
+    "readyToPractice": "Ahora te toca",
+    "recap": "Ya viste la teoría. Ahora toca aplicarla y comprobar lo que recuerdas.",
     "continueToExercises": "Continuar a los ejercicios",
     "backToCourse": "Volver al curso",
     "yourProgress": "Tu progreso",
@@ -518,7 +518,7 @@
     "completeExercises": "Completar los ejercicios",
     "getRewards": "Reclamar las recompensas",
     "quickTip": "Tip de CodeBuddies",
-    "quickTipBody": "No hace falta memorizar todo. Entendé la idea, practicá y construí cosas.",
+    "quickTipBody": "No hace falta memorizar todo. Entiende la idea, practica y construye cosas.",
     "callout": {
       "tip": "Tip de CodeBuddies",
       "info": "Info",
@@ -829,5 +829,12 @@
   "courseSummaryLessons": "Lecciones",
   "courseSummaryModules": "Módulos",
   "courseSummaryXp": "XP del curso",
-  "courseLevelYou": "Nivel {level}"
+  "courseLevelYou": "Nivel {level}",
+  "exerciseType": {
+    "QUIZ": "Prueba",
+    "CODE": "Código",
+    "WEB": "Web",
+    "PYTHON": "Python",
+    "BUDDY": "Buddy"
+  }
 }
