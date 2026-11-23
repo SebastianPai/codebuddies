@@ -50,7 +50,7 @@
   "myCertificates": "My Certificates",
   "leaderboards": "Leaderboards",
   "rankingsTitle": "Rankings",
-  "rankingsDescription": "Track the top learners by XP, coins, streaks, certificates, and coins spent across CodeBuddies.",
+  "rankingsDescription": "Who earns the most XP, the longest streaks, certificates and coins.",
   "yourPosition": "Your Position: #{rank}",
   "topXp": "Top XP",
   "topCoins": "Top Coins",
@@ -836,5 +836,20 @@
     "WEB": "Web",
     "PYTHON": "Python",
     "BUDDY": "Buddy"
-  }
+  },
+  "communityEvent": {
+    "COMPLETED_LESSON": "finished a lesson",
+    "COMPLETED_EXERCISE": "solved an exercise",
+    "COMPLETED_COURSE": "finished the course {course}",
+    "EARNED_CERTIFICATE": "earned a certificate",
+    "CERTIFICATE_ISSUED": "earned the certificate for {course}",
+    "REACHED_LEVEL": "leveled up",
+    "STARTED_COURSE": "started a course",
+    "EARNED_ACHIEVEMENT": "unlocked an achievement",
+    "CREATED_PROJECT": "published a project",
+    "CREATED_POST": "posted something new",
+    "NEW_USER": "joined CodeBuddies",
+    "DEFAULT": "did something new"
+  },
+  "communityEmpty": "No activity yet. What people do shows up here."
 }

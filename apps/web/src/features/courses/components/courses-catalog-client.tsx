@@ -264,12 +264,6 @@ export function CoursesCatalogClient({
             <h1 className="text-5xl font-extrabold tracking-tight md:text-6xl">{t("site.coursesHeroTitle1")}</h1>
             <p className="mt-3 max-w-xl text-lg text-[rgb(var(--secondary-text))]">{t("site.coursesHeroSubtitle")}</p>
           </div>
-          <Link
-            href="/paths"
-            className="shrink-0 text-sm font-bold underline decoration-[rgb(var(--text)/0.3)] underline-offset-4 hover:decoration-[rgb(var(--text))]"
-          >
-            {t("site.pathsLabel")}
-          </Link>
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-y border-[rgb(var(--border)/0.7)] py-4 lg:flex-row lg:items-center">

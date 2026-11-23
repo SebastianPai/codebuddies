@@ -48,9 +48,9 @@
   "certificateCode": "Code",
   "downloadPdf": "PDF herunterladen",
   "myCertificates": "Meine Zertifikate",
-  "leaderboards": "Ranglisten",
+  "leaderboards": "Bestenlisten",
   "rankingsTitle": "Ranglisten",
-  "rankingsDescription": "Verfolge die besten Lernenden nach XP, Coins, Streaks, Zertifikaten und ausgegebenen Coins in ganz CodeBuddies.",
+  "rankingsDescription": "Wer am meisten XP sammelt, die längsten Serien, Zertifikate und Münzen.",
   "yourPosition": "Deine Position: #{rank}",
   "topXp": "Top XP",
   "topCoins": "Top Coins",
@@ -836,5 +836,20 @@
     "WEB": "Web",
     "PYTHON": "Python",
     "BUDDY": "Buddy"
-  }
+  },
+  "communityEvent": {
+    "COMPLETED_LESSON": "hat eine Lektion abgeschlossen",
+    "COMPLETED_EXERCISE": "hat eine Übung gelöst",
+    "COMPLETED_COURSE": "hat den Kurs {course} abgeschlossen",
+    "EARNED_CERTIFICATE": "hat ein Zertifikat erhalten",
+    "CERTIFICATE_ISSUED": "hat das Zertifikat für {course} erhalten",
+    "REACHED_LEVEL": "ist ein Level aufgestiegen",
+    "STARTED_COURSE": "hat einen Kurs begonnen",
+    "EARNED_ACHIEVEMENT": "hat einen Erfolg freigeschaltet",
+    "CREATED_PROJECT": "hat ein Projekt veröffentlicht",
+    "CREATED_POST": "hat etwas Neues gepostet",
+    "NEW_USER": "ist CodeBuddies beigetreten",
+    "DEFAULT": "hat etwas Neues gemacht"
+  },
+  "communityEmpty": "Noch keine Aktivität. Was die Leute machen, erscheint hier."
 }
