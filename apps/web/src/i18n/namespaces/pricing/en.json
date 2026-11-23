@@ -20,7 +20,7 @@
   },
   "pro": {
     "name": "CodeBuddies Pro",
-    "description": "Unlimited access to courses, exercises and premium perks.",
+    "description": "Every lesson, certificates included and extras for your room and avatar.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyBadge": "Recommended",
@@ -31,14 +31,13 @@
     "alreadySubscribed": "You're already Premium until {date}",
     "featuresTitle": "Everything included",
     "features": [
-      "Unlimited programming courses",
-      "Unlimited coding exercises",
-      "Interactive challenges",
-      "XP & achievements",
-      "Premium badge",
-      "Unlimited certificates",
-      "Early access to new features",
-      "Priority support"
+      "Every lesson in every course",
+      "Verifiable certificates included",
+      "The premium season pass",
+      "Premium colors for your avatar and items",
+      "Premium backgrounds and lighting for your room",
+      "Name effects included",
+      "Premium badge and up to 3 badges on display"
     ]
   },
   "certificate": {
