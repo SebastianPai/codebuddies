@@ -143,7 +143,7 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
       const res = await api.post<PremiumCheckoutResponse>("/subscriptions/premium/checkout", {
         billingInterval,
       });
-      openOverlayCheckout(res.providerSubscriptionId, "/welcome");
+      openOverlayCheckout(res.providerSubscriptionId, "/welcome?compra=ok");
     } catch (err) {
       setCheckoutError(describeCheckoutError(err));
     } finally {
@@ -157,7 +157,7 @@ export function PricingPageClient({ countryCode }: { countryCode?: string }) {
     setCheckingOutKey(packageKey);
     try {
       const res = await api.post<CoinCheckoutResponse>("/coins/purchases", { packageKey });
-      openOverlayCheckout(res.checkout.providerPaymentId, "/shop");
+      openOverlayCheckout(res.checkout.providerPaymentId, "/shop?compra=ok");
     } catch (err) {
       setCheckoutError(describeCheckoutError(err));
     } finally {
