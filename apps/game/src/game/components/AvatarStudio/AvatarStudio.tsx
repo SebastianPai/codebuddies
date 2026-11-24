@@ -56,7 +56,6 @@ export default function AvatarStudio({
     >
       <header className={styles.header}>
         <div>
-          <span>Avatar Studio</span>
           <h2>{t("avatar.studioTitle")}</h2>
         </div>
         <button

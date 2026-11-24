@@ -182,5 +182,6 @@
   "giftNoFriends": "Du kannst nur Freunden etwas schenken. Füge Freunde im Freunde-Panel hinzu.",
   "giftLoadingFriends": "Freunde werden geladen...",
   "personalItem": "Persönlich: du kannst nur eins besitzen",
-  "ownedPersonal": "Du hast es schon"
+  "ownedPersonal": "Du hast es schon",
+  "slotAll": "Alle"
 }

@@ -182,5 +182,6 @@
   "giftNoFriends": "Solo puedes regalar a tus amigos. Agrega amigos desde el panel de Amigos.",
   "giftLoadingFriends": "Cargando amigos...",
   "personalItem": "Personal: solo puedes tener uno",
-  "ownedPersonal": "Ya lo tienes"
+  "ownedPersonal": "Ya lo tienes",
+  "slotAll": "Todo"
 }

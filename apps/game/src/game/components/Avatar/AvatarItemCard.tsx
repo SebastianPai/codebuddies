@@ -28,7 +28,10 @@ export default function AvatarItemCard({
   const palette = paletteColors(slot === "BODY" ? "SKIN" : "COLOR");
   const isPremium = useIsPremium();
   const translation = inv.item.translations?.[0];
-  const itemName = translation?.name ?? t("avatar.itemCardUnnamed");
+  // Sin nombre cargado, el tipo de prenda dice más que "Sin nombre".
+  const slotKey = slot ? `commerce.slot${slot.charAt(0)}${slot.slice(1).toLowerCase()}` : "";
+  const slotName = slotKey && t(slotKey) !== slotKey ? t(slotKey) : null;
+  const itemName = translation?.name ?? slotName ?? t("avatar.itemCardUnnamed");
   const itemDescription = translation?.description ?? "";
 
   return (
