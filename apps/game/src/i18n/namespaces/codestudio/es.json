@@ -18,7 +18,7 @@
     "loading": "Cargando CodeStudio…",
     "cancel": "Cancelar",
     "close": "Cerrar",
-    "coins": "{count} coins",
+    "coins": "{count} monedas",
     "notEnoughCash": "Te faltan fondos: necesitas {amount}."
   },
   "errors": {
@@ -383,7 +383,7 @@
     "how2": "Sin monetización no hay ingresos, y los sueldos se pagan todos los días.",
     "how3": "Si la caja queda en rojo 7 días seguidos, la empresa quiebra.",
     "how4": "Los bugs se resuelven diagnosticando la causa: aciertas, aprendes y ganas XP.",
-    "how5": "Los logros pagan coins una sola vez por cuenta; repetir algo fácil da poca XP.",
+    "how5": "Los logros pagan monedas una sola vez por cuenta; repetir algo fácil da poca XP.",
     "legacyTitle": "Features del sistema anterior",
     "dangerTitle": "Zona de peligro",
     "dangerHint": "Eliminar la empresa borra todo su progreso. Tu nivel de fundador y tus logros se conservan.",
@@ -405,7 +405,7 @@
   "daily": {
     "title": "Misiones de hoy ({done}/{total})",
     "resets": "Nuevas en {hours} h {minutes} min",
-    "bonus": "Completa las 3: +{xp} XP y {coins} coins extra",
+    "bonus": "Completa las 3: +{xp} XP y {coins} monedas extra",
     "bonusDone": "¡Bono diario cobrado! Vuelve mañana por más.",
     "streak": "Racha: {days} días",
     "streakToday": "Ya jugaste hoy. Vuelve mañana para sumar.",

@@ -4,7 +4,7 @@
   "backgroundSelectorEmpty": "No hay fondos disponibles para tu cuenta.",
   "backgroundLocked": "Bloqueado",
   "backgroundPremium": "Premium",
-  "backgroundCoinsPrice": "{price} coins",
+  "backgroundCoinsPrice": "{price} monedas",
   "createModalTitle": "Crear Nueva Sala",
   "createNameIncompleteTitle": "Nombre incompleto",
   "createNameIncompleteMessage": "El nombre debe tener al menos 3 caracteres.",
