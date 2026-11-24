@@ -171,7 +171,7 @@ export default function ReferralsPage() {
           </div>
         </motion.section>
 
-        <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+        <section className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
           <ReferralMetricCard
             icon={<Users size={18} />}
             label={t("referrals.referralsMetricLabel")}

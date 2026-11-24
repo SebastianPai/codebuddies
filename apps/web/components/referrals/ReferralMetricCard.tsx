@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-
+// Cifra de referidos en fila (antes una cajita con ícono por cifra, con
+// colores blancos fijos que no se leían en el tema claro).
 export default function ReferralMetricCard({
   icon,
   label,
@@ -14,19 +14,13 @@ export default function ReferralMetricCard({
   helper?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-white/10 bg-[rgb(var(--card))] p-5"
-    >
-      <div className="flex items-center justify-between text-white/55">
-        <span className="text-xs font-black uppercase tracking-[0.25em]">
-          {label}
-        </span>
+    <div>
+      <p className="text-3xl font-extrabold tabular-nums">{value}</p>
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-[rgb(var(--secondary-text))]">
         <span className="text-[rgb(var(--primary))]">{icon}</span>
-      </div>
-      <p className="mt-4 text-4xl font-black tracking-tight">{value}</p>
-      {helper ? <p className="mt-2 text-sm text-white/45">{helper}</p> : null}
-    </motion.div>
+        {label}
+      </p>
+      {helper ? <p className="mt-1 text-xs text-[rgb(var(--secondary-text))]">{helper}</p> : null}
+    </div>
   );
 }
