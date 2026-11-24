@@ -2,7 +2,7 @@
 
 import { EarnXpWays } from "@/features/codestudio";
 import { useEffect, useState } from "react";
-import { Coins, Filter, Gift, Ticket, Zap } from "lucide-react";
+import { Filter, Gift, Ticket, Zap } from "lucide-react";
 import { toast } from "react-toastify";
 import { api } from "../../../utils/api";
 import {
@@ -111,7 +111,7 @@ export default function RewardsPage() {
               {t("site.rewardsCenterDescription")}
             </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="flex flex-wrap gap-x-10 gap-y-4">
             <Metric icon={<CurrencyIcon currency="coins" size={16} />} label={t("site.coinsLabel")} value={data?.summary.coins ?? 0} />
             <Metric icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} />} />} label="XP" value={data?.summary.xp ?? 0} />
             <Metric icon={<Gift size={16} />} label={t("gamification.objectsCount")} value={data?.summary.objects ?? 0} />
@@ -233,14 +233,15 @@ export default function RewardsPage() {
   );
 }
 
-function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
+function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) {
+  // Cifra en fila (sin cajita con ícono, que era el patrón de plantilla).
   return (
-    <div className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-4">
-      <div className="flex items-center justify-between text-[rgb(var(--secondary-text))]">
-        <span className="text-xs font-black uppercase">{label}</span>
+    <div>
+      <p className="text-3xl font-extrabold tabular-nums text-[rgb(var(--text))]">{value}</p>
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-[rgb(var(--secondary-text))]">
         <span className="text-[rgb(var(--primary))]">{icon}</span>
-      </div>
-      <p className="mt-2 text-2xl font-black text-[rgb(var(--text))]">{value}</p>
+        {label}
+      </p>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { CodeStudioMissions } from "@/features/codestudio";
 import { useEffect, useMemo, useState } from "react";
-import { Award, Coins, Gift, Target, Trophy, Zap } from "lucide-react";
+import { Award, Target, Zap } from "lucide-react";
 import { toast } from "react-toastify";
 import { api } from "../../../utils/api";
 import MissionCard from "../../../components/gamification/MissionCard";
@@ -87,14 +87,11 @@ export default function MissionsPage() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+        <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
           <Metric icon={<Target size={16} />} label={t("gamification.completedCount")} value={data.summary.completed} />
           <Metric icon={<Award size={16} />} label={t("gamification.pendingCount")} value={data.summary.pending} />
           <Metric icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} />} />} label="XP" value={data.summary.xpEarned} />
           <Metric icon={<CurrencyIcon currency="coins" size={16} />} label={t("site.coinsLabel")} value={data.summary.coinsEarned} />
-          <Metric icon={<Gift size={16} />} label={t("gamification.objectsCount")} value={data.summary.objectsEarned} />
-          <Metric icon={<Trophy size={16} />} label={t("gamification.levelLabel")} value={data.summary.level} />
-          <Metric icon={<Award size={16} />} label={t("gamification.claimedCount")} value={data.summary.claimed} />
         </div>
       </section>
 
@@ -124,13 +121,14 @@ export default function MissionsPage() {
 }
 
 function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) {
+  // Cifra en fila (sin cajita con ícono, que era el patrón de plantilla).
   return (
-    <div className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-4">
-      <div className="flex items-center justify-between text-[rgb(var(--secondary-text))]">
-        <span className="text-xs font-black uppercase">{label}</span>
+    <div>
+      <p className="text-3xl font-extrabold tabular-nums text-[rgb(var(--text))]">{value}</p>
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-[rgb(var(--secondary-text))]">
         <span className="text-[rgb(var(--primary))]">{icon}</span>
-      </div>
-      <p className="mt-2 text-2xl font-black text-[rgb(var(--text))]">{value}</p>
+        {label}
+      </p>
     </div>
   );
 }

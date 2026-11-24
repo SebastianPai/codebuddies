@@ -12,7 +12,6 @@ import {
 } from "../../../components/gamification/GamificationState";
 import type { AchievementsPayload } from "../../../components/gamification/gamification-types";
 import CodeStudioAchievements from "../../../components/gamification/CodeStudioAchievements";
-import { AchievementIcon } from "@/shared/ui/currency-icon";
 import { useTranslation } from "../../../src/i18n/useTranslation";
 
 export default function AchievementsPage() {
@@ -47,7 +46,7 @@ export default function AchievementsPage() {
         <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">
           {t("site.achievementsCollectionDescription")}
         </p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
           <Metric label={t("site.totalLabel")} value={data.summary.total} />
           <Metric label={t("site.unlockedLabel")} value={data.summary.unlocked} />
           <Metric label={t("site.lockedLabel")} value={data.summary.locked} />
@@ -110,12 +109,9 @@ export default function AchievementsPage() {
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-4">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-black uppercase text-[rgb(var(--secondary-text))]">{label}</span>
-        <AchievementIcon size={16} className="text-[rgb(var(--primary))]" />
-      </div>
-      <p className="mt-2 text-3xl font-black text-[rgb(var(--text))]">{value}</p>
+    <div>
+      <p className="text-3xl font-extrabold tabular-nums text-[rgb(var(--text))]">{value}</p>
+      <p className="mt-1 text-sm text-[rgb(var(--secondary-text))]">{label}</p>
     </div>
   );
 }
