@@ -262,7 +262,7 @@ export default function RewardBuilder({
               type="button"
               onClick={() => onChange(value.filter((current) => rewardKey(current) !== rewardKey(reward)))}
               className="text-red-300"
-              aria-label={t("gamification.deleteRewardNamed", { name: reward.label })}
+              aria-label={t("gamification.deleteRewardNamed", { name: reward.label ?? `${reward.amount ?? ""} ${reward.type}`.trim() })}
             >
               <Trash2 size={14} />
             </button>

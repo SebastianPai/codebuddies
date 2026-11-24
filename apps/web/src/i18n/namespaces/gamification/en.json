@@ -218,5 +218,17 @@
     "levelUpTitle": "New level reached",
     "view": "View",
     "close": "Close notice"
+  },
+  "rewardType": {
+    "COINS": "coins",
+    "XP": "XP",
+    "ITEM": "item",
+    "AVATAR_ITEM": "avatar item",
+    "FURNITURE": "furniture",
+    "PET": "pet",
+    "BADGE": "badge",
+    "TITLE": "title",
+    "ROLE": "role",
+    "CUSTOM": "reward"
   }
 }

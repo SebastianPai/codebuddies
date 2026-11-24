@@ -21,6 +21,12 @@ const iconByType: Record<string, React.ReactNode> = {
 
 export default function RewardChips({ rewards }: { rewards: RewardConfig[] }) {
   const t = useTranslation();
+  // El tipo llegaba crudo ("6 COINS", "1 AVATAR_ITEM"): se muestra traducido.
+  const typeLabel = (type: string) => {
+    const key = `gamification.rewardType.${type}`;
+    const label = t(key);
+    return label === key ? type.charAt(0) + type.slice(1).toLowerCase().replace(/_/g, " ") : label;
+  };
   if (!rewards.length) {
     return <span className="text-sm text-[rgb(var(--secondary-text))]">{t("gamification.noRewards")}</span>;
   }
@@ -35,7 +41,7 @@ export default function RewardChips({ rewards }: { rewards: RewardConfig[] }) {
             className="inline-flex items-center gap-1 rounded-md border border-[rgb(var(--border))] bg-[rgb(var(--background))] px-2.5 py-1 text-xs font-bold text-[rgb(var(--text))]"
           >
             <span className="text-[rgb(var(--primary))]">{iconByType[type] ?? iconByType.CUSTOM}</span>
-            {reward.label ?? `${reward.amount ? `${reward.amount} ` : ""}${type}`}
+            {reward.label ?? `${reward.amount ? `${reward.amount} ` : ""}${typeLabel(type)}`}
           </span>
         );
       })}

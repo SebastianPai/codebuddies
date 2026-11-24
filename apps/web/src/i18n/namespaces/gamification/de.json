@@ -218,5 +218,17 @@
     "levelUpTitle": "Neues Level erreicht",
     "view": "Ansehen",
     "close": "Hinweis schließen"
+  },
+  "rewardType": {
+    "COINS": "Münzen",
+    "XP": "XP",
+    "ITEM": "Objekt",
+    "AVATAR_ITEM": "Avatar-Kleidung",
+    "FURNITURE": "Möbel",
+    "PET": "Haustier",
+    "BADGE": "Abzeichen",
+    "TITLE": "Titel",
+    "ROLE": "Rolle",
+    "CUSTOM": "Belohnung"
   }
 }
