@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Save } from "lucide-react";
+import { toast } from "react-toastify";
 import MissionCard from "../../../../components/gamification/MissionCard";
 import RewardBuilder from "./RewardBuilder";
 import ConditionSelector from "./ConditionSelector";
@@ -84,6 +85,10 @@ export default function MissionAdminForm({
         ...form,
         rewards: previewRewards,
       });
+    } catch (err) {
+      // Antes un error (por ejemplo un 400 de la API) no mostraba nada y
+      // parecía que el botón no hacía nada.
+      toast.error(err instanceof Error && err.message ? err.message : t("common.unexpectedError"));
     } finally {
       setSaving(false);
     }

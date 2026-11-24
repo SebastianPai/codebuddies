@@ -2,8 +2,8 @@
   "loading": "Cargando...",
   "title": "Animaciones",
   "new": "Nueva",
-  "newAnimation": "Nueva animacion",
-  "editAnimation": "Editar animacion",
+  "newAnimation": "Nueva animación",
+  "editAnimation": "Editar animación",
   "preview": "Vista previa",
   "name": "Nombre",
   "variant": "Variante",
@@ -15,7 +15,7 @@
   "uploading": "Subiendo...",
   "upload": "Subir",
   "uploaded": "Subido",
-  "saved": "Animacion guardada",
-  "saveError": "No se pudo guardar la animacion",
-  "deleteError": "No se pudo eliminar la animacion"
+  "saved": "Animación guardada",
+  "saveError": "No se pudo guardar la animación",
+  "deleteError": "No se pudo eliminar la animación"
 }

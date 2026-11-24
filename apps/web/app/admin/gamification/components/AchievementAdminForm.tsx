@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Lock, Save } from "lucide-react";
+import { toast } from "react-toastify";
 import RewardBuilder from "./RewardBuilder";
 import ConditionSelector from "./ConditionSelector";
 import { Field, SelectField, Textarea, Toggle } from "./AdminFields";
@@ -63,6 +64,8 @@ export default function AchievementAdminForm({
     setSaving(true);
     try {
       await onSubmit({ ...form, rewards: previewRewards });
+    } catch (err) {
+      toast.error(err instanceof Error && err.message ? err.message : t("common.unexpectedError"));
     } finally {
       setSaving(false);
     }
