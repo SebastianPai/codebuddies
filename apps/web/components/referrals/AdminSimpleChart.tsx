@@ -27,7 +27,7 @@ export default function AdminSimpleChart({
   points: SimpleChartPoint[];
 }) {
   return (
-    <section className="rounded-3xl border border-zinc-800 bg-[#111111] p-6">
+    <section className="rounded-3xl border border-zinc-800 bg-[rgb(var(--card))] p-6">
       <div className="mb-5">
         <h2 className="text-xl font-black">{title}</h2>
         {subtitle ? <p className="mt-1 text-sm text-zinc-500">{subtitle}</p> : null}

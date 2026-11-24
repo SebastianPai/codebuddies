@@ -56,10 +56,7 @@ export default function MyCertificatesPage() {
     <div className="min-h-screen bg-[rgb(var(--background))] text-[rgb(var(--text))] px-4 py-10">
       <main className="max-w-6xl mx-auto space-y-8">
         <header>
-          <p className="font-mono text-sm uppercase text-[rgb(var(--primary))]">
-            {t("site.academy")}
-          </p>
-          <h1 className="text-4xl md:text-6xl font-black uppercase">
+          <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl [font-family:var(--font-home-display),system-ui,sans-serif]">
             {t("site.myCertificatesTitle")}
           </h1>
         </header>
@@ -88,7 +85,7 @@ export default function MyCertificatesPage() {
             >
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <h2 className="flex items-center gap-3 text-2xl font-black uppercase">
+                  <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight">
                     {getCourseTitle(certificate, t("site.courseWithoutTitleFallback"))}
                     {certificate.revoked && (
                       <span className="rounded-full border-2 border-red-500 bg-red-500/10 px-2 py-0.5 text-xs font-black text-red-400">

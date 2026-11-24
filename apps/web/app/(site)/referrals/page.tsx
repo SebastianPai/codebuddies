@@ -72,7 +72,7 @@ export default function ReferralsPage() {
 
   if (error || !overview) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] px-4 py-8 text-white md:px-8">
+      <div className="min-h-screen bg-[rgb(var(--background))] px-4 py-8 text-white md:px-8">
         <div className="mx-auto max-w-6xl">
           <ReferralEmptyState
             title={t("referrals.loadErrorTitle")}
@@ -81,7 +81,7 @@ export default function ReferralsPage() {
               <button
                 type="button"
                 onClick={() => void loadData()}
-                className="rounded-2xl bg-[#d5ff3f] px-4 py-3 font-bold text-black"
+                className="rounded-2xl bg-[rgb(var(--button))] px-4 py-3 font-bold text-[rgb(var(--button-text))]"
               >
                 {t("gamification.retry")}
               </button>
@@ -115,16 +115,16 @@ export default function ReferralsPage() {
     : [];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-[rgb(var(--background))] text-white">
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[32px] border border-white/10 bg-[#111111] p-6 md:p-8"
+          className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6 md:p-8"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#d5ff3f]/30 bg-[#d5ff3f]/10 px-3 py-1 text-xs font-black uppercase tracking-[0.25em] text-[#d5ff3f]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[rgb(var(--primary))]/30 bg-[rgb(var(--button))]/10 px-3 py-1 text-xs font-black uppercase tracking-[0.25em] text-[rgb(var(--primary))]">
                 <Sparkles size={14} />
                 {t("referrals.programBadge")}
               </div>
@@ -137,7 +137,7 @@ export default function ReferralsPage() {
             </div>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 self-start rounded-2xl border border-white/10 px-4 py-3 text-sm font-bold text-white transition hover:border-[#d5ff3f] hover:text-[#d5ff3f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5ff3f]"
+              className="inline-flex items-center gap-2 self-start rounded-2xl border border-white/10 px-4 py-3 text-sm font-bold text-white transition hover:border-[rgb(var(--primary))] hover:text-[rgb(var(--primary))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))]"
             >
               <ArrowLeft size={16} />
               {t("referrals.backToDashboard")}
@@ -149,7 +149,7 @@ export default function ReferralsPage() {
               <p className="text-xs font-black uppercase tracking-[0.25em] text-white/45">
                 {t("referrals.referralCodeLabel")}
               </p>
-              <p className="mt-3 break-words text-4xl font-black text-[#d5ff3f] md:text-5xl">
+              <p className="mt-3 break-words text-4xl font-black text-[rgb(var(--primary))] md:text-5xl">
                 {overview.profile.referralCode}
               </p>
             </div>
@@ -213,7 +213,7 @@ export default function ReferralsPage() {
         </section>
 
         {overview.incomingReferral ? (
-          <section className="mt-6 rounded-[32px] border border-[#d5ff3f]/30 bg-[#d5ff3f]/10 p-6">
+          <section className="mt-6 rounded-[32px] border border-[rgb(var(--primary))]/30 bg-[rgb(var(--button))]/10 p-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-2xl font-black">
@@ -223,7 +223,7 @@ export default function ReferralsPage() {
                   {t("referrals.invitedByDescription", { username: overview.incomingReferral.referrer.username })}
                 </p>
               </div>
-              <span className="rounded-full bg-black px-4 py-2 text-sm font-black text-[#d5ff3f]">
+              <span className="rounded-full bg-black px-4 py-2 text-sm font-black text-[rgb(var(--primary))]">
                 {overview.incomingReferral.completed
                   ? t("referrals.readyToValidate")
                   : t("referrals.pendingCountSuffix", { count: overview.incomingReferral.missing.length })}
@@ -258,7 +258,7 @@ export default function ReferralsPage() {
 
         <div className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-6">
-            <section className="rounded-[32px] border border-white/10 bg-[#111111] p-6">
+            <section className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6">
               <h2 className="text-2xl font-black">{t("referrals.programProgressTitle")}</h2>
               <p className="mt-2 text-sm text-white/55">
                 {t("referrals.programProgressDescription")}
@@ -284,7 +284,7 @@ export default function ReferralsPage() {
                   <p className="text-xs font-black uppercase text-white/40">
                     {t("referrals.nextRewardLabel2")}
                   </p>
-                  <p className="mt-2 text-sm font-bold text-[#d5ff3f]">
+                  <p className="mt-2 text-sm font-bold text-[rgb(var(--primary))]">
                     {nextRewardDetails.length
                       ? nextRewardDetails.join(" + ")
                       : nextRewardLabel}
@@ -293,7 +293,7 @@ export default function ReferralsPage() {
               </div>
             </section>
 
-            <section className="rounded-[32px] border border-white/10 bg-[#111111] p-6">
+            <section className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6">
               <h2 className="text-2xl font-black">{t("referrals.rewardTreeTitle")}</h2>
               <p className="mt-2 text-sm text-white/55">
                 {t("referrals.rewardTreeDescription")}
@@ -305,7 +305,7 @@ export default function ReferralsPage() {
                       key={reward.id}
                       className={`rounded-2xl border p-4 ${
                         reward.progressState === "CURRENT"
-                          ? "border-[#d5ff3f]/50 bg-[#d5ff3f]/10"
+                          ? "border-[rgb(var(--primary))]/50 bg-[rgb(var(--button))]/10"
                           : "border-white/10 bg-black"
                       }`}
                     >
@@ -329,7 +329,7 @@ export default function ReferralsPage() {
                               t("referrals.rewardConfiguredFallback")}
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-black text-[#d5ff3f]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-black text-[rgb(var(--primary))]">
                           {reward.progressState === "COMPLETED" ? (
                             <CheckCircle2 size={14} />
                           ) : null}
@@ -351,7 +351,7 @@ export default function ReferralsPage() {
               </div>
             </section>
 
-            <section className="rounded-[32px] border border-white/10 bg-[#111111] p-6">
+            <section className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-black">{t("referrals.yourReferralsTitle")}</h2>
@@ -374,7 +374,7 @@ export default function ReferralsPage() {
           </div>
 
           <div className="space-y-6">
-            <section className="rounded-[32px] border border-white/10 bg-[#111111] p-6">
+            <section className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6">
               <h2 className="text-2xl font-black">{t("referrals.monthlyRankingTitle")}</h2>
               <p className="mt-2 text-sm text-white/55">
                 {t("referrals.currentSeasonLabel", { season: overview.leaderboard.season?.name ?? t("referrals.noActiveSeasonHelper") })}
@@ -394,7 +394,7 @@ export default function ReferralsPage() {
                           {t("referrals.validCountSuffix", { count: entry.validatedReferrals })}
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#d5ff3f]/10 px-3 py-1 text-xs font-black text-[#d5ff3f]">
+                      <span className="rounded-full bg-[rgb(var(--button))]/10 px-3 py-1 text-xs font-black text-[rgb(var(--primary))]">
                         {t("referrals.levelBadge", { level: entry.user.level ?? 0 })}
                       </span>
                     </div>
@@ -408,7 +408,7 @@ export default function ReferralsPage() {
               </div>
             </section>
 
-            <section className="rounded-[32px] border border-white/10 bg-[#111111] p-6">
+            <section className="rounded-[32px] border border-white/10 bg-[rgb(var(--card))] p-6">
               <h2 className="text-2xl font-black">{t("referrals.rewardHistoryTitle")}</h2>
               <p className="mt-2 text-sm text-white/55">
                 {t("referrals.rewardHistoryDescription")}

@@ -12,8 +12,8 @@ export default function ReferralEmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-3xl border border-dashed border-white/10 bg-[#111111] p-8 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-[#d5ff3f]">
+    <div className="rounded-3xl border border-dashed border-white/10 bg-[rgb(var(--card))] p-8 text-center">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-[rgb(var(--primary))]">
         <Inbox size={26} />
       </div>
       <h3 className="mt-4 text-2xl font-black">{title}</h3>

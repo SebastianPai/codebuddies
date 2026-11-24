@@ -29,7 +29,7 @@ function Avatar({
   }
 
   return (
-    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d5ff3f] font-black text-black">
+    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[rgb(var(--button))] font-black text-black">
       {username.slice(0, 1).toUpperCase()}
     </div>
   );
@@ -46,7 +46,7 @@ export default function ReferralUserTable({
   return (
     <>
       <div className="hidden overflow-hidden rounded-3xl border border-white/10 lg:block">
-        <table className="w-full table-fixed bg-[#111111] text-left text-sm">
+        <table className="w-full table-fixed bg-[rgb(var(--card))] text-left text-sm">
           <thead className="bg-black/40 text-white/55">
             <tr>
               <th className="px-5 py-4 font-bold">{t("referrals.user")}</th>
@@ -109,7 +109,7 @@ export default function ReferralUserTable({
           return (
             <article
               key={referral.id}
-              className="rounded-3xl border border-white/10 bg-[#111111] p-5"
+              className="rounded-3xl border border-white/10 bg-[rgb(var(--card))] p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">

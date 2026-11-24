@@ -33,7 +33,7 @@ export default function ReferralProgressBar({
         aria-label={t("referrals.progressLabel", { current, target: safeTarget })}
       >
         <div
-          className="h-full rounded-full bg-[#d5ff3f] transition-all duration-500"
+          className="h-full rounded-full bg-[rgb(var(--button))] transition-all duration-500"
           style={{ width: `${width}%` }}
         />
       </div>

@@ -1,10 +1,10 @@
 {
-  "title": "Battle Pass",
+  "title": "Pase de temporada",
   "pageDescription": "Sube de nivel jugando y aprendiendo, y reclama recompensas en el track gratuito o premium.",
-  "loadError": "No pudimos cargar el Battle Pass",
+  "loadError": "No pudimos cargar el pase de temporada",
   "retry": "Reintentar",
   "noActiveSeason": "No hay una temporada activa en este momento",
-  "noActiveSeasonDescription": "Vuelve pronto -- la siguiente temporada del Battle Pass estará disponible en breve.",
+  "noActiveSeasonDescription": "Vuelve pronto: la siguiente temporada estará disponible en breve.",
   "level": "Nivel",
   "levelShort": "Nv.",
   "pageDescriptionDaily": "Entra cada día y desbloquea una recompensa nueva. Si faltas un día no pierdes nada: sigues donde ibas.",

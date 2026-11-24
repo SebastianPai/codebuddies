@@ -252,7 +252,7 @@
   "effectKeyLabel": "Efecto",
   "effectKeyHint": "Qué efecto de @codebuddies/visual-effects desbloquea este item. Un item por efecto.",
   "effectItemTitle": "Item de Efecto de Nombre",
-  "effectItemDescription": "Un item cosmético que desbloquea un efecto visual Premium para que quien lo compre lo use como su Efecto de Nombre. Comprable, regalable, y otorgable como recompensa del Battle Pass.",
+  "effectItemDescription": "Un item cosmético que desbloquea un efecto visual Premium para que quien lo compre lo use como su Efecto de Nombre. Comprable, regalable, y otorgable como recompensa del pase de temporada.",
   "spriteOffsetTitle": "Posición del sprite",
   "spriteOffsetHint": "Ajuste fino en píxeles de cómo se ve la imagen sobre la tile, por dirección. No cambia el footprint, la colisión ni el anclaje: solo desplaza el sprite para compensar cómo fue exportado el arte.",
   "spriteOffsetX": "Offset X",
