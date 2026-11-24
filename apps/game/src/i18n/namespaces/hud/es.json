@@ -51,7 +51,7 @@
     "chatPlaceholder": "Enviar mensaje...",
     "send": "ENVIAR",
     "chatThemeTitle": "Color del chat",
-    "onlineCount": "{count} conectados"
+    "onlineCount": "{count} en línea"
   },
   "room": {
     "currentLabel": "Sala actual",
