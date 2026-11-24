@@ -68,7 +68,7 @@ export class PetService {
       where: { userId },
       orderBy: { createdAt: 'asc' },
     });
-    if (!pet) throw new NotFoundException('No tenés una mascota');
+    if (!pet) throw new NotFoundException('No tienes una mascota');
     return pet;
   }
 
@@ -152,7 +152,7 @@ export class PetService {
         data: { coins: { decrement: price } },
       });
       if (debited.count === 0) {
-        throw new BadRequestException('No tenés monedas suficientes');
+        throw new BadRequestException('No tienes monedas suficientes');
       }
       await tx.coinTransaction.create({
         data: { userId, amount: -price, reason: `pet-trick:${trick}` },
@@ -192,7 +192,7 @@ export class PetService {
         this.prisma.item.findUnique({ where: { id: itemId } }),
       ]);
       if (!owned || owned.amount <= 0) {
-        throw new BadRequestException('No tenés ese accesorio');
+        throw new BadRequestException('No tienes ese accesorio');
       }
       if (item?.category !== PET_ACCESSORY_CATEGORY) {
         throw new BadRequestException('Eso no es un accesorio de mascota');
@@ -211,7 +211,7 @@ export class PetService {
   ) {
     const existing = await this.prisma.pet.findFirst({ where: { userId } });
     if (existing) {
-      throw new BadRequestException('Ya tenés una mascota');
+      throw new BadRequestException('Ya tienes una mascota');
     }
 
     let itemId: string | null = null;
@@ -221,7 +221,7 @@ export class PetService {
         where: { userId_itemId: { userId, itemId: input.itemId } },
       });
       if (!owned) {
-        throw new BadRequestException('No tenés ese item en el inventario');
+        throw new BadRequestException('No tienes ese item en el inventario');
       }
       itemId = input.itemId;
     }
@@ -252,7 +252,7 @@ export class PetService {
 
     const existing = await this.prisma.pet.findFirst({ where: { userId } });
     if (existing) {
-      throw new BadRequestException('Ya tenés una mascota');
+      throw new BadRequestException('Ya tienes una mascota');
     }
 
     const pet = await this.prisma.$transaction(async (tx) => {
@@ -263,7 +263,7 @@ export class PetService {
         data: { coins: { decrement: price } },
       });
       if (debited.count === 0) {
-        throw new BadRequestException('No tenés monedas suficientes');
+        throw new BadRequestException('No tienes monedas suficientes');
       }
 
       await tx.coinTransaction.create({

@@ -107,7 +107,7 @@ export class ProgressController {
     @Param('userId') userId: string,
   ) {
     if (req.user.userId !== userId && req.user.role !== Role.ADMIN) {
-      throw new ForbiddenException('No podés ver el progreso de otro usuario');
+      throw new ForbiddenException('No puedes ver el progreso de otro usuario');
     }
     return this.progressService.getUserProgress(userId);
   }

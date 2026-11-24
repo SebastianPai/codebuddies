@@ -979,7 +979,7 @@ export class ItemsService {
     if (!recipient)
       throw new NotFoundException('Usuario destinatario no encontrado');
     if (recipient.id === senderId) {
-      throw new BadRequestException('No podés regalarte un item a vos mismo');
+      throw new BadRequestException('No puedes regalarte un item a ti mismo');
     }
     // Solo se regala a gente de la lista de amigos (amistad aceptada).
     const friends = await this.prisma.friendship.findFirst({

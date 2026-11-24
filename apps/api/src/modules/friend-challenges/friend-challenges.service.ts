@@ -23,7 +23,7 @@ export class FriendChallengesService {
     });
     if (!opponent) throw new NotFoundException('Usuario no encontrado');
     if (opponent.id === challengerId) {
-      throw new BadRequestException('No podés retarte a vos mismo');
+      throw new BadRequestException('No puedes retarte a ti mismo');
     }
 
     const friendship = await this.prisma.friendship.findFirst({
@@ -36,7 +36,7 @@ export class FriendChallengesService {
       },
     });
     if (!friendship) {
-      throw new ForbiddenException('Solo podés retar a amigos aceptados');
+      throw new ForbiddenException('Solo puedes retar a amigos aceptados');
     }
 
     const course = await this.prisma.course.findUnique({

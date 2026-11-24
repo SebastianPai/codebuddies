@@ -343,7 +343,7 @@ export class IdentityService {
       const unlocked = await this.getUnlockedEffectIds(userId);
       if (!unlocked.includes(dto.nameEffectId)) {
         throw new ForbiddenException(
-          'No tenés este efecto de nombre desbloqueado',
+          'No tienes este efecto de nombre desbloqueado',
         );
       }
     }

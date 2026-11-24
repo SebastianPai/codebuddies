@@ -47,7 +47,7 @@ export class ContentDiscussionService {
     const comment = await this.prisma.contentComment.findUnique({ where: { id: commentId } });
     if (!comment) throw new NotFoundException('Comentario no encontrado');
     if (comment.userId !== userId && !isAdmin) {
-      throw new ForbiddenException('No podés eliminar el comentario de otro usuario');
+      throw new ForbiddenException('No puedes eliminar el comentario de otro usuario');
     }
     await this.prisma.contentComment.delete({ where: { id: commentId } });
     return { success: true };

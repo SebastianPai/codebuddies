@@ -269,7 +269,7 @@ export class BadgesService {
     const unique = [...new Set(types)];
     const invalid = unique.filter((type) => !qualifying.includes(type));
     if (invalid.length > 0) {
-      throw new BadRequestException('No podés mostrar una insignia que no tenés.');
+      throw new BadRequestException('No puedes mostrar una insignia que no tienes.');
     }
     if (unique.length > maxSelectable) {
       throw new BadRequestException(`Tu cuenta puede mostrar hasta ${maxSelectable} insignia(s) a la vez.`);

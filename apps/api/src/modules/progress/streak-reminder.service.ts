@@ -64,7 +64,7 @@ export class StreakReminderService {
         userId: user.id,
         type: NotificationType.STREAK_AT_RISK,
         title: `Tu racha de ${user.streak} día${user.streak === 1 ? '' : 's'} está en riesgo`,
-        body: `Se rompe en ${hoursLeft}h si no completás una lección o ejercicio hoy.`,
+        body: `Se rompe en ${hoursLeft}h si no completas una lección o ejercicio hoy.`,
         metadata: { streak: user.streak, hoursLeft },
       });
     }
