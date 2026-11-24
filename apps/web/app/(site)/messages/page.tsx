@@ -854,6 +854,15 @@ const MessageList = memo(function MessageList({
   onReact: (messageId: string, emoji: string) => void;
 }) {
   const t = useTranslation();
+  // Conversación nueva: antes quedaba un espacio negro sin ninguna indicación.
+  if (messages.length === 0) {
+    return (
+      <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-2 px-6 text-center">
+        <p className="font-semibold">{t("chat.emptyConversationTitle")}</p>
+        <p className="max-w-xs text-sm text-[rgb(var(--secondary-text))]">{t("chat.emptyConversationText")}</p>
+      </div>
+    );
+  }
   return (
     <>
       {messages.map((message) => {

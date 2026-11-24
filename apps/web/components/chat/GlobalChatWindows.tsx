@@ -237,6 +237,11 @@ function MiniBubble({ conversation, myId, onClose, onOpen }: any) {
         onScroll={handleScroll}
         className="flex-1 overflow-y-auto bg-[rgb(var(--background))] p-4 space-y-3"
       >
+        {messages.length === 0 && (
+          <p className="px-2 pt-6 text-center text-sm text-[rgb(var(--secondary-text))]">
+            {t("chat.emptyConversationText")}
+          </p>
+        )}
         {messages.map((msg) => {
           const isMine = msg.senderId === myId;
           return (
