@@ -2,7 +2,6 @@
 
 import { memo, useEffect, useState } from "react";
 import type { ReactElement } from "react";
-import { sileo } from "sileo";
 import "./LeftSidebar.css";
 
 import AvatarPreview from "../AvatarEditor/AvatarPreview";
@@ -291,32 +290,9 @@ function LeftSidebar({
         </svg>
       ),
     },
-    {
-      name: t("hud.sidebar.tournaments"),
-      slot: "ICON_TOURNAMENTS",
-      // Todavía no existe ningún backend de torneos (sin controller, sin
-      // modelo Prisma) — antes este botón no hacía absolutamente nada al
-      // clickearlo (ni siquiera un onClick). Este aviso es honesto: informa
-      // que viene pronto en vez de fingir que el clic hizo algo.
-      onClick: () =>
-        sileo.info({
-          title: t("hud.sidebar.tournamentsComingSoonTitle"),
-          description: t("hud.sidebar.tournamentsComingSoonMessage"),
-        }),
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
-          <path d="M12 3v18" />
-        </svg>
-      ),
-    },
+    // "Torneos" se quitó del menú: no existe todavía (sin backend) y solo
+    // mostraba un aviso de "muy pronto" en el lugar más visible del juego.
+    // Las claves hud.sidebar.tournaments* quedan para cuando exista.
     {
       name: t("hud.sidebar.shop"),
       slot: "ICON_SHOP",
