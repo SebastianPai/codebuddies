@@ -66,6 +66,7 @@ export function DashboardPage() {
           <LearningSection
             level={metrics.level}
             xp={metrics.xp}
+            levelStart={metrics.levelStart}
             nextLevel={metrics.nextLevel}
             xpRemaining={metrics.xpRemaining}
             continueLearning={continueLearning}

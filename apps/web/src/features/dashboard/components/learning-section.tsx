@@ -14,6 +14,7 @@ type LoadStatus = "loading" | "error" | "ready";
 interface LearningSectionProps {
   level: number;
   xp: number;
+  levelStart: number;
   nextLevel: number;
   xpRemaining: number;
   continueLearning: ContinueLearningCourse[];
@@ -33,6 +34,7 @@ export function courseHref(course: ContinueLearningCourse) {
 export function LearningSection({
   level,
   xp,
+  levelStart,
   nextLevel,
   xpRemaining,
   continueLearning,
@@ -60,7 +62,7 @@ export function LearningSection({
             <div className="h-4 overflow-hidden rounded-full bg-[rgb(var(--border))]">
               <motion.div
                 initial={{ width: 0 }}
-                animate={{ width: `${Math.min((xp / nextLevel) * 100, 100)}%` }}
+                animate={{ width: `${Math.min(Math.max(((xp - levelStart) / Math.max(nextLevel - levelStart, 1)) * 100, 0), 100)}%` }}
                 transition={{ duration: 1 }}
                 className="h-full bg-[rgb(var(--button))]"
               />

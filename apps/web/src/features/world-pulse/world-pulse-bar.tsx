@@ -1,13 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, Flame, Sparkles, Target, Zap } from "lucide-react";
 import { useTranslation } from "@/i18n/useTranslation";
 import { Skeleton } from "@/shared/ui";
 import { classNames } from "@/shared/utils/class-names";
 import { useWorldPulse } from "./use-world-pulse";
 
-import { CurrencyIcon } from "@/shared/ui/currency-icon";
 function PulseDot({ tone }: { tone: "light" | "dark" }) {
   return (
     <span className="relative flex h-2.5 w-2.5">
@@ -23,39 +21,6 @@ function PulseDot({ tone }: { tone: "light" | "dark" }) {
         )}
       />
     </span>
-  );
-}
-
-interface StatChipProps {
-  icon: React.ReactNode;
-  value: number;
-  label: string;
-  tone: "light" | "dark";
-}
-
-function StatChip({ icon, value, label, tone }: StatChipProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className={classNames(
-        "flex items-center gap-3 rounded-2xl border px-4 py-3",
-        tone === "light"
-          ? "border-white/10 bg-white/5"
-          : "border-[rgb(var(--border))] bg-[rgb(var(--background))]",
-      )}
-    >
-      <span className="text-[rgb(var(--primary))]">{icon}</span>
-      <div className="min-w-0">
-        <p className={classNames("text-lg font-black leading-none", tone === "light" ? "text-white" : "text-[rgb(var(--text))]")}>
-          {value.toLocaleString()}
-        </p>
-        <p className={classNames("mt-1 truncate text-xs uppercase tracking-wide", tone === "light" ? "text-white/50" : "text-[rgb(var(--secondary-text))]")}>
-          {label}
-        </p>
-      </div>
-    </motion.div>
   );
 }
 
@@ -87,57 +52,37 @@ export function WorldPulseBar({ variant = "landing", className }: WorldPulseBarP
 
   if (!pulse) return null;
 
+  // Una línea de texto con lo que de verdad pasó hoy. Antes eran 6 cajitas
+  // con ícono, casi todas en cero ("0 certificados obtenidos hoy"), y cada
+  // una repetía el número dos veces.
+  const items = [
+    { value: pulse.onlineNow, key: "site.worldPulseOnlineNow" },
+    { value: pulse.today.exercisesCompleted, key: "site.worldPulseExercisesToday" },
+    { value: pulse.today.missionsCompleted, key: "site.worldPulseMissionsToday" },
+    { value: pulse.today.certificatesEarned, key: "site.worldPulseCertificatesToday" },
+    { value: pulse.today.xpEarned, key: "site.worldPulseXpToday" },
+    { value: pulse.today.coinsEarned, key: "site.worldPulseCoinsToday" },
+  ].filter((item) => item.value > 0);
+  if (items.length === 0) return null;
+
   return (
-    <div className={className}>
-      <div className="mb-4 flex items-center gap-2">
-        <PulseDot tone={tone} />
-        <p
-          className={classNames(
-            "font-mono text-sm uppercase tracking-wide",
-            tone === "light" ? "text-white/70" : "text-[rgb(var(--secondary-text))]",
-          )}
-        >
-          {t("site.worldPulseTitle")}
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-3">
-        <StatChip
-          tone={tone}
-          icon={<Sparkles size={18} />}
-          value={pulse.onlineNow}
-          label={t("site.worldPulseOnlineNow", { count: pulse.onlineNow })}
-        />
-        <StatChip
-          tone={tone}
-          icon={<Target size={18} />}
-          value={pulse.today.exercisesCompleted}
-          label={t("site.worldPulseExercisesToday", { count: pulse.today.exercisesCompleted })}
-        />
-        <StatChip
-          tone={tone}
-          icon={<Flame size={18} />}
-          value={pulse.today.missionsCompleted}
-          label={t("site.worldPulseMissionsToday", { count: pulse.today.missionsCompleted })}
-        />
-        <StatChip
-          tone={tone}
-          icon={<Award size={18} />}
-          value={pulse.today.certificatesEarned}
-          label={t("site.worldPulseCertificatesToday", { count: pulse.today.certificatesEarned })}
-        />
-        <StatChip
-          tone={tone}
-          icon={<Zap size={18} />}
-          value={pulse.today.xpEarned}
-          label={t("site.worldPulseXpToday", { count: pulse.today.xpEarned })}
-        />
-        <StatChip
-          tone={tone}
-          icon={<CurrencyIcon currency="coins" size={18} />}
-          value={pulse.today.coinsEarned}
-          label={t("site.worldPulseCoinsToday", { count: pulse.today.coinsEarned })}
-        />
-      </div>
+    <div
+      className={classNames(
+        "flex flex-wrap items-center gap-x-3 gap-y-1 text-sm",
+        tone === "light" ? "text-white/75" : "text-[rgb(var(--secondary-text))]",
+        className,
+      )}
+    >
+      <PulseDot tone={tone} />
+      <span className={classNames("font-semibold", tone === "light" ? "text-white" : "text-[rgb(var(--text))]")}>
+        {t("site.worldPulseTitle")}:
+      </span>
+      {items.map((item, index) => (
+        <span key={item.key}>
+          {index > 0 && <span aria-hidden="true" className="mr-3 opacity-50">·</span>}
+          {t(item.key, { count: item.value.toLocaleString() })}
+        </span>
+      ))}
     </div>
   );
 }

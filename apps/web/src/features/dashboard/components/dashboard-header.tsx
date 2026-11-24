@@ -23,7 +23,7 @@ export function DashboardHeader({ user, xp, coins, streak, rank }: DashboardHead
       label: t("site.coinsLabel"),
       value: <RarityText effect="goldRank">{coins.toLocaleString()}</RarityText>,
     },
-    { icon: <AppIcon slot="ICON_RANKINGS" size={18} fallback={<Trophy size={18} />} />, label: t("dashboard.rank"), value: rank ? `#${rank}` : "-" },
+    ...(rank ? [{ icon: <AppIcon slot="ICON_RANKINGS" size={18} fallback={<Trophy size={18} />} />, label: t("dashboard.rank"), value: `#${rank}` }] : []),
   ];
   return (
     <section className="mb-8">
@@ -40,17 +40,17 @@ export function DashboardHeader({ user, xp, coins, streak, rank }: DashboardHead
               {t("dashboard.description")}
             </p>
           </div>
-          <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-4 xl:w-auto">
+          <dl className="flex flex-wrap gap-x-10 gap-y-5">
             {stats.map((stat) => (
-              <div key={stat.label} className="min-w-0 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-4">
-                <div className="mb-3 flex items-center justify-between">
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt className="mt-1 flex items-center gap-1.5 text-sm text-[rgb(var(--secondary-text))]">
                   <span className="text-[rgb(var(--primary))]">{stat.icon}</span>
-                  <span className="text-xs font-bold uppercase text-[rgb(var(--secondary-text))]">{stat.label}</span>
-                </div>
-                <h3 className="truncate text-2xl font-black">{stat.value}</h3>
+                  {stat.label}
+                </dt>
+                <dd className="text-3xl font-extrabold tabular-nums">{stat.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
