@@ -851,5 +851,29 @@
     "NEW_USER": "se unió a CodeBuddies",
     "DEFAULT": "hizo algo nuevo"
   },
-  "communityEmpty": "Todavía no hay actividad. Lo que hagan las personas aparece aquí."
+  "communityEmpty": "Todavía no hay actividad. Lo que hagan las personas aparece aquí.",
+  "notificationCategory": {
+    "REFERIDOS": "Referidos",
+    "REFERRALS": "Referidos",
+    "MISIONES": "Misiones",
+    "MISSIONS": "Misiones",
+    "LOGROS": "Logros",
+    "ACHIEVEMENTS": "Logros",
+    "AMIGOS": "Amigos",
+    "FRIENDS": "Amigos",
+    "CURSOS": "Cursos",
+    "COURSES": "Cursos",
+    "RECOMPENSAS": "Recompensas",
+    "REWARDS": "Recompensas",
+    "SALAS": "Salas",
+    "ROOMS": "Salas",
+    "RACHA": "Racha",
+    "STREAK": "Racha",
+    "RETOS": "Retos",
+    "CHALLENGES": "Retos",
+    "RANKING": "Ranking",
+    "SISTEMA": "Sistema",
+    "SYSTEM": "Sistema"
+  },
+  "notificationRepeats": "y {count} avisos iguales"
 }

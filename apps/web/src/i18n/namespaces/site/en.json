@@ -851,5 +851,29 @@
     "NEW_USER": "joined CodeBuddies",
     "DEFAULT": "did something new"
   },
-  "communityEmpty": "No activity yet. What people do shows up here."
+  "communityEmpty": "No activity yet. What people do shows up here.",
+  "notificationCategory": {
+    "REFERIDOS": "Referrals",
+    "REFERRALS": "Referrals",
+    "MISIONES": "Missions",
+    "MISSIONS": "Missions",
+    "LOGROS": "Achievements",
+    "ACHIEVEMENTS": "Achievements",
+    "AMIGOS": "Friends",
+    "FRIENDS": "Friends",
+    "CURSOS": "Courses",
+    "COURSES": "Courses",
+    "RECOMPENSAS": "Rewards",
+    "REWARDS": "Rewards",
+    "SALAS": "Rooms",
+    "ROOMS": "Rooms",
+    "RACHA": "Streak",
+    "STREAK": "Streak",
+    "RETOS": "Challenges",
+    "CHALLENGES": "Challenges",
+    "RANKING": "Ranking",
+    "SISTEMA": "System",
+    "SYSTEM": "System"
+  },
+  "notificationRepeats": "and {count} more like this"
 }

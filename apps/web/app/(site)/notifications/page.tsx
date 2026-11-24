@@ -65,6 +65,28 @@ export default function NotificationsPage() {
   );
   const filtered = category ? items.filter((item) => item.category === category) : items;
 
+  // Los avisos con el mismo título (por ejemplo "Tu racha de 2 días está en
+  // riesgo" varias veces) se muestran una sola vez, el más reciente, con la
+  // cantidad de repeticiones.
+  const grouped = useMemo(() => {
+    const seen = new Map<string, { item: NotificationItem; repeats: number }>();
+    for (const item of filtered) {
+      const key = `${item.category}|${item.title}`;
+      const current = seen.get(key);
+      if (current) current.repeats += 1;
+      else seen.set(key, { item, repeats: 0 });
+    }
+    return [...seen.values()];
+  }, [filtered]);
+
+  // La API manda categorías en español o en inglés y en mayúsculas
+  // ("MISIONES", "ACHIEVEMENTS"): se muestran traducidas.
+  const categoryLabel = (value: string) => {
+    const key = `site.notificationCategory.${value.toUpperCase()}`;
+    const label = t(key);
+    return label === key ? value.charAt(0) + value.slice(1).toLowerCase() : label;
+  };
+
   const markAllRead = async () => {
     try {
       await api.patch("/notifications/read-all");
@@ -88,10 +110,10 @@ export default function NotificationsPage() {
 
   return (
     <div className="py-8 text-[rgb(var(--text))]">
-      <section className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6">
+      <section>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="text-4xl font-black">{t("site.notificationsTitle")}</h1>
+            <h1 className="text-4xl font-extrabold tracking-tight [font-family:var(--font-home-display),system-ui,sans-serif]">{t("site.notificationsTitle")}</h1>
             <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">
               {t("site.notificationsDescription")}
             </p>
@@ -99,14 +121,14 @@ export default function NotificationsPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => void load()}
-              className="inline-flex items-center gap-2 rounded-md border border-[rgb(var(--border))] px-4 py-3 font-bold"
+              className="inline-flex items-center gap-2 rounded-full border border-[rgb(var(--border))] px-4 py-2.5 text-sm font-semibold"
             >
               <RefreshCcw size={16} />
               {t("common.refresh")}
             </button>
             <button
               onClick={() => void markAllRead()}
-              className="rounded-md bg-[rgb(var(--button))] px-4 py-3 font-bold text-[rgb(var(--button-text))]"
+              className="rounded-full bg-[rgb(var(--button))] px-4 py-2.5 text-sm font-bold text-[rgb(var(--button-text))]"
             >
               {t("site.markAllRead", { count: unreadCount })}
             </button>
@@ -119,59 +141,55 @@ export default function NotificationsPage() {
             <FilterButton
               key={item}
               active={category === item}
-              label={item}
+              label={categoryLabel(item)}
               onClick={() => setCategory(item)}
             />
           ))}
         </div>
       </section>
 
-      <section className="mt-6 space-y-3">
-        {filtered.length ? (
-          filtered.map((item) => (
-            <article
-              key={item.id}
-              className={`rounded-lg border p-4 ${
-                item.read
-                  ? "border-[rgb(var(--border))] bg-[rgb(var(--card))]"
-                  : "border-[rgb(var(--button)/0.4)] bg-[rgb(var(--button)/0.1)]"
-              }`}
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <section className="mt-6">
+        {grouped.length ? (
+          <ol className="divide-y divide-[rgb(var(--border)/0.6)] overflow-hidden rounded-2xl bg-[rgb(var(--card))] ring-1 ring-[rgb(var(--border)/0.7)]">
+            {grouped.map(({ item, repeats }) => (
+              <li key={item.id} className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
                 <button
                   type="button"
                   onClick={() => void markRead(item.id)}
                   className="flex min-w-0 flex-1 items-start gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))]"
                   aria-label={t("site.markNotificationAsRead", { title: item.title })}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[rgb(var(--button))] text-[rgb(var(--button-text))]">
+                  <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--background))] text-[rgb(var(--text))]">
                     {getNotificationIcon(item.icon)}
+                    {!item.read && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[rgb(var(--primary))] ring-2 ring-[rgb(var(--card))]"
+                      />
+                    )}
                   </span>
                   <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="font-black">{item.title}</span>
-                      <span className="rounded-md border border-[rgb(var(--border))] px-2 py-1 text-xs font-bold text-[rgb(var(--secondary-text))]">
-                        {item.category}
-                      </span>
-                      <span className="rounded-md bg-[rgb(var(--button))] px-2 py-1 text-xs font-bold text-[rgb(var(--button-text))]">
-                        {item.priority}
-                      </span>
+                    <span className={`block ${item.read ? "font-medium text-[rgb(var(--text)/0.85)]" : "font-bold"}`}>
+                      {item.title}
                     </span>
-                    {item.body ? <span className="mt-1 block text-sm text-[rgb(var(--secondary-text))]">{item.body}</span> : null}
-                    <span className="mt-2 block text-xs text-[rgb(var(--secondary-text))]">{item.relativeTime}</span>
+                    {item.body ? <span className="mt-0.5 block text-sm text-[rgb(var(--secondary-text))]">{item.body}</span> : null}
+                    <span className="mt-1 block text-xs text-[rgb(var(--secondary-text))]">
+                      {categoryLabel(item.category)} · {item.relativeTime}
+                      {repeats > 0 && <> · {t("site.notificationRepeats", { count: repeats })}</>}
+                    </span>
                   </span>
                 </button>
                 {item.link ? (
                   <Link
                     href={item.link}
-                    className="rounded-md border border-[rgb(var(--border))] px-3 py-2 text-sm font-bold hover:border-[rgb(var(--primary))] hover:text-[rgb(var(--primary))]"
+                    className="self-start rounded-full border border-[rgb(var(--border))] px-4 py-2 text-sm font-semibold transition-colors hover:border-[rgb(var(--text)/0.5)] md:self-center"
                   >
                     {item.actionLabel ?? t("site.openAction")}
                   </Link>
                 ) : null}
-              </div>
-            </article>
-          ))
+              </li>
+            ))}
+          </ol>
         ) : (
           <GamificationEmpty
             title={t("site.noNotificationsTitle")}
@@ -196,10 +214,11 @@ function FilterButton({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-md px-3 py-2 text-sm font-bold ${
+      aria-pressed={active}
+      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
         active
-          ? "bg-[rgb(var(--button))] text-[rgb(var(--button-text))]"
-          : "border border-[rgb(var(--border))] text-[rgb(var(--text))]"
+          ? "bg-[rgb(var(--text))] text-[rgb(var(--background))]"
+          : "text-[rgb(var(--secondary-text))] hover:bg-[rgb(var(--text)/0.08)] hover:text-[rgb(var(--text))]"
       }`}
     >
       {label}
