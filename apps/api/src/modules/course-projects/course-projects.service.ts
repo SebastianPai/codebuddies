@@ -61,7 +61,7 @@ export class CourseProjectsService {
       where: { userId, courseId, lessonId: null, exerciseId: null },
     });
     if (!courseCompletion) {
-      throw new ForbiddenException('Completá el curso antes de entregar el proyecto final');
+      throw new ForbiddenException('Completa el curso antes de entregar el proyecto final');
     }
 
     return this.prisma.courseProjectSubmission.upsert({

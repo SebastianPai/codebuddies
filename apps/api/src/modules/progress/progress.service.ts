@@ -148,7 +148,7 @@ export class ProgressService {
           bypass: options.bypassLocks,
         })
       ) {
-        throw new ForbiddenException('Completá la lección anterior primero');
+        throw new ForbiddenException('Completa la lección anterior primero');
       }
 
       xpToAdd += lesson.experience || 0;

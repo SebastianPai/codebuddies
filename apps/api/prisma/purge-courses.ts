@@ -57,7 +57,7 @@ async function main() {
   }
 
   if (!apply) {
-    console.log('\nDRY-RUN. Nada se borro. Volvé a correr con --yes para ejecutar.');
+    console.log('\nDRY-RUN. Nada se borro. Vuelve a correr con --yes para ejecutar.');
     return;
   }
 

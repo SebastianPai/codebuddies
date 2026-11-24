@@ -550,7 +550,7 @@ export class ExerciseService {
         role,
       })
     ) {
-      throw new ForbiddenException('Completá la lección anterior primero');
+      throw new ForbiddenException('Completa la lección anterior primero');
     }
     const stepLock = await this.premiumAccessService.getExerciseStepLock({
       lessonId: exercise.lessonId,
@@ -562,7 +562,7 @@ export class ExerciseService {
       throw new ForbiddenException(
         stepLock.kind === 'theory'
           ? 'Leé la teoría de la lección primero'
-          : 'Completá el ejercicio anterior primero',
+          : 'Completa el ejercicio anterior primero',
       );
     }
 
@@ -736,7 +736,7 @@ export class ExerciseService {
         role,
       })
     ) {
-      throw new ForbiddenException('Completá la lección anterior primero');
+      throw new ForbiddenException('Completa la lección anterior primero');
     }
     const stepLock = await this.premiumAccessService.getExerciseStepLock({
       lessonId: exercise.lessonId,
@@ -748,7 +748,7 @@ export class ExerciseService {
       throw new ForbiddenException(
         stepLock.kind === 'theory'
           ? 'Leé la teoría de la lección primero'
-          : 'Completá el ejercicio anterior primero',
+          : 'Completa el ejercicio anterior primero',
       );
     }
 

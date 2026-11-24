@@ -38,7 +38,7 @@ export async function seedLearningGamification(prisma: PrismaClient) {
     {
       id: 'mission-daily-exercise',
       name: 'Ejercicio del día',
-      description: 'Completá al menos 1 ejercicio hoy.',
+      description: 'Completa al menos 1 ejercicio hoy.',
       icon: 'Code',
       cadence: 'DAILY',
       condition: 'COMPLETE_EXERCISES',
@@ -48,7 +48,7 @@ export async function seedLearningGamification(prisma: PrismaClient) {
     {
       id: 'mission-daily-lesson',
       name: 'Lección del día',
-      description: 'Completá al menos 1 lección hoy.',
+      description: 'Completa al menos 1 lección hoy.',
       icon: 'BookOpen',
       cadence: 'DAILY',
       condition: 'COMPLETE_LESSONS',
@@ -58,7 +58,7 @@ export async function seedLearningGamification(prisma: PrismaClient) {
     {
       id: 'mission-weekly-exercises',
       name: 'Semana de código',
-      description: 'Completá 10 ejercicios esta semana.',
+      description: 'Completa 10 ejercicios esta semana.',
       icon: 'Flame',
       cadence: 'WEEKLY',
       condition: 'COMPLETE_EXERCISES',
@@ -71,7 +71,7 @@ export async function seedLearningGamification(prisma: PrismaClient) {
     {
       id: 'mission-weekly-lessons',
       name: 'Progreso semanal',
-      description: 'Completá 5 lecciones esta semana.',
+      description: 'Completa 5 lecciones esta semana.',
       icon: 'Target',
       cadence: 'WEEKLY',
       condition: 'COMPLETE_LESSONS',
