@@ -561,11 +561,14 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
 
       if (this.movingRoomItem) {
         this.movingRoomItem = null;
-        this.buildSystem.stop();
+        this.buildSystem?.stop();
         return;
       }
 
-      if (this.buildSystem.getCurrentItem()) {
+      // Escape puede llegar antes de que exista el sistema de construcción
+      // (por ejemplo, en el vestíbulo sin sala): antes tiraba
+      // "Cannot read properties of undefined (reading 'getCurrentItem')".
+      if (this.buildSystem?.getCurrentItem()) {
         this.buildSystem.stop();
       }
     });
