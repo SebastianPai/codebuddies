@@ -205,11 +205,9 @@ function RightSidebar({
                 </div>
               </div>
               <div className="room-info">
-                {/* "98" es un valor fijo de ejemplo (no viene de ningún dato
-                    real de ocupación) — pre-existente, no lo agregué yo en
-                    este cambio, pero queda anotado acá para no perderlo de
-                    vista. */}
-                <span className="room-online">{t("hud.room.playersOnline", { count: 98 })}</span>
+                {/* Aquí se mostraba "98 jugadores conectados", un valor fijo
+                    inventado. La ocupación real vive en la escena del juego:
+                    hasta conectarla, no se muestra ningún número. */}
                 <div className="room-actions">
                   {onOpenRoomInfo && (
                     <button type="button" className="soft-button" onClick={onOpenRoomInfo}>

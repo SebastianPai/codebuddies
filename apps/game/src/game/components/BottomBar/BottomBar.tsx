@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Palette, Send } from "lucide-react";
 import { reactionToken } from "../../hud/reactionIcons";
 import "./BottomBar.css";
@@ -9,6 +9,7 @@ import { audioManager } from "../../audio/AudioManager";
 import { useTranslation } from "../../../i18n/useTranslation";
 import { AppIcon } from "../AppIcon/AppIcon";
 import { QUICK_REACTIONS } from "./quickReactions";
+import { getApiUrl } from "../../../config/env";
 
 function BottomBar() {
   const t = useTranslation();
@@ -17,7 +18,26 @@ function BottomBar() {
   const [message, setMessage] = useState("");
   const [themePopover, setThemePopover] = useState<{ x: number; y: number } | null>(null);
 
-  const connectedPlayers = 98;
+  // Conectados de verdad (presencia en vivo de la API, la misma cifra que
+  // "Ahora mismo en CodeBuddies" en la web). Antes era un 98 fijo en el
+  // código: prueba social inventada. Sin dato, el contador no se muestra.
+  const [connectedPlayers, setConnectedPlayers] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetch(`${getApiUrl()}/rankings/world-pulse`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { onlineNow?: number } | null) => {
+          if (alive && typeof data?.onlineNow === "number") setConnectedPlayers(data.onlineNow);
+        })
+        .catch(() => {});
+    load();
+    const timer = window.setInterval(load, 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, []);
 
   const toggleThemePopover = () => {
     if (themePopover) {
@@ -112,10 +132,12 @@ function BottomBar() {
 
         {/* ONLINE — información ambiental, no forma parte del compositor */}
         <div className="bottom-right">
-          <div className="online-shell">
-            <div className="online-dot" />
-            <span>{t("hud.bottomBar.onlineCount", { count: connectedPlayers })}</span>
-          </div>
+          {connectedPlayers !== null && connectedPlayers > 0 && (
+            <div className="online-shell">
+              <div className="online-dot" />
+              <span>{t("hud.bottomBar.onlineCount", { count: connectedPlayers })}</span>
+            </div>
+          )}
         </div>
       </div>
 

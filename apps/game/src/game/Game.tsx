@@ -759,6 +759,7 @@ export default function Game() {
               username={currentUser.username || "Jugador"}
               nameEffectId={currentUser.nameEffectId}
               level={stats?.level || currentUser.level || 1}
+              experience={stats?.experience ?? currentUser.experience ?? 0}
               coins={stats?.coins || currentUser.coins || 0}
               diamonds={stats?.diamonds || currentUser.diamonds || 0}
               onGoHome={handleGoHome}

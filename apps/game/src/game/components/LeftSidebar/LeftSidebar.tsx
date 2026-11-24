@@ -54,6 +54,7 @@ type Props = {
   username: string;
   nameEffectId?: string | null;
   level: number;
+  experience?: number;
   coins: number;
   diamonds: number;
 
@@ -76,6 +77,7 @@ function LeftSidebar({
   username,
   nameEffectId,
   level,
+  experience = 0,
   coins,
   diamonds,
   onGoHome,
@@ -109,9 +111,13 @@ function LeftSidebar({
     setCollapsed(layout === "compact");
   }, [layout, userToggled]);
 
-  const progress = (level % 10) * 10;
-  const currentXp = progress * 10;
-  const nextXp = 1000;
+  // Misma fórmula que el servidor (reward.service.ts::calculateLevel):
+  // nivel = floor(sqrt(xp/100)) + 1 → el nivel N va de 100·(N−1)² a 100·N² XP.
+  // Antes la barra era inventada: (nivel % 10)·10 sobre un máximo fijo de 1000.
+  const levelStart = 100 * (level - 1) ** 2;
+  const nextXp = 100 * level ** 2;
+  const progress = Math.min(Math.max(((experience - levelStart) / Math.max(nextXp - levelStart, 1)) * 100, 0), 100);
+  const currentXp = experience;
   const levelTier = getLevelTier(level);
   const ringDeg = (progress / 100) * 360;
   const ringStyle = {
@@ -523,7 +529,7 @@ function LeftSidebar({
             <div className="xp-header">
               <span>{t("hud.sidebar.level", { level })}</span>
               <span>
-                {currentXp}/{nextXp} XP
+                {currentXp.toLocaleString()}/{nextXp.toLocaleString()} XP
               </span>
             </div>
             <div className="xp-bar">
