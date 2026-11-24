@@ -152,7 +152,7 @@ export default function AdminMarketplacePage() {
     <div className="space-y-8 p-10 text-white">
       <div>
         <p className="text-xs font-black uppercase tracking-[0.25em] text-yellow-400">{t("admin.adminBadgeLabel")}</p>
-        <h1 className="mt-2 text-4xl font-black">Marketplace</h1>
+        <h1 className="mt-2 text-4xl font-black">Taller de la comunidad</h1>
         <p className="mt-2 text-zinc-400">
           {t("admin.marketplaceAdminDescription")}
         </p>

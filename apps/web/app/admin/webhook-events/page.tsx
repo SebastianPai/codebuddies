@@ -122,10 +122,10 @@ export default function AdminWebhookEventsPage() {
           <table className="w-full text-sm">
             <thead className="border-b border-zinc-800 bg-[#111]">
               <tr>
-                <th className="px-4 py-3 text-left font-medium text-zinc-400">Provider</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-400">Event</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-400">Proveedor</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-400">Evento</th>
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("common.status")}</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-400">Retries</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-400">Reintentos</th>
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("admin.registeredColumnLabel")}</th>
                 <th className="px-4 py-3" />
               </tr>

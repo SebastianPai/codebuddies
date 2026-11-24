@@ -209,6 +209,9 @@ export class AdminDashboardService {
     const points = this.emptyLastSevenDays();
     rows.forEach((row) => {
       const label = this.dayLabel(row[dateKey]);
+      // Solo los últimos 7 días: antes las filas más viejas se agregaban
+      // como columnas nuevas al final del gráfico (11-18 … 11-24, 11-02…).
+      if (!points.has(label)) return;
       points.set(label, (points.get(label) ?? 0) + 1);
     });
     return Array.from(points, ([label, value]) => ({ label, value }));
@@ -220,6 +223,7 @@ export class AdminDashboardService {
     const points = this.emptyLastSevenDays();
     rows.forEach((row) => {
       const label = this.dayLabel(row.createdAt);
+      if (!points.has(label)) return;
       points.set(label, (points.get(label) ?? 0) + row.amount);
     });
     return Array.from(points, ([label, value]) => ({ label, value }));

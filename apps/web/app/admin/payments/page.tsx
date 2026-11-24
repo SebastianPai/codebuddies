@@ -112,7 +112,7 @@ export default function AdminPaymentsPage() {
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("admin.userColumnLabel")}</th>
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("common.amount")}</th>
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("common.status")}</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-400">Provider</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-400">Proveedor</th>
                 <th className="px-4 py-3 text-left font-medium text-zinc-400">{t("admin.registeredColumnLabel")}</th>
               </tr>
             </thead>

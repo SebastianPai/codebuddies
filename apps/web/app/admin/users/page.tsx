@@ -222,7 +222,7 @@ export default function AdminUsersPage() {
                             : "bg-zinc-800 text-zinc-400"
                         }`}
                       >
-                        {u.role}
+                        {u.role === "ADMIN" ? "Admin" : t("admin.roleStudentLabel")}
                       </span>
                     </td>
                     <td className="px-4 py-3">

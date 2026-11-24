@@ -837,5 +837,6 @@
   "wardrobeHint": "Markiere die Avatar-Items, die Angestellte tragen dürfen. Jeder wird zufällig damit eingekleidet (immer gleich für dieselbe Person), mit eigenem Hautton und Haarfarbe. Slots ohne Markierung nutzen das Standard-Item.",
   "wardrobeEmpty": "Noch keine Avatar-Items. Erstelle sie unter Items (Typ Avatar, mit Slot).",
   "wardrobeDefault": "Standard",
-  "loading": "Lädt..."
+  "loading": "Lädt...",
+  "roleStudentLabel": "Lernende"
 }
