@@ -1,12 +1,52 @@
 "use client";
 
-import { CheckCircle2, Eye, Gift, Lock, Target } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  Code2,
+  Crown,
+  DoorOpen,
+  Flame,
+  Gift,
+  GraduationCap,
+  Medal,
+  Swords,
+  Target,
+  Trophy,
+  Users,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import GamificationProgress from "./GamificationProgress";
 import RewardChips from "./RewardChips";
 import type { MissionItem } from "./gamification-types";
 import { useTranslation } from "../../src/i18n/useTranslation";
 import { Badge, Button } from "../../src/shared/ui";
+
+// La API manda el ícono como nombre ("target", "Flame"...). Antes se
+// imprimía ese texto dentro del cuadrito en vez de dibujar el ícono.
+const MISSION_ICONS: Record<string, LucideIcon> = {
+  target: Target,
+  flame: Flame,
+  trophy: Trophy,
+  medal: Medal,
+  dooropen: DoorOpen,
+  swords: Swords,
+  graduationcap: GraduationCap,
+  crown: Crown,
+  code: Code2,
+  bookopen: BookOpen,
+  award: Award,
+  zap: Zap,
+  users: Users,
+  gift: Gift,
+};
+
+function MissionIcon({ name }: { name?: string | null }) {
+  const Icon = (name && MISSION_ICONS[name.replace(/[^a-z]/gi, "").toLowerCase()]) || Target;
+  return <Icon size={20} aria-hidden="true" />;
+}
 
 const statusBadgeVariant: Record<string, "default" | "primary" | "warning" | "success"> = {
   PENDING: "default",
@@ -32,25 +72,18 @@ export default function MissionCard({
     CLAIMED: t("gamification.claimed"),
   };
   const canClaim = mission.progress.status === "COMPLETED";
-  const claimIcon =
-    mission.progress.status === "CLAIMED" ? (
-      <CheckCircle2 size={16} />
-    ) : canClaim ? (
-      <Gift size={16} />
-    ) : (
-      <Lock size={16} />
-    );
+  const current = Math.min(mission.progress.currentValue, mission.progress.targetValue);
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-5"
+      className="rounded-2xl bg-[rgb(var(--card))] p-5 ring-1 ring-[rgb(var(--border)/0.7)]"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[rgb(var(--button))] text-[rgb(var(--button-text))]">
-            {mission.icon ?? <Target size={20} />}
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--background))] text-[rgb(var(--text))]">
+            <MissionIcon name={typeof mission.icon === "string" ? mission.icon : null} />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -62,34 +95,24 @@ export default function MissionCard({
             <p className="mt-1 text-sm leading-relaxed text-[rgb(var(--secondary-text))]">{mission.description}</p>
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button
-            variant="secondary"
-            disabled
-            title={t("gamification.detailsUnavailable")}
-            aria-label={`${t("gamification.details")}: ${mission.name}`}
-          >
-            <Eye size={16} />
-            {t("gamification.details")}
-          </Button>
+        {canClaim && (
           <Button
             variant="primary"
             onClick={() => onClaim(mission.id)}
-            disabled={!canClaim}
             isLoading={claiming}
             aria-label={`${t("gamification.claim")}: ${mission.name}`}
           >
-            {claimIcon}
+            <Gift size={16} />
             {t("gamification.claim")}
           </Button>
-        </div>
+        )}
       </div>
 
       <div className="mt-5">
         <GamificationProgress
-          current={mission.progress.currentValue}
+          current={current}
           target={mission.progress.targetValue}
-          label={`${mission.progress.currentValue} / ${mission.progress.targetValue}`}
+          label={`${current} / ${mission.progress.targetValue}`}
         />
       </div>
 

@@ -112,7 +112,7 @@ export default function RewardsPage() {
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Metric icon={<CurrencyIcon currency="coins" size={16} />} label="Coins" value={data?.summary.coins ?? 0} />
+            <Metric icon={<CurrencyIcon currency="coins" size={16} />} label={t("site.coinsLabel")} value={data?.summary.coins ?? 0} />
             <Metric icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} />} />} label="XP" value={data?.summary.xp ?? 0} />
             <Metric icon={<Gift size={16} />} label={t("gamification.objectsCount")} value={data?.summary.objects ?? 0} />
           </div>
