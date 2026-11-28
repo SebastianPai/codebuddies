@@ -989,8 +989,12 @@ try {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-500/10 blur-[140px] rounded-full" />
 
       {/* CONTENT */}
-      <div className="relative z-10 h-full flex flex-col p-5 gap-5 overflow-hidden">
-        <main className="flex-1 min-h-0 overflow-hidden">
+      {/* En celular, al resolver aparecen el aviso de crear cuenta y el pie:
+          sin un alto mínimo el escenario quedaba en ~150 px (la consola de
+          Python se cortaba y el texto se veía a medias). Con min-h el
+          escenario conserva su alto y la página se desplaza si no cabe. */}
+      <div className={`relative z-10 h-full flex flex-col p-5 gap-5 ${isMobile ? "overflow-y-auto" : "overflow-hidden"}`}>
+        <main className={`flex-1 overflow-hidden ${isMobile ? "min-h-[300px] shrink-0" : "min-h-0"}`}>
           {isMobile ? (
             <div className="h-full flex flex-col gap-3">
               {/* En celular se ve una vista a la vez: sin estas pestañas no había
