@@ -254,11 +254,16 @@ export default function Navbar() {
 
   const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
+  // Anchos medidos para que todo quepa (logo + links + Jugar + idioma +
+  // cuenta + tema). Por debajo de xl el logo va sin texto y los links más
+  // juntos; la cápsula de nivel/XP/monedas solo aparece desde 1700 px, donde
+  // hay lugar (si un nombre largo no cabe, se recorta el nombre). Antes el contenido pedía ~1260 px en un navbar de 1184 y el botón
+  // de tema quedaba afuera del borde.
   const shapeClass = isScrolled
-    ? "w-[95%] max-w-[74rem] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+    ? "w-[95%] max-w-[74rem] 2xl:max-w-[82rem] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
     : isMobileOpen
-      ? "w-full max-w-7xl rounded-t-[2.6rem] rounded-b-3xl shadow-[0_15px_40px_rgba(0,0,0,0.25)]"
-      : "w-full max-w-7xl rounded-[2.6rem] shadow-[0_15px_40px_rgba(0,0,0,0.25)]";
+      ? "w-full max-w-7xl 2xl:max-w-[84rem] rounded-t-[2.6rem] rounded-b-3xl shadow-[0_15px_40px_rgba(0,0,0,0.25)]"
+      : "w-full max-w-7xl 2xl:max-w-[84rem] rounded-[2.6rem] shadow-[0_15px_40px_rgba(0,0,0,0.25)]";
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] flex justify-center pt-6 px-4 pointer-events-none">
@@ -271,9 +276,9 @@ export default function Navbar() {
         ${shapeClass}
         `}
       >
-        <div className={`flex justify-between items-center h-[72px] gap-3 ${isScrolled ? "px-5 sm:px-6" : "px-6 sm:px-10"}`}>
+        <div className={`flex justify-between items-center h-[72px] gap-3 ${isScrolled ? "px-5 sm:px-6" : "px-6 sm:px-10 lg:px-6 xl:px-8"}`}>
           <style>{THEME_IMAGE_SPRITE_KEYFRAMES}</style>
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" aria-label={t("navbar.home")} className="flex shrink-0 items-center gap-3 group">
             <div className="relative w-10 h-10 overflow-hidden">
               <ThemeImage
                 asset={logoAsset}
@@ -284,7 +289,7 @@ export default function Navbar() {
               />
             </div>
 
-            <span className="text-xl font-bold tracking-tight text-[rgb(var(--text))]">
+            <span className="text-xl font-bold tracking-tight text-[rgb(var(--text))] lg:hidden xl:inline">
               {t("navbar.brandCode")}
               <span className="cb-fx-text-electric">{t("navbar.brandBuddies")}</span>
             </span>
@@ -318,7 +323,7 @@ export default function Navbar() {
             />
             </span>
 
-            <div className="w-[1px] h-6 bg-[rgb(var(--border))] mx-3" />
+            <div className="w-[1px] h-6 bg-[rgb(var(--border))] mx-2" />
 
             <div className="relative" ref={langMenuRef}>
               <button
@@ -372,21 +377,21 @@ export default function Navbar() {
                 <div className="w-24 h-4 bg-gray-700 rounded" />
               </div>
             ) : isAuthenticated && user ? (
-              <div className="relative flex items-center gap-3 ml-1" ref={menuRef}>
+              <div className="relative flex min-w-0 items-center gap-2 ml-1" ref={menuRef}>
                 <StatsPill user={user} pulse={rewardVisible} />
 
                 <button
                   onClick={() => setIsUserMenuOpen((open) => !open)}
                   aria-haspopup="menu"
                   aria-expanded={isUserMenuOpen}
-                  className="flex items-center gap-2 px-4 py-2 bg-[rgb(var(--background)/0.7)] border border-[rgb(var(--border))] rounded-full hover:border-[rgb(var(--primary))] transition-colors"
+                  className="flex min-w-0 items-center gap-2 px-4 py-2 bg-[rgb(var(--background)/0.7)] border border-[rgb(var(--border))] rounded-full hover:border-[rgb(var(--primary))] transition-colors"
                 >
                   <AppIcon slot="ICON_PROFILE" size={14} fallback={<User size={14} className="text-[rgb(var(--primary))]" />} />
 
                   <RarityText
                     effect={user?.username ? user?.nameEffectId : null}
                     as="span"
-                    className="text-xs font-bold uppercase truncate max-w-[120px]"
+                    className="text-xs font-bold uppercase truncate max-w-[100px]"
                   >
                     {displayName}
                   </RarityText>
@@ -434,7 +439,7 @@ export default function Navbar() {
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={t("navbar.theme")}
-              className="ml-3 p-2.5 bg-[rgb(var(--background)/0.7)] border border-[rgb(var(--border))] rounded-full hover:border-[rgb(var(--primary))] transition-colors"
+              className="ml-2 shrink-0 p-2.5 bg-[rgb(var(--background)/0.7)] border border-[rgb(var(--border))] rounded-full hover:border-[rgb(var(--primary))] transition-colors"
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -606,7 +611,7 @@ function StatsPill({
     <div
       data-tour={fullWidth ? undefined : "nav-stats"}
       className={`
-        hidden xl:flex items-center gap-2 px-3.5 py-2
+        hidden min-[1700px]:flex shrink-0 items-center gap-2 px-3.5 py-2
         bg-[rgb(var(--background)/0.7)] border border-[rgb(var(--border))] rounded-full
         text-xs font-black transition-all duration-300
         ${fullWidth ? "!flex w-full justify-center" : ""}
@@ -746,7 +751,7 @@ function NavLink({
     <Link
       href={href}
       {...rest}
-      className={`group relative isolate inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-full transition-colors duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))] ${
+      className={`group relative isolate inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--primary))] ${
         active
           ? "text-[rgb(var(--primary))]"
           : open
