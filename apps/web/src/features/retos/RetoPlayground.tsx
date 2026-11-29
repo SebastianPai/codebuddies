@@ -8,9 +8,9 @@ import { useTranslation } from "@/i18n/useTranslation";
 import { trackEvent } from "../../../components/analytics/events";
 import { LESSON1_PYTHON, LETTERS, nextRetoId, type Reto } from "./retos";
 
-// Página de un reto: el código ya escrito, el visitante elige su respuesta (si
-// quiere), lo corre con Python de verdad y ve la respuesta explicada con el
-// paso siguiente. Pensada para el celular: llega desde Facebook.
+// Página de un reto: el código ya escrito, el visitante lo corre con Python de
+// verdad, mira lo que imprime y con eso elige cuál era la respuesta; entonces
+// ve la explicación y el paso siguiente. Pensada para el celular: llega desde Facebook.
 export function RetoPlayground({ reto }: { reto: Reto }) {
   const t = useTranslation();
   const [code, setCode] = useState(reto.code);
@@ -19,6 +19,7 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
   const [ran, setRan] = useState(false);
   const runRef = useRef<{ id: string; code: string } | null>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const optionsRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
 
   // La consola se arma una sola vez: Python empieza a cargar mientras se lee el reto.
@@ -60,19 +61,25 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
     return () => window.removeEventListener("message", onMessage);
   }, [post]);
 
-  // Al aparecer la respuesta, se lleva a la vista (en el celular queda abajo).
+  // Al correr, las opciones quedan a la vista; al elegir, la explicación.
   useEffect(() => {
     if (!ran) return;
-    const timer = setTimeout(() => answerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    // "nearest": se ven la salida de la consola y las opciones a la vez.
+    const timer = setTimeout(() => optionsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
     return () => clearTimeout(timer);
   }, [ran]);
+  useEffect(() => {
+    if (choice === null) return;
+    const timer = setTimeout(() => answerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    return () => clearTimeout(timer);
+  }, [choice]);
 
   const run = () => {
     const n = runs + 1;
     setRuns(n);
     runRef.current = { id: `${Date.now()}-${n}`, code };
     post();
-    trackEvent("reto_run", { reto: reto.id, choice: choice === null ? "none" : LETTERS[choice] });
+    trackEvent("reto_run", { reto: reto.id, run: n });
   };
 
   const right = choice === reto.answer;
@@ -84,6 +91,9 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
       <h1 className="mt-1 text-3xl font-black leading-tight text-[rgb(var(--text))] sm:text-4xl">
         ¿Qué imprime <span className="text-yellow-400">este código</span>?
       </h1>
+      <p className="mt-2 text-[rgb(var(--secondary-text))]">
+        Córrelo, mira lo que muestra la consola y con eso elige la respuesta.
+      </p>
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[#11131f]">
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
@@ -109,37 +119,6 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
         />
       </div>
 
-      <p className="mt-5 text-sm font-semibold text-[rgb(var(--secondary-text))]">
-        {ran ? "Tu respuesta:" : "Elige tu respuesta antes de correrlo:"}
-      </p>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        {reto.options.map((option, i) => {
-          const isChoice = choice === i;
-          const isAnswer = ran && i === reto.answer;
-          return (
-            <button
-              key={i}
-              onClick={() => !ran && setChoice(i)}
-              aria-pressed={isChoice}
-              className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2 text-left font-mono text-sm transition-colors ${
-                isAnswer
-                  ? "border-emerald-500 bg-emerald-500/15 text-[rgb(var(--text))]"
-                  : isChoice
-                    ? ran
-                      ? "border-red-500 bg-red-500/10 text-[rgb(var(--text))]"
-                      : "border-yellow-400 bg-yellow-400/15 text-[rgb(var(--text))]"
-                    : "border-[rgb(var(--border))] bg-[rgb(var(--card))] text-[rgb(var(--text))]"
-              }`}
-            >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-yellow-400 font-sans text-sm font-black text-black">
-                {LETTERS[i]}
-              </span>
-              <span className="break-all">{option}</span>
-            </button>
-          );
-        })}
-      </div>
-
       <button
         onClick={run}
         className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-yellow-400 text-lg font-black text-black transition-transform active:scale-[0.98]"
@@ -159,13 +138,52 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
       </div>
 
       {ran && (
-        <div ref={answerRef} className="mt-5 scroll-mt-24 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-5">
-          {choice !== null && (
-            <p className={`flex items-center gap-2 font-black ${right ? "text-emerald-500" : "text-red-500"}`}>
-              {right ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
-              {right ? "¡Acertaste!" : "Casi."}
+        <div ref={optionsRef} className="mt-5 scroll-mt-24">
+          <p className="font-bold text-[rgb(var(--text))]">Según lo que imprimió, ¿cuál es la respuesta?</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {reto.options.map((option, i) => {
+              const picked = choice !== null;
+              const isAnswer = picked && i === reto.answer;
+              const isWrongPick = picked && choice === i && i !== reto.answer;
+              return (
+                <button
+                  key={i}
+                  onClick={() => {
+                    if (picked) return;
+                    setChoice(i);
+                    trackEvent("reto_answer", { reto: reto.id, choice: LETTERS[i], right: i === reto.answer });
+                  }}
+                  aria-pressed={choice === i}
+                  className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2 text-left font-mono text-sm transition-colors ${
+                    isAnswer
+                      ? "border-emerald-500 bg-emerald-500/15"
+                      : isWrongPick
+                        ? "border-red-500 bg-red-500/10"
+                        : "border-[rgb(var(--border))] bg-[rgb(var(--card))]"
+                  } text-[rgb(var(--text))]`}
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-yellow-400 font-sans text-sm font-black text-black">
+                    {LETTERS[i]}
+                  </span>
+                  <span className="break-all">{option}</span>
+                </button>
+              );
+            })}
+          </div>
+          {choice === null && (
+            <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">
+              También puedes cambiar el código y correrlo otra vez para ver qué pasa.
             </p>
           )}
+        </div>
+      )}
+
+      {choice !== null && (
+        <div ref={answerRef} className="mt-5 scroll-mt-24 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-5">
+          <p className={`flex items-center gap-2 font-black ${right ? "text-emerald-500" : "text-red-500"}`}>
+            {right ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
+            {right ? "¡Acertaste!" : "Casi."}
+          </p>
           <p className="mt-1 text-xl font-black text-[rgb(var(--text))]">
             Es la {LETTERS[reto.answer]}: <span className="font-mono">{reto.options[reto.answer]}</span>
           </p>

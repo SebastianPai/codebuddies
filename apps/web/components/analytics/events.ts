@@ -17,6 +17,7 @@ export type AnalyticsEvent =
   | "exercise_complete"
   // Página de retos /r/<id> (llegan desde Facebook): correr el código y el paso siguiente.
   | "reto_run"
+  | "reto_answer"
   | "reto_cta";
 
 export function trackEvent(event: AnalyticsEvent, params: Record<string, unknown> = {}) {
