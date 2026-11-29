@@ -110,6 +110,37 @@ export const EMAIL_PRESETS: EmailPreset[] = [
 <p>Que tengas un gran día.</p>`,
   },
   {
+    type: 'CHRISTMAS_WELCOME',
+    name: 'Bienvenida a la Navidad',
+    subject: '{{username}}, llegó diciembre a CodeBuddies',
+    variables: ['username', 'email'],
+    body: `${hero('xmas-welcome', 'Buddy con bufanda invitando a entrar a una casita nevada')}
+<h1>Llegó la <mark>Navidad</mark> a CodeBuddies</h1>
+<p>{{username}}, Buddy ya se puso la bufanda. Diciembre es buen mes para avanzar sin presión: los días tranquilos rinden más de lo que parece.</p>
+<div class="card" data-title="Ideas para este diciembre">
+<ul>
+<li><strong>Termina el curso que dejaste a medias.</strong> Tu avance te espera donde lo dejaste.</li>
+<li><strong>Empieza uno nuevo.</strong> Todas las lecciones se pueden leer gratis.</li>
+<li><strong>Cuida tu racha</strong> con un ejercicio al día, aunque sea en vacaciones.</li>
+</ul>
+</div>
+<a class="button" href="${SITE}/dashboard">Volver a mis cursos</a>
+<div class="tip" data-title="Si viajas estos días">
+<p>Los ejercicios funcionan en el navegador del celular, sin instalar nada.</p>
+</div>`,
+  },
+  {
+    type: 'NOCHE_DE_VELITAS',
+    name: 'Noche de velitas',
+    subject: '{{username}}, feliz noche de velitas',
+    variables: ['username', 'email'],
+    body: `${hero('velitas', 'Buddy junto a faroles y velitas encendidas en una calle de noche')}
+<h1>Feliz noche de <mark>velitas</mark></h1>
+<p>{{username}}, esta noche las calles se llenan de velas y faroles. Que la tuya alumbre algo nuevo este diciembre.</p>
+<p>Si te queda un rato después de prender las velitas, una lección corta es buen plan para cerrar el día.</p>
+<a class="button" href="${SITE}/courses">Ver los cursos</a>`,
+  },
+  {
     type: 'CHRISTMAS',
     name: 'Navidad',
     subject: 'Feliz Navidad, {{username}}',

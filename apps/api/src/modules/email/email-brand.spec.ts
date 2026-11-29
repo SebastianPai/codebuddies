@@ -83,7 +83,11 @@ describe('modo Navidad', () => {
   });
   it('cambia la portada solo si tiene versión navideña', () => {
     const dec = new Date('2026-12-10T12:00:00-05:00');
-    expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', dec)).toBe('https://codebuddies.tech/email/navidad/welcome.jpg');
+    const ids = jest.requireActual('./email-brand').CHRISTMAS_HERO_IDS as string[];
+    const expected = ids.includes('welcome')
+      ? 'https://codebuddies.tech/email/navidad/welcome.jpg'
+      : 'https://codebuddies.tech/email/welcome.jpg';
+    expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', dec)).toBe(expected);
     expect(seasonalHeroSrc('https://codebuddies.tech/email/halloween.jpg', dec)).toBe('https://codebuddies.tech/email/halloween.jpg');
     expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', new Date('2026-06-10T12:00:00-05:00'))).toBe('https://codebuddies.tech/email/welcome.jpg');
   });

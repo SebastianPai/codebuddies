@@ -44,6 +44,8 @@ const templateTypes = [
   "HALLOWEEN",
   "PROMOTION",
   "NEW_COURSE_AVAILABLE",
+  "CHRISTMAS_WELCOME",
+  "NOCHE_DE_VELITAS",
 ];
 
 export default function EmailTemplatesAdminPage() {
