@@ -22,3 +22,13 @@ describe('promoVariables', () => {
     expect(many.promoExpires).toBe('Sin fecha de vencimiento');
   });
 });
+
+describe('isProgrammerDay', () => {
+  const { isProgrammerDay } = jest.requireActual('./email-promo');
+  it('es el día 256: 13 de septiembre, o 12 en año bisiesto (hora de Colombia)', () => {
+    expect(isProgrammerDay(new Date('2027-09-13T09:00:00-05:00'))).toBe(true);
+    expect(isProgrammerDay(new Date('2027-09-12T09:00:00-05:00'))).toBe(false);
+    expect(isProgrammerDay(new Date('2028-09-12T09:00:00-05:00'))).toBe(true);
+    expect(isProgrammerDay(new Date('2028-09-13T09:00:00-05:00'))).toBe(false);
+  });
+});

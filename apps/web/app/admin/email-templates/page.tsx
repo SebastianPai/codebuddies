@@ -46,6 +46,7 @@ const templateTypes = [
   "NEW_COURSE_AVAILABLE",
   "CHRISTMAS_WELCOME",
   "NOCHE_DE_VELITAS",
+  "DIA_PROGRAMADOR",
 ];
 
 export default function EmailTemplatesAdminPage() {

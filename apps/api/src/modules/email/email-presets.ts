@@ -141,6 +141,19 @@ export const EMAIL_PRESETS: EmailPreset[] = [
 <a class="button" href="${SITE}/courses">Ver los cursos</a>`,
   },
   {
+    type: 'DIA_PROGRAMADOR',
+    name: 'Día del Programador',
+    subject: '{{username}}, feliz Día del Programador: tienes un cupón',
+    variables: PROMO_VARS,
+    body: `${hero('programmer-day', 'Buddy celebrando frente a su computador')}
+<h1>Feliz Día del <mark>Programador</mark></h1>
+<p>{{username}}, hoy es el día 256 del año. No es casualidad: 256 es 2<sup>8</sup>, la cantidad de valores que caben en un byte. Por eso se celebra hoy a quienes escriben código, y eso te incluye.</p>
+${COUPON}
+<div class="tip" data-title="Celébralo programando">
+<p>Resuelve hoy un ejercicio, aunque sea uno corto. Tu racha y tus monedas lo agradecen.</p>
+</div>`,
+  },
+  {
     type: 'CHRISTMAS',
     name: 'Navidad',
     subject: 'Feliz Navidad, {{username}}',

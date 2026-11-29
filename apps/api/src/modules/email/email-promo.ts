@@ -20,3 +20,13 @@ export function promoVariables(
     promoUrl: `${SITE}/rewards?code=${encodeURIComponent(promo.code)}`,
   };
 }
+
+// Día 256 del año en Colombia.
+export function isProgrammerDay(now = new Date()): boolean {
+  const [y, m, d] = now
+    .toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })
+    .split('-')
+    .map(Number);
+  const dayOfYear = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
+  return dayOfYear === 256;
+}

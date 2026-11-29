@@ -4,6 +4,7 @@ import { EmailTemplateType, PromoRewardType, RewardSourceType } from '@prisma/cl
 import { PrismaService } from '../../prisma/prisma.service';
 import { PromoCodesService } from '../promo-codes/promo-codes.service';
 import { EmailService } from './email.service';
+import { isProgrammerDay } from './email-promo';
 
 // Regalo directo (no un código, no un descuento real de Paddle) que se
 // acredita automáticamente el día del cumpleaños de cada usuario. Sin UI de
@@ -13,6 +14,9 @@ import { EmailService } from './email.service';
 const TZ = { timeZone: 'America/Bogota' };
 
 const BIRTHDAY_GIFT_COINS = 20;
+// Cupón del Día del Programador: 32 = 2^5 (potencia de 2, como el 256).
+const PROGRAMMER_DAY_COINS = 32;
+
 const BIRTHDAY_GIFT_PREMIUM_DAYS = 7;
 
 @Injectable()
@@ -121,6 +125,45 @@ export class EmailJobsService {
       EmailTemplateType.NOCHE_DE_VELITAS,
       `Noche de velitas ${new Date().getFullYear()}`,
     );
+  }
+
+  // Día del Programador: el día 256 del año (2^8, los valores que caben en
+  // un byte), 13 de septiembre o 12 en año bisiesto, a las 9:00 (Colombia).
+  // Va con cupón: si no hay un código DIA_PROGRAMADOR vigente, se crea uno
+  // (32 monedas, vence en 7 días) y el correo lo trae listo para canjear.
+  @Cron('0 9 12,13 9 *', TZ)
+  async sendProgrammerDayEmails() {
+    const now = new Date();
+    if (!isProgrammerDay(now)) return;
+    const year = Number(now.toLocaleDateString('en-CA', TZ).slice(0, 4));
+    await this.ensureProgrammerDayPromo(year);
+    await this.emailService.sendHolidayCampaign(
+      EmailTemplateType.DIA_PROGRAMADOR,
+      `Día del Programador ${year}`,
+    );
+  }
+
+  private async ensureProgrammerDayPromo(year: number) {
+    const existing = await this.prisma.promoCode.findFirst({
+      where: {
+        code: { startsWith: 'DIA_PROGRAMADOR', mode: 'insensitive' },
+        active: true,
+        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+      },
+    });
+    if (existing) return existing;
+    return this.prisma.promoCode.upsert({
+      where: { code: `DIA_PROGRAMADOR${year}` },
+      update: {},
+      create: {
+        code: `DIA_PROGRAMADOR${year}`,
+        name: `Día del Programador ${year}`,
+        description: 'Regalo automático del correo del Día del Programador.',
+        rewardType: PromoRewardType.COINS,
+        rewardAmount: PROGRAMMER_DAY_COINS,
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      },
+    });
   }
 
   @Cron('0 9 25 12 *', TZ)
