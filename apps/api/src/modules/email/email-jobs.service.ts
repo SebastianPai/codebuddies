@@ -8,6 +8,10 @@ import { EmailService } from './email.service';
 // Regalo directo (no un código, no un descuento real de Paddle) que se
 // acredita automáticamente el día del cumpleaños de cada usuario. Sin UI de
 // admin a propósito -- si se necesita ajustar, se cambia acá.
+// Todos los envíos automáticos van en hora de Colombia (el servidor está en
+// UTC: sin esto, "las 9:00" llegaban a las 4:00 de la madrugada).
+const TZ = { timeZone: 'America/Bogota' };
+
 const BIRTHDAY_GIFT_COINS = 20;
 const BIRTHDAY_GIFT_PREMIUM_DAYS = 7;
 
@@ -32,7 +36,7 @@ export class EmailJobsService {
     }
   }
 
-  @Cron('0 9 * * *')
+  @Cron('0 9 * * *', TZ)
   async sendBirthdayEmails() {
     const today = new Date();
     const month = today.getUTCMonth() + 1;
@@ -99,7 +103,27 @@ export class EmailJobsService {
     );
   }
 
-  @Cron('0 9 25 12 *')
+  // Bienvenida a la temporada: 1 de diciembre a las 12:00 (Colombia). Abre
+  // el modo Navidad de los correos (ver email-brand.ts).
+  @Cron('0 12 1 12 *', TZ)
+  async sendChristmasWelcomeEmails() {
+    await this.emailService.sendHolidayCampaign(
+      EmailTemplateType.CHRISTMAS_WELCOME,
+      `Bienvenida a la Navidad ${new Date().getFullYear()}`,
+    );
+  }
+
+  // Noche de velitas: 7 de diciembre a las 18:00 (Colombia), cuando se
+  // prenden las velas y los faroles.
+  @Cron('0 18 7 12 *', TZ)
+  async sendVelitasEmails() {
+    await this.emailService.sendHolidayCampaign(
+      EmailTemplateType.NOCHE_DE_VELITAS,
+      `Noche de velitas ${new Date().getFullYear()}`,
+    );
+  }
+
+  @Cron('0 9 25 12 *', TZ)
   async sendChristmasEmails() {
     await this.emailService.sendHolidayCampaign(
       EmailTemplateType.CHRISTMAS,
@@ -107,7 +131,7 @@ export class EmailJobsService {
     );
   }
 
-  @Cron('0 9 1 1 *')
+  @Cron('0 9 1 1 *', TZ)
   async sendNewYearEmails() {
     await this.emailService.sendHolidayCampaign(
       EmailTemplateType.NEW_YEAR,
@@ -118,7 +142,7 @@ export class EmailJobsService {
   // 6 días antes del 31/10 para que el cupón (creado a mano en
   // /admin/promo-codes y pegado en el body del template HALLOWEEN) llegue
   // con margen antes de vencer.
-  @Cron('0 9 25 10 *')
+  @Cron('0 9 25 10 *', TZ)
   async sendHalloweenEmails() {
     await this.emailService.sendHolidayCampaign(
       EmailTemplateType.HALLOWEEN,

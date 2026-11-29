@@ -59,7 +59,9 @@ const TAG_STYLES: Record<string, string> = {
 // Modo Navidad: del 1 de diciembre al 6 de enero (hora de Colombia) la
 // portada de cada correo que tiene versión navideña sale de
 // /email/navidad/<id>.jpg. Navidad y Año Nuevo ya son de temporada.
-export const CHRISTMAS_HERO_IDS = ['welcome', 'pro', 'coins', 'certificate', 'birthday', 'promotion', 'newcourse'];
+// Agregar aquí cada id SOLO cuando su imagen exista en
+// apps/web/public/email/navidad/<id>.jpg (si no, la portada saldría rota).
+export const CHRISTMAS_HERO_IDS: string[] = [];
 
 export function isChristmasSeason(now = new Date()): boolean {
   const [month, day] = now
