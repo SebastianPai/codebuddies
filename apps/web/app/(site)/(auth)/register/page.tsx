@@ -26,7 +26,6 @@ export default function RegisterPage() {
     email: "",
     username: "",
     password: "",
-    confirmPassword: "",
     referralCode: "",
   });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -48,9 +47,10 @@ export default function RegisterPage() {
   const passwordIsCommon =
     formData.password.length >= PASSWORD_MIN &&
     isCommonOrPersonalPassword(formData.password, passwordContext);
-  const confirmOk =
-    formData.confirmPassword.length > 0 &&
-    formData.confirmPassword === formData.password;
+  // Sin "repetir contraseña": el campo tiene el ojo para verla y era un paso
+  // más en el celular (la auditoría con usuarios lo marcó como fricción).
+  // El código de invitación queda detrás de un enlace salvo que llegue por ?ref=.
+  const [showReferral, setShowReferral] = useState(false);
 
   const usernameError =
     show("username") && !usernameValid ? t("auth.validation.usernameRule") : null;
@@ -64,14 +64,13 @@ export default function RegisterPage() {
       : null;
   const passwordError =
     submitAttempted && !passwordOk ? t("auth.validation.passwordWeakSubmit") : null;
-  const confirmError =
-    show("confirmPassword") && !confirmOk ? t("auth.validation.passwordMismatch") : null;
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const ref = new URLSearchParams(window.location.search).get("ref");
       if (ref) {
         setFormData((current) => ({ ...current, referralCode: ref }));
+        setShowReferral(true);
       }
     }
   }, []);
@@ -90,7 +89,7 @@ export default function RegisterPage() {
     if (submitting) return;
     setSubmitAttempted(true);
     setError(null);
-    if (!usernameValid || !emailCheck.valid || !passwordOk || !confirmOk) {
+    if (!usernameValid || !emailCheck.valid || !passwordOk) {
       setError(t("auth.validation.fixErrors"));
       return;
     }
@@ -194,28 +193,26 @@ export default function RegisterPage() {
             />
           )}
         </div>
-        <PasswordField
-          label={t("auth.confirmPassword")}
-          name="confirmPassword"
-          autoComplete="new-password"
-          maxLength={PASSWORD_MAX}
-          placeholder={t("auth.passwordPlaceholder")}
-          value={formData.confirmPassword}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={confirmError}
-        />
-
-        <AuthField
-          label={t("auth.referral")}
-          icon={ShieldCheck}
-          name="referralCode"
-          maxLength={64}
-          autoCapitalize="none"
-          placeholder={t("auth.optional")}
-          value={formData.referralCode}
-          onChange={handleChange}
-        />
+        {showReferral ? (
+          <AuthField
+            label={t("auth.referral")}
+            icon={ShieldCheck}
+            name="referralCode"
+            maxLength={64}
+            autoCapitalize="none"
+            placeholder={t("auth.optional")}
+            value={formData.referralCode}
+            onChange={handleChange}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowReferral(true)}
+            className="text-sm font-semibold text-[rgb(var(--secondary-text))] underline underline-offset-2 hover:text-[rgb(var(--text))]"
+          >
+            {t("auth.referralToggle")}
+          </button>
+        )}
 
         <div className="space-y-3">
           <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[rgb(var(--secondary-text))]">

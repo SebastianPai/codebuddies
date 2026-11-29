@@ -23,6 +23,7 @@
   "username": "Username",
   "access": "Password",
   "referral": "Invite code",
+  "referralToggle": "Have an invite code?",
   "optional": "optional",
   "registerError": "We couldn't create the account. Please try again.",
   "createAccount": "Create account",

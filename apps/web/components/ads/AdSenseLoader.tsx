@@ -15,7 +15,10 @@ export function AdSenseLoader() {
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`}
       crossOrigin="anonymous"
-      strategy="afterInteractive"
+      // lazyOnload: carga cuando la página ya está quieta. Con afterInteractive
+      // competía con el contenido al abrir (en celular, desde Facebook, el
+      // primer pintado tardaba ~6 s). Sigue presente en todas las páginas.
+      strategy="lazyOnload"
     />
   );
 }

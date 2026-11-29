@@ -23,6 +23,7 @@
   "username": "Nombre de usuario",
   "access": "Contraseña",
   "referral": "Código de invitación",
+  "referralToggle": "¿Tienes un código de invitación?",
   "optional": "opcional",
   "registerError": "No pudimos crear la cuenta. Inténtalo de nuevo.",
   "createAccount": "Crear cuenta",
