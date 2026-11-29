@@ -62,7 +62,7 @@ export default function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed inset-x-3 bottom-3 z-[9500] mx-auto max-h-[80dvh] max-w-2xl overflow-y-auto rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:bottom-5 sm:p-5"
+          className="fixed inset-x-3 bottom-3 z-[9500] mx-auto max-h-[80dvh] max-w-2xl overflow-y-auto rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-3 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:bottom-5 sm:p-5"
         >
           <div className="flex items-start gap-3">
             <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--primary)/0.15)] text-[rgb(var(--primary))] sm:flex">
@@ -70,7 +70,8 @@ export default function CookieBanner() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
-                <h2 id="cookie-banner-title" className="text-base font-black text-[rgb(var(--text))]">
+                {/* En celular el título se oculta (el aviso tapaba media pantalla); queda para lectores de pantalla. */}
+                <h2 id="cookie-banner-title" className={`text-base font-black text-[rgb(var(--text))] ${detailed ? "" : "sr-only sm:not-sr-only"}`}>
                   <Cookie size={18} className="mr-1.5 inline align-[-3px]" />{t("site.cookies.title")}
                 </h2>
                 {readConsent() && (
@@ -84,8 +85,10 @@ export default function CookieBanner() {
                   </button>
                 )}
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[rgb(var(--secondary-text))] sm:text-sm">
-                {t("site.cookies.body")}{" "}
+              <p className={`text-xs leading-relaxed text-[rgb(var(--secondary-text))] sm:mt-1 sm:text-sm ${detailed ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+                {t("site.cookies.body")}
+              </p>
+              <p className="mt-1 text-xs text-[rgb(var(--secondary-text))] sm:text-sm">
                 <Link href="/cookies" className="font-semibold text-[rgb(var(--primary))] underline underline-offset-2">
                   {t("site.cookies.policyLink")}
                 </Link>
@@ -136,20 +139,20 @@ export default function CookieBanner() {
                   {t("site.cookies.save")}
                 </button>
               )}
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 sm:flex sm:justify-end">
                 {/* Rechazar y aceptar con el mismo peso visual: así lo pide
                     el RGPD (no se puede empujar a aceptar). */}
                 <button
                   type="button"
                   onClick={() => decide(false, false)}
-                  className="rounded-xl border border-[rgb(var(--border))] px-3 py-2.5 text-sm font-bold text-[rgb(var(--text))] transition hover:border-[rgb(var(--primary)/0.6)] sm:px-4"
+                  className="rounded-xl border border-[rgb(var(--border))] px-3 py-2 text-sm font-bold text-[rgb(var(--text))] transition hover:border-[rgb(var(--primary)/0.6)] sm:px-4 sm:py-2.5"
                 >
                   {t("site.cookies.rejectAll")}
                 </button>
                 <button
                   type="button"
                   onClick={() => decide(true, true)}
-                  className="rounded-xl bg-[rgb(var(--button))] px-3 py-2.5 text-sm font-black text-[rgb(var(--button-text))] transition hover:brightness-110 sm:px-4"
+                  className="rounded-xl bg-[rgb(var(--button))] px-3 py-2 text-sm font-black text-[rgb(var(--button-text))] transition hover:brightness-110 sm:px-4 sm:py-2.5"
                 >
                   {t("site.cookies.acceptAll")}
                 </button>

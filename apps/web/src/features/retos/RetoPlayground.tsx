@@ -17,12 +17,15 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [runs, setRuns] = useState(0);
   const [ran, setRan] = useState(false);
+  // Python pesa ~5 MB: no se baja hasta la primera señal de interés (tocar,
+  // desplazarse, escribir o "Correr"). Quien abre y se va no gasta sus datos.
+  const [stageOn, setStageOn] = useState(false);
   const runRef = useRef<{ id: string; code: string } | null>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
 
-  // La consola se arma una sola vez: Python empieza a cargar mientras se lee el reto.
+  // El documento de la consola se arma una sola vez (el iframe se monta con stageOn).
   const stageDoc = useMemo(
     () =>
       buildPythonStageDoc(
@@ -61,6 +64,14 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
     return () => window.removeEventListener("message", onMessage);
   }, [post]);
 
+  useEffect(() => {
+    if (stageOn) return;
+    const start = () => setStageOn(true);
+    const events = ["pointerdown", "scroll", "keydown"] as const;
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, start));
+  }, [stageOn]);
+
   // Al correr, las opciones quedan a la vista; al elegir, la explicación.
   useEffect(() => {
     if (!ran) return;
@@ -78,6 +89,8 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
     const n = runs + 1;
     setRuns(n);
     runRef.current = { id: `${Date.now()}-${n}`, code };
+    // Si la consola todavía no existía, al arrancar avisa ("hello") y recibe esta orden.
+    setStageOn(true);
     post();
     trackEvent("reto_run", { reto: reto.id, run: n });
   };
@@ -128,13 +141,19 @@ export function RetoPlayground({ reto }: { reto: Reto }) {
       </button>
 
       <div className="mt-4 h-56 overflow-hidden rounded-2xl border border-[rgb(var(--border))]">
-        <iframe
-          ref={frameRef}
-          srcDoc={stageDoc}
-          sandbox="allow-scripts"
-          title="Consola de Python"
-          className="h-full w-full bg-[#11131f]"
-        />
+        {stageOn ? (
+          <iframe
+            ref={frameRef}
+            srcDoc={stageDoc}
+            sandbox="allow-scripts"
+            title="Consola de Python"
+            className="h-full w-full bg-[#11131f]"
+          />
+        ) : (
+          <div className="grid h-full w-full place-items-center bg-[#11131f] px-6 text-center text-sm text-slate-400">
+            Aquí aparece lo que imprime el código.
+          </div>
+        )}
       </div>
 
       {ran && (

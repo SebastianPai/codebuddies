@@ -27,6 +27,7 @@ import {
   SignupToSave,
   isGuestDone,
   isLessonReadLocally,
+  logGuestStep,
 } from "@/features/academy";
 import { useAuth } from "@/shared/hooks/use-auth";
 import { useReward } from "../../../../../../contexts/RewardContext";
@@ -211,6 +212,8 @@ export default function LessonTheoryPage() {
           } catch {
             /* noop */
           }
+          // Sin cuenta: se anota para pasarlo a la cuenta cuando se registre.
+          if (!isAuthenticated) logGuestStep({ t: "theory", lessonId });
           observer.disconnect();
         }
       },
@@ -218,7 +221,7 @@ export default function LessonTheoryPage() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [reachedEnd, lessonId, doc.blocks.length]);
+  }, [reachedEnd, lessonId, doc.blocks.length, isAuthenticated]);
 
   // Sin cuenta no se registra la teoría en el servidor: leerla hasta el final
   // alcanza para abrir los ejercicios de la primera lección.
@@ -298,6 +301,16 @@ export default function LessonTheoryPage() {
       } finally {
         setCompleting(false);
       }
+    }
+    // Sin cuenta, seguir a los ejercicios cuenta como teoría vista (ya no se
+    // obliga a desplazarse hasta el final para poder practicar).
+    if (!isAuthenticated && lesson && !lesson.locked) {
+      try {
+        localStorage.setItem(`cb:lesson-read:${lessonId}`, "1");
+      } catch {
+        /* noop */
+      }
+      logGuestStep({ t: "theory", lessonId });
     }
     router.push(nextHref);
   }, [
@@ -618,14 +631,11 @@ export default function LessonTheoryPage() {
                 <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
                   <button
                     onClick={() => void handleContinue()}
-                    disabled={completing || !reachedEnd}
+                    disabled={completing}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
                   >
                     {completing ? <Loader label="" size={16} /> : continueLabel}
                   </button>
-                  {!reachedEnd && !completing && (
-                    <p className="text-sm text-[rgb(var(--secondary-text))]">{t("site.academyLesson.readToEndHint")}</p>
-                  )}
                 </div>
               </section>
             )}

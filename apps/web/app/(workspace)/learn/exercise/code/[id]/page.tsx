@@ -29,7 +29,7 @@ import {
 } from "@/features/academy";
 import { useTranslation } from "../../../../../../src/i18n/useTranslation";
 import { exercisePath, lessonPath, nextStepPath } from "@/shared/utils/exercise-path";
-import { ExerciseLockedState, SignupToSave, markGuestDone } from "@/features/academy";
+import { ExerciseLockedState, SignupToSave, markGuestDone, logGuestStep } from "@/features/academy";
 import { trackEvent } from "../../../../../../components/analytics/events";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
 import { PracticeInCodeStudio } from "@/features/codestudio";
@@ -194,13 +194,33 @@ const EditorContent = memo(
       setJsCode(files.js);
     }, [starterCode, starterTab, exerciseLanguage, setHtmlCode, setCssCode, setJsCode]);
 
+    // En celular escribir comillas, paréntesis y dos puntos cuesta: una fila de
+    // teclas los pone donde está el cursor (el cursor queda adentro).
+    const localEditorRef = useRef<any>(null);
+    const insert = useCallback((text: string, back = 0) => {
+      const ed = localEditorRef.current;
+      if (!ed) return;
+      const selection = ed.getSelection();
+      if (!selection) return;
+      ed.executeEdits("teclas", [{ range: selection, text, forceMoveMarkers: true }]);
+      if (back > 0) {
+        const pos = ed.getPosition();
+        if (pos) ed.setPosition({ lineNumber: pos.lineNumber, column: Math.max(1, pos.column - back) });
+      }
+      ed.focus();
+    }, []);
+    const helperKeys: [string, string, number][] =
+      editorLanguage === "python"
+        ? [["print()", 'print("")', 2], ['" "', '""', 1], ["( )", "()", 1], [":", ":", 0], ["=", " = ", 0]]
+        : [];
+
     // Monaco no lee las variables CSS: hay que darle su propio tema.
     const editorTheme = resolvedTheme === "light" || resolvedTheme === "pink" ? "light" : "vs-dark";
 
     return (
       <div className={`${panelClass} h-full flex flex-col`}>
-        {/* HEADER */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[rgb(var(--border))]">
+        {/* HEADER (en celular la pestaña ya dice "Tu código": se oculta si no hay pestañas HTML/CSS/JS) */}
+        <div className={`items-center justify-between px-6 py-5 border-b border-[rgb(var(--border))] ${isMobile && buddyMode ? "hidden" : "flex"}`}>
           <div className="flex items-center gap-2">
             <div className="text-yellow-400">
               <Sparkles size={18} />
@@ -260,10 +280,16 @@ const EditorContent = memo(
                   : jsCode
             }
             onChange={handleChange}
-            onMount={onEditorMount}
+            onMount={(editor: any, monaco: any) => {
+              localEditorRef.current = editor;
+              onEditorMount?.(editor, monaco);
+            }}
             options={{
               minimap: { enabled: false },
               fontSize: isMobile ? 13 : 15,
+              // En celular las líneas largas (comentarios de la consigna) se cortaban.
+              wordWrap: isMobile ? "on" : "off",
+              lineNumbersMinChars: isMobile ? 2 : 5,
               lineHeight: 26,
               fontFamily: "JetBrains Mono",
               scrollBeyondLastLine: false,
@@ -282,12 +308,27 @@ const EditorContent = memo(
         </div>
 
         {/* FOOT */}
-        <div className="px-6 py-4 border-t border-[rgb(var(--border))] flex justify-end">
+        <div className={`border-t border-[rgb(var(--border))] flex items-center gap-2 ${isMobile ? "px-3 py-2.5" : "px-6 py-4 justify-end"}`}>
+          {isMobile && helperKeys.length > 0 && (
+            <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+              {helperKeys.map(([label, text, back]) => (
+                <button
+                  key={label}
+                  // onMouseDown: que el editor no pierda el foco (y el teclado no se cierre).
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => insert(text, back)}
+                  className="h-9 min-w-9 shrink-0 rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--background))] px-2 font-mono text-[13px] font-bold text-[rgb(var(--text))] active:bg-yellow-400 active:text-black"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           <button
+            aria-label={t("common.reset")}
             onClick={handleReset}
-            className="
-            h-11
-            px-5
+            className={`${isMobile ? "h-9 px-2.5" : "h-11 px-5"}
+            shrink-0
             rounded-2xl
             bg-[rgb(var(--background))]
             border
@@ -298,10 +339,10 @@ const EditorContent = memo(
             gap-2
             hover:bg-[rgb(var(--border)/0.5)]
             transition-all
-          "
+          `}
           >
             <RotateCcw size={16} />
-            {t("common.reset")}
+            <span className={isMobile ? "sr-only" : ""}>{t("common.reset")}</span>
           </button>
         </div>
       </div>
@@ -435,6 +476,21 @@ export default function FullWidthConfidentialWorkspace() {
 
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  // Sin cuenta: el código aprobado se anota para pasarlo a la cuenta cuando
+  // se registre (mismo formato que el envío normal; la API lo vuelve a corregir).
+  useEffect(() => {
+    if (!showGuestSave || !exercise?.id) return;
+    const lang = exercise.language;
+    const tab = langToTab(lang);
+    const primary = tab === "html" ? htmlCode : tab === "css" ? cssCode : jsCode;
+    const code = isWebLang(lang)
+      ? JSON.stringify({ html: htmlCode, css: cssCode, js: jsCode })
+      : primary.trim() || jsCode.trim() || htmlCode.trim() || cssCode.trim();
+    if (code) logGuestStep({ t: "code", id: exercise.id, code, lang: apiLang });
+    // Solo al aprobar: no con cada tecla.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showGuestSave, exercise?.id]);
 
   // En celular el aviso de "siguiente paso" aparece debajo de la consola: se
   // lleva a la vista con un desplazamiento suave (antes quedaba fuera de pantalla).
@@ -900,6 +956,10 @@ try {
   // El visitante que resolvió también puede seguir con "Siguiente" (antes el
   // botón quedaba gris y solo servía el de la tarjeta).
   const canGoNext = completed || (!!guestSave && checkResult === "pass");
+  // Primera línea de la consigna, sin marcas de Markdown, para el celular.
+  const missionBlock = instructionDoc.blocks.find((block) => block.type === "text");
+  const mobileMission =
+    missionBlock && missionBlock.type === "text" ? missionBlock.markdown.replace(/[*_`#>]/g, "").trim() : "";
 
   const InstructionsContent = () => (
     <div className={`${panelClass} h-full overflow-y-auto`}>
@@ -1040,6 +1100,19 @@ try {
               {mobileView === "instructions" && <InstructionsContent />}
 
               {mobileView === "code" && (
+                <div className="h-full flex flex-col gap-2">
+                {/* En celular la consigna está en otra pestaña: sin esto quien
+                    llega por primera vez ve un editor y no sabe qué escribir. */}
+                {mobileMission && (
+                  <button
+                    onClick={() => setMobileView("instructions")}
+                    className="shrink-0 rounded-2xl border border-yellow-400/60 bg-yellow-400/10 px-4 py-2.5 text-left"
+                  >
+                    <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-[rgb(var(--text))]">{mobileMission}</span>
+                    <span className="mt-0.5 block text-[11px] font-black uppercase text-yellow-500">{t("site.codeExerciseInstructionsTitle")}</span>
+                  </button>
+                )}
+                <div className="flex-1 min-h-0">
                 <EditorContent
                   activeTab={activeTab}
                   setActiveTab={setActiveTab}
@@ -1063,6 +1136,8 @@ try {
                     editor.addCommand(2048 | 3, () => checkRef.current());
                   }}
                 />
+                </div>
+                </div>
               )}
 
               {/* Montada siempre (solo se oculta): así Python/Buddy no se vuelven
@@ -1132,7 +1207,7 @@ try {
         <footer className="shrink-0 rounded-[28px] border border-[rgb(var(--border))] bg-[rgb(var(--card)/0.85)] backdrop-blur-xl flex flex-col items-stretch gap-3 px-4 py-3 md:h-24 md:flex-row md:items-center md:justify-between md:px-8 md:py-0 md:gap-6">
           {/* Visitante que acaba de resolver: el aviso de arriba ya lo felicita;
               aquí no se repite (en celular la fila desaparece). */}
-          <div className={`min-w-0 text-sm font-medium truncate ${guestSave && checkResult === "pass" && !completed ? "hidden md:block" : ""}`}>
+          <div className={`min-w-0 text-sm font-medium truncate ${(guestSave && checkResult === "pass" && !completed) || (checkResult === "idle" && !completed) ? "hidden md:block" : ""}`}>
             {completed ? (
               <span className="text-emerald-500 flex items-center gap-2">
                 <CheckCircle size={18} />

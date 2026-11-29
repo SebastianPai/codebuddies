@@ -19,6 +19,7 @@ import {
 import CookieBanner from "../components/consent/CookieBanner";
 import { GtmRouteTracker } from "../components/analytics/GtmRouteTracker";
 import { CampaignCapture } from "../components/analytics/CampaignCapture";
+import { GuestProgressSync } from "@/features/academy/components/guest-progress-sync";
 import { AdSenseLoader } from "../components/ads/AdSenseLoader";
 
 // Íconos (favicon.ico, icon.png, apple-icon.png) e imagen para compartir
@@ -139,6 +140,7 @@ export default function RootLayout({
                   <CookieBanner />
                   <BoostBanner />
                   <WebOnboarding />
+                  <GuestProgressSync />
                 </GlobalChatProvider>
               </GlobalNotificationsProvider>
             </RewardProvider>

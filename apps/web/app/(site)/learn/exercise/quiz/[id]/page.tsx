@@ -10,7 +10,7 @@ import { useReward } from "../../../../../../contexts/RewardContext";
 import { QuizExercise } from "../../../../../../src/types/exercise";
 import { useTranslation } from "../../../../../../src/i18n/useTranslation";
 import { ContentDiscussion } from "@/features/courses/components/content-discussion";
-import { CalloutBlock, CodeBlock, ExerciseLockedState, SignupToSave, markGuestDone } from "@/features/academy";
+import { CalloutBlock, CodeBlock, ExerciseLockedState, SignupToSave, markGuestDone, logGuestStep } from "@/features/academy";
 import { classNames } from "@/shared/utils/class-names";
 import { exercisePath, nextStepPath } from "@/shared/utils/exercise-path";
 import { trackEvent } from "../../../../../../components/analytics/events";
@@ -58,6 +58,8 @@ export default function QuizExercisePage() {
   const [exercise, setExercise] = useState<ExtendedQuizExercise | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState<number[]>([]);
+  // Sin cuenta: respuestas correctas por pregunta, para pasarlas a la cuenta al registrarse.
+  const guestAnswersRef = useRef<Map<number, number[]>>(new Map());
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [revealedCorrect, setRevealedCorrect] = useState<number[]>([]);
   const [revealedExplanation, setRevealedExplanation] = useState("");
@@ -260,9 +262,18 @@ export default function QuizExercisePage() {
       // crear la cuenta para guardar el progreso.
       if (guest) {
         const solvedNow = new Set(solved);
-        if (res.correct) solvedNow.add(currentQuestionIndex);
+        if (res.correct) {
+          solvedNow.add(currentQuestionIndex);
+          guestAnswersRef.current.set(currentQuestionIndex, [...selectedOptions]);
+        }
         if (solvedNow.size >= total) {
           markGuestDone(exercise.id);
+          logGuestStep({
+            t: "quiz",
+            id: exercise.id,
+            answers: [...guestAnswersRef.current].map(([q, opts]) => ({ q, opts })),
+            lang: apiLang,
+          });
           setGuestDone(true);
         }
         return;
