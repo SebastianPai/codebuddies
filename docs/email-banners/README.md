@@ -33,7 +33,9 @@ Reglas del pedido:
 | halloween | camino nocturno con ciprés y calabazas |
 | promotion | estampa japonesa con ciruelo y ticket |
 | newcourse | dormitorio de perspectiva inclinada, portátil |
-| xmas-welcome | bienvenida a la Navidad (provisional: copia de christmas) |
-| velitas | noche de velitas (provisional: copia de christmas) |
+| xmas-welcome | bienvenida a la Navidad: casita nevada (la misma que navidad/welcome) |
+| velitas | calle colonial colombiana con faroles, estilo puntillista |
+| programmer-day | café nocturno rojo y verde, Buddy celebra frente al monitor |
+| navidad/* | versiones del modo Navidad de welcome, pro, coins, certificate, birthday, promotion y newcourse |
 
 Se recortan centradas a 1200x560 y se guardan en JPG con calidad 86.

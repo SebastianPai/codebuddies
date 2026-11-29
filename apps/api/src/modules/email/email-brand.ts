@@ -61,7 +61,7 @@ const TAG_STYLES: Record<string, string> = {
 // /email/navidad/<id>.jpg. Navidad y Año Nuevo ya son de temporada.
 // Agregar aquí cada id SOLO cuando su imagen exista en
 // apps/web/public/email/navidad/<id>.jpg (si no, la portada saldría rota).
-export const CHRISTMAS_HERO_IDS: string[] = [];
+export const CHRISTMAS_HERO_IDS: string[] = ['welcome', 'pro', 'coins', 'certificate', 'birthday', 'promotion', 'newcourse'];
 
 export function isChristmasSeason(now = new Date()): boolean {
   const [month, day] = now
