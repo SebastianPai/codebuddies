@@ -376,6 +376,9 @@ export default function CourseDetailPage() {
                 // la suscripción real del usuario.
                 const isLocked = Boolean(lesson.locked);
                 const isProgressionLocked = isLocked && lesson.lockedReason === "progression";
+                // La teoría siempre se puede leer: solo el candado Premium
+                // cierra la lección; el de progresión frena los ejercicios.
+                const canOpen = !isLocked || isProgressionLocked;
                 const gradable: CourseExercise[] = (lesson.exercises ?? []).filter(
                   (ex: CourseExercise) => ex.type !== "LIVE",
                 );
@@ -419,7 +422,7 @@ export default function CourseDetailPage() {
 
                       <div className={`mb-3 rounded-2xl ${isOpen ? "bg-[rgb(var(--card))] ring-1 ring-[rgb(var(--border)/0.7)]" : ""}`}>
                         <button
-                          disabled={isLocked}
+                          disabled={!canOpen}
                           onClick={() => setOpenLesson(isOpen ? null : lesson.id)}
                           className={`flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-colors disabled:cursor-not-allowed ${
                             isOpen ? "" : "hover:bg-[rgb(var(--text)/0.04)]"
@@ -449,7 +452,7 @@ export default function CourseDetailPage() {
                               )}
                             </span>
                           </span>
-                          {!isLocked && (
+                          {canOpen && (
                             <ChevronDown
                               size={20}
                               aria-hidden="true"
@@ -468,7 +471,7 @@ export default function CourseDetailPage() {
                         )}
 
                         <AnimatePresence initial={false}>
-                          {isOpen && !isLocked && (
+                          {isOpen && canOpen && (
                             <motion.div
                               id={`lesson-content-${lesson.id}`}
                               initial={{ height: 0, opacity: 0 }}

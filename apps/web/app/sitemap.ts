@@ -23,8 +23,35 @@ async function fetchList(path: string): Promise<ListItem[]> {
   }
 }
 
+interface CourseLessons {
+  courseId: string;
+  updatedAt?: string;
+  lessons: { id: string }[];
+}
+
+async function fetchCourseLessons(courseId: string): Promise<CourseLessons> {
+  try {
+    const res = await fetch(`${getApiUrl()}/courses/${courseId}?lang=es`, {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return { courseId, lessons: [] };
+    const data = (await res.json()) as {
+      updatedAt?: string;
+      lessons?: { id?: unknown; lockedReason?: unknown }[];
+    };
+    const lessons = (data.lessons ?? [])
+      // Una lección Premium no muestra su teoría: no tiene sentido indexarla.
+      .filter((l) => typeof l.id === "string" && l.lockedReason !== "premium")
+      .map((l) => ({ id: l.id as string }));
+    return { courseId, updatedAt: data.updatedAt, lessons };
+  } catch {
+    return { courseId, lessons: [] };
+  }
+}
+
 // Solo páginas públicas e indexables (las privadas llevan noindex en su
-// layout y están bloqueadas en robots.ts).
+// layout y están bloqueadas en robots.ts). Login, registro y /premium no van:
+// no tienen contenido propio y llevan noindex. /paths solo si hay rutas.
 const STATIC_PAGES: Array<{
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -32,15 +59,11 @@ const STATIC_PAGES: Array<{
 }> = [
   { path: "", changeFrequency: "daily", priority: 1 },
   { path: "courses", changeFrequency: "daily", priority: 0.9 },
-  { path: "paths", changeFrequency: "weekly", priority: 0.8 },
   { path: "pricing", changeFrequency: "monthly", priority: 0.8 },
-  { path: "premium", changeFrequency: "monthly", priority: 0.7 },
   { path: "rankings", changeFrequency: "daily", priority: 0.6 },
   { path: "community", changeFrequency: "daily", priority: 0.6 },
   { path: "taller", changeFrequency: "weekly", priority: 0.5 },
   { path: "shop", changeFrequency: "weekly", priority: 0.5 },
-  { path: "register", changeFrequency: "yearly", priority: 0.6 },
-  { path: "login", changeFrequency: "yearly", priority: 0.4 },
   { path: "about", changeFrequency: "monthly", priority: 0.5 },
   { path: "contact", changeFrequency: "yearly", priority: 0.4 },
   { path: "terms", changeFrequency: "yearly", priority: 0.3 },
@@ -70,6 +93,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Cada lección: la teoría es pública (también sin cuenta), así que es el
+  // contenido principal que Google tiene que encontrar.
+  const details = await Promise.all(
+    courses.map((course) => fetchCourseLessons(course.id)),
+  );
+  const lessonRoutes: MetadataRoute.Sitemap = details.flatMap((detail) =>
+    detail.lessons.map((lesson) => ({
+      url: `${SITE_URL}/courses/${detail.courseId}/lessons/${lesson.id}`,
+      lastModified: detail.updatedAt ? new Date(detail.updatedAt) : now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  );
+
+  const pathsIndex: MetadataRoute.Sitemap = paths.length
+    ? [{ url: `${SITE_URL}/paths`, lastModified: now, changeFrequency: "weekly", priority: 0.8 }]
+    : [];
+
   const pathRoutes: MetadataRoute.Sitemap = paths
     .filter((path) => path.slug)
     .map((path) => ({
@@ -79,5 +120,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-  return [...staticRoutes, ...courseRoutes, ...pathRoutes];
+  return [...staticRoutes, ...pathsIndex, ...courseRoutes, ...lessonRoutes, ...pathRoutes];
 }

@@ -8,6 +8,7 @@ import { useTranslation } from "../../src/i18n/useTranslation";
 import { Pagination } from "../../src/shared/ui";
 import AdminSimpleChart from "../../components/referrals/AdminSimpleChart";
 import StorageMeters from "../../components/admin/StorageMeters";
+import { SignupsMeter, type SignupSummary } from "../../components/admin/SignupsMeter";
 
 const userActionLabelKeys: Record<string, string> = {
   GRANT_ADMIN: "admin.actionGrantAdmin",
@@ -43,6 +44,8 @@ type DashboardData = {
     mau: number;
     retention: { d1: RetentionWindow; d7: RetentionWindow; d30: RetentionWindow };
   };
+  // Opcional: una respuesta en caché de antes del medidor no lo trae.
+  signups?: SignupSummary;
   charts: {
     newUsersOverTime: ChartPoint[];
     certificatesIssuedOverTime: ChartPoint[];
@@ -167,6 +170,8 @@ export default function AdminDashboard() {
           </div>
         ))}
       </section>
+
+      {dashboard && <SignupsMeter data={dashboard.signups} />}
 
       {dashboard && (
         <section className="grid gap-6 lg:grid-cols-3">

@@ -378,9 +378,7 @@ export default function LessonTheoryPage() {
             "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition",
             active
               ? "bg-[rgb(var(--primary)/0.12)] font-semibold text-[rgb(var(--text))] ring-1 ring-[rgb(var(--primary)/0.5)]"
-              : item.locked
-                ? "text-[rgb(var(--disabled))] cursor-not-allowed"
-                : "text-[rgb(var(--secondary-text))] hover:bg-[rgb(var(--border)/0.4)] hover:text-[rgb(var(--text))]",
+              : "text-[rgb(var(--secondary-text))] hover:bg-[rgb(var(--border)/0.4)] hover:text-[rgb(var(--text))]",
           );
           const inner = (
             <>
@@ -412,23 +410,15 @@ export default function LessonTheoryPage() {
           );
           return (
             <li key={item.id}>
-              {item.locked ? (
-                <div
-                  className={rowClass}
-                  title={t("site.academyLesson.lockedProgressionTitle")}
-                  aria-disabled
-                >
-                  {inner}
-                </div>
-              ) : (
-                <Link
-                  href={`/courses/${courseId}/lessons/${item.id}`}
-                  aria-current={active ? "page" : undefined}
-                  className={rowClass}
-                >
-                  {inner}
-                </Link>
-              )}
+              {/* Toda lección se puede leer: también las que tienen candado
+                  (el candado frena los ejercicios, no la lectura). */}
+              <Link
+                href={`/courses/${courseId}/lessons/${item.id}`}
+                aria-current={active ? "page" : undefined}
+                className={rowClass}
+              >
+                {inner}
+              </Link>
             </li>
           );
         })}
@@ -547,31 +537,7 @@ export default function LessonTheoryPage() {
           )}
         </p>
 
-        {lesson.locked && !isAuthenticated ? (
-          <div className="mt-8">
-            <SignupToSave variant="continue" />
-          </div>
-        ) : lesson.locked && lesson.lockedReason === "progression" ? (
-          <div className="mt-8 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8 text-center">
-            <Lock
-              size={28}
-              className="mx-auto mb-3 text-[rgb(var(--secondary-text))]"
-            />
-            <h2 className="text-xl font-bold text-[rgb(var(--text))]">
-              {t("site.academyLesson.lockedProgressionTitle")}
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[rgb(var(--secondary-text))]">
-              {t("site.academyLesson.lockedProgressionBody")}
-            </p>
-            <Link
-              href={`/courses/${courseId}`}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
-            >
-              {t("site.academyLesson.backToCourse")}
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        ) : lesson.locked ? (
+        {lesson.locked && lesson.lockedReason === "premium" ? (
           <div className="mt-8 rounded-2xl border border-[rgb(var(--cb-warning))] bg-[rgb(var(--cb-warning)/0.08)] p-8 text-center">
             <Lock
               size={28}
@@ -606,34 +572,63 @@ export default function LessonTheoryPage() {
                 completa y habilita "Continuar". */}
             <div ref={endRef} aria-hidden className="h-px w-full" />
 
-            {/* Transición a los ejercicios: el mismo recorrido de nodos que el
-                temario del curso, y un solo botón para seguir. */}
-            <section className="mt-14 border-t border-[rgb(var(--border)/0.6)] pt-10" aria-labelledby="lesson-practice">
-              <h2
-                id="lesson-practice"
-                className="text-4xl leading-none [font-family:var(--font-home-impact),system-ui,sans-serif] font-black uppercase italic"
-              >
-                {t("site.academyLesson.readyToPractice")}
-              </h2>
-              <p className="mt-3 max-w-xl text-[rgb(var(--text)/0.75)]">{t("site.academyLesson.recap")}</p>
-
-              {lessonExercises.length > 0 && (
-                <LessonExerciseSteps exercises={lessonExercises} theoryDone={isCompleted} />
-              )}
-
-              <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                <button
-                  onClick={() => void handleContinue()}
-                  disabled={completing || !reachedEnd}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
-                >
-                  {completing ? <Loader label="" size={16} /> : continueLabel}
-                </button>
-                {!reachedEnd && !completing && (
-                  <p className="text-sm text-[rgb(var(--secondary-text))]">{t("site.academyLesson.readToEndHint")}</p>
-                )}
+            {/* Lectura pública: con candado de progresión se puede leer, pero
+                los ejercicios y el avance esperan (sin cuenta, a registrarse;
+                con cuenta, a terminar la lección anterior). */}
+            {lesson.locked && !isAuthenticated ? (
+              <div className="mt-14">
+                <SignupToSave variant="continue" />
               </div>
-            </section>
+            ) : lesson.locked ? (
+              <div className="mt-14 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8 text-center">
+                <Lock
+                  size={28}
+                  className="mx-auto mb-3 text-[rgb(var(--secondary-text))]"
+                />
+                <h2 className="text-xl font-bold text-[rgb(var(--text))]">
+                  {t("site.academyLesson.lockedProgressionTitle")}
+                </h2>
+                <p className="mx-auto mt-2 max-w-md text-sm text-[rgb(var(--secondary-text))]">
+                  {t("site.academyLesson.lockedProgressionBody")}
+                </p>
+                <Link
+                  href={`/courses/${courseId}`}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
+                >
+                  {t("site.academyLesson.backToCourse")}
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            ) : (
+              // Transición a los ejercicios: el mismo recorrido de nodos que
+              // el temario del curso, y un solo botón para seguir.
+              <section className="mt-14 border-t border-[rgb(var(--border)/0.6)] pt-10" aria-labelledby="lesson-practice">
+                <h2
+                  id="lesson-practice"
+                  className="text-4xl leading-none [font-family:var(--font-home-impact),system-ui,sans-serif] font-black uppercase italic"
+                >
+                  {t("site.academyLesson.readyToPractice")}
+                </h2>
+                <p className="mt-3 max-w-xl text-[rgb(var(--text)/0.75)]">{t("site.academyLesson.recap")}</p>
+
+                {lessonExercises.length > 0 && (
+                  <LessonExerciseSteps exercises={lessonExercises} theoryDone={isCompleted} />
+                )}
+
+                <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                  <button
+                    onClick={() => void handleContinue()}
+                    disabled={completing || !reachedEnd}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60 disabled:hover:brightness-100"
+                  >
+                    {completing ? <Loader label="" size={16} /> : continueLabel}
+                  </button>
+                  {!reachedEnd && !completing && (
+                    <p className="text-sm text-[rgb(var(--secondary-text))]">{t("site.academyLesson.readToEndHint")}</p>
+                  )}
+                </div>
+              </section>
+            )}
           </>
         )}
       </article>

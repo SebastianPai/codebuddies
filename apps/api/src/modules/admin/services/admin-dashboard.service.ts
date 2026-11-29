@@ -60,7 +60,7 @@ export class AdminDashboardService {
       }),
       this.prisma.user.findMany({
         where: { createdAt: this.sinceDays(30) },
-        select: { createdAt: true },
+        select: { createdAt: true, signupSource: true },
       }),
       this.prisma.certificate.findMany({
         where: { issuedAt: this.sinceDays(30) },
@@ -99,6 +99,7 @@ export class AdminDashboardService {
         mau: activeUsers,
         retention,
       },
+      signups: this.summarizeSignups(newUsers),
       charts: {
         newUsersOverTime: this.countByDay(newUsers, 'createdAt'),
         certificatesIssuedOverTime: this.countByDay(certificates, 'issuedAt'),
@@ -112,6 +113,43 @@ export class AdminDashboardService {
         metadata: activity.metadata,
         user: activity.user,
       })),
+    };
+  }
+
+  // Medidor de registros: hoy, últimos 7 días contra los 7 anteriores (para
+  // ver si un cambio en el sitio subió o bajó los registros) y de dónde
+  // vinieron. signupSource: "tiktok:c2:v1" (campaña), "ref:google" (sitio
+  // de llegada) o "web:leccion" (parte del sitio desde la que se registró).
+  private summarizeSignups(
+    users: { createdAt: Date; signupSource: string | null }[],
+  ) {
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const age = (u: { createdAt: Date }) => now - u.createdAt.getTime();
+
+    const tally = (key: (source: string) => string, from: typeof users) => {
+      const counts = new Map<string, number>();
+      for (const u of from) {
+        const k = key(u.signupSource || 'sin-dato');
+        counts.set(k, (counts.get(k) ?? 0) + 1);
+      }
+      return [...counts.entries()]
+        .map(([source, count]) => ({ source, count }))
+        .sort((a, b) => b.count - a.count);
+    };
+    const last7 = users.filter((u) => age(u) < 7 * day);
+
+    return {
+      today: users.filter((u) => u.createdAt >= startOfToday).length,
+      last7: last7.length,
+      prev7: users.filter((u) => age(u) >= 7 * day && age(u) < 14 * day).length,
+      last30: users.length,
+      // Canal = lo que va antes del primer ":" (tiktok, ref, web...).
+      byChannel30: tally((s) => s.split(':')[0], users),
+      bySource7: tally((s) => s, last7).slice(0, 12),
+      bySource30: tally((s) => s, users).slice(0, 15),
     };
   }
 

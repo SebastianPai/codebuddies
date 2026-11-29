@@ -7,7 +7,7 @@ import { User, Mail, ShieldCheck, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
 import { trackEvent } from "../../../../components/analytics/events";
-import { getCampaign, safeInternalPath } from "../../../../utils/campaign";
+import { getCampaign, safeInternalPath, signupOrigin } from "../../../../utils/campaign";
 import { AuthField, PasswordField, PasswordStrength } from "../../../../components/auth/AuthFields";
 import { AUTH_SUBMIT, AuthError, AuthShell } from "../../../../components/auth/AuthShell";
 import {
@@ -106,7 +106,9 @@ export default function RegisterPage() {
         formData.password,
         formData.referralCode.trim() || undefined,
         { acceptLegal, marketingOptIn },
-        getCampaign(),
+        // Campaña o sitio de llegada; si no hay, desde qué parte del sitio.
+        getCampaign() ??
+          signupOrigin(new URLSearchParams(window.location.search).get("redirect")),
       );
       trackEvent("sign_up", {
         method: "email",

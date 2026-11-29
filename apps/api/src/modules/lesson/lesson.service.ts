@@ -209,7 +209,10 @@ export class LessonService {
         coins: lesson.coins,
         title: translation?.title ?? null,
         description: translation?.description ?? null,
-        content: locked ? null : (translation?.content ?? null),
+        // La lectura (teoría) es pública aunque la lección esté bloqueada por
+        // progresión: el candado solo frena ejercicios, XP y avance. Así
+        // cualquier visitante (y Google) puede leer el curso completo.
+        content: translation?.content ?? null,
         locked,
         lockedReason: locked ? ('progression' as const) : undefined,
         exercises: lesson.exercises,
@@ -276,10 +279,9 @@ export class LessonService {
       coins: lesson.coins,
       title: translation?.title ?? null,
       description: translation?.description ?? null,
-      // El contenido de lectura solo viaja si no está bloqueada — evita que
-      // alguien la lea pegándole directo a este endpoint sin haber pasado
-      // por el gating de la vista de curso.
-      content: locked ? null : (translation?.content ?? null),
+      // La teoría es pública: solo un candado Premium la oculta. El de
+      // progresión deja leer y frena los ejercicios y el registro de avance.
+      content: premiumLocked ? null : (translation?.content ?? null),
       locked,
       lockedReason,
       course: lesson.course,

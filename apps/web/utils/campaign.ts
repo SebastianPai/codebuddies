@@ -16,16 +16,51 @@ export function captureCampaign(search: string): void {
   try {
     const q = new URLSearchParams(search);
     const source = clean(q.get("utm_source"));
-    if (!source) return;
     const prev = JSON.parse(localStorage.getItem(KEY) || "null");
     if (prev && typeof prev.at === "number" && Date.now() - prev.at < MAX_AGE_MS) return;
-    const code = [source, clean(q.get("utm_campaign")), clean(q.get("utm_content"))]
-      .filter(Boolean)
-      .join(":");
+    let code: string;
+    if (source) {
+      code = [source, clean(q.get("utm_campaign")), clean(q.get("utm_content"))]
+        .filter(Boolean)
+        .join(":");
+    } else {
+      // Sin UTM: de qué sitio llegó la primera visita (solo el nombre del
+      // sitio, "ref:google", nunca la URL completa).
+      const ref = externalReferrer();
+      if (!ref) return;
+      code = `ref:${ref}`;
+    }
     localStorage.setItem(KEY, JSON.stringify({ code, at: Date.now() }));
   } catch {
     // Sin localStorage (modo privado, bloqueado): no se atribuye y listo.
   }
+}
+
+function externalReferrer(): string | null {
+  try {
+    if (!document.referrer) return null;
+    const host = new URL(document.referrer).hostname.toLowerCase();
+    if (!host || host === window.location.hostname || host.endsWith(".codebuddies.tech") || host === "codebuddies.tech") {
+      return null;
+    }
+    // "www.google.com.co" -> "google"; "m.facebook.com" -> "facebook".
+    const parts = host.replace(/^(www|m|l|lm)\./, "").split(".");
+    const sld = parts.find((p) => p.length > 3 && !["com", "org", "net"].includes(p)) ?? parts[0];
+    return clean(sld) || null;
+  } catch {
+    return null;
+  }
+}
+
+// Si no hay campaña, de qué parte del sitio vino el registro (según el
+// ?redirect= del formulario): "web:leccion", "web:ejercicio", "web:curso"...
+export function signupOrigin(redirect: string | null): string {
+  const r = redirect ?? "";
+  if (/^\/courses\/[^/]+\/lessons\//.test(r)) return "web:leccion";
+  if (r.startsWith("/learn/")) return "web:ejercicio";
+  if (r.startsWith("/courses/")) return "web:curso";
+  if (r) return "web:otra";
+  return "web:directo";
 }
 
 export function getCampaign(): string | undefined {
