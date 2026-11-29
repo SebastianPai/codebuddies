@@ -1,4 +1,5 @@
 import { Injectable, Optional } from '@nestjs/common';
+import { Role } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CacheService } from '../../cache/cache.service';
 import { RealtimeService } from '../realtime/realtime.service';
@@ -22,6 +23,10 @@ type RankingEntry = {
 };
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+// Las cuentas de administrador (pruebas, ajustes de XP/monedas) no compiten:
+// en los tops públicos solo aparecen alumnos reales.
+const NOT_ADMIN = { role: { not: Role.ADMIN } };
 
 // HI12/PERF4: los top-10 (y las community-stats) son iguales para
 // cualquier visitante — solo el "currentUserRank" varía por usuario, así
@@ -194,6 +199,7 @@ export class RankingsService {
 
   private async topUsersByField(field: 'experience' | 'coins' | 'streak') {
     const users = await this.prisma.user.findMany({
+      where: NOT_ADMIN,
       take: 10,
       orderBy: { [field]: 'desc' },
       select: {
@@ -219,6 +225,7 @@ export class RankingsService {
 
   private async topUsersByRelation(relation: 'certificates') {
     const users = await this.prisma.user.findMany({
+      where: NOT_ADMIN,
       take: 10,
       orderBy: { [relation]: { _count: 'desc' } },
       select: {
@@ -243,7 +250,7 @@ export class RankingsService {
   private async topCoinsSpent() {
     const grouped = await this.prisma.coinTransaction.groupBy({
       by: ['userId'],
-      where: { amount: { lt: 0 } },
+      where: { amount: { lt: 0 }, user: NOT_ADMIN },
       _sum: { amount: true },
       orderBy: { _sum: { amount: 'asc' } },
       take: 10,
@@ -254,7 +261,11 @@ export class RankingsService {
   private async topWeeklyXp() {
     const grouped = await this.prisma.xPTransaction.groupBy({
       by: ['userId'],
-      where: { amount: { gt: 0 }, createdAt: { gte: new Date(Date.now() - WEEK_MS) } },
+      where: {
+        amount: { gt: 0 },
+        createdAt: { gte: new Date(Date.now() - WEEK_MS) },
+        user: NOT_ADMIN,
+      },
       _sum: { amount: true },
       orderBy: { _sum: { amount: 'desc' } },
       take: 10,
@@ -313,6 +324,7 @@ export class RankingsService {
       const mine = user._count.certificates;
       const ahead = await this.prisma.certificate.groupBy({
         by: ['userId'],
+        where: { user: NOT_ADMIN },
         _count: { _all: true },
         having: { userId: { _count: { gt: mine } } },
       });
@@ -328,7 +340,7 @@ export class RankingsService {
       if (myXp <= 0) return null;
       const ahead = await this.prisma.xPTransaction.groupBy({
         by: ['userId'],
-        where: { amount: { gt: 0 }, createdAt: { gte: since } },
+        where: { amount: { gt: 0 }, createdAt: { gte: since }, user: NOT_ADMIN },
         _sum: { amount: true },
         having: { amount: { _sum: { gt: myXp } } },
       });
@@ -339,7 +351,7 @@ export class RankingsService {
     const field = metric;
     const value = user[field];
     return (
-      (await this.prisma.user.count({ where: { [field]: { gt: value } } })) + 1
+      (await this.prisma.user.count({ where: { [field]: { gt: value }, ...NOT_ADMIN } })) + 1
     );
   }
 }

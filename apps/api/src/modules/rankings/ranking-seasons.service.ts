@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { RankingSeason } from '@prisma/client';
+import { RankingSeason, Role } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
@@ -133,12 +133,14 @@ export class RankingSeasonsService {
     const [xpSums, coinSums] = await Promise.all([
       this.prisma.xPTransaction.groupBy({
         by: ['userId'],
-        where: { createdAt: { gte: startAt, lte: endAt }, amount: { gt: 0 } },
+        // Admins fuera: sus pruebas no compiten con los alumnos.
+        where: { createdAt: { gte: startAt, lte: endAt }, amount: { gt: 0 }, user: { role: { not: Role.ADMIN } } },
         _sum: { amount: true },
       }),
       this.prisma.coinTransaction.groupBy({
         by: ['userId'],
-        where: { createdAt: { gte: startAt, lte: endAt }, amount: { gt: 0 } },
+        // Admins fuera: sus pruebas no compiten con los alumnos.
+        where: { createdAt: { gte: startAt, lte: endAt }, amount: { gt: 0 }, user: { role: { not: Role.ADMIN } } },
         _sum: { amount: true },
       }),
     ]);
