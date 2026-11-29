@@ -44,3 +44,47 @@ describe('email-brand', () => {
     }
   });
 });
+
+describe('email-brand: piezas nuevas', () => {
+  it('pone la portada en su propia fila a todo el ancho', () => {
+    const html = wrapBrandedEmailHtml('s', '<img class="hero" src="https://codebuddies.tech/email/welcome.jpg" alt="Buddy"><h1>Hola</h1><p>Texto</p>');
+    expect(html).toContain('src="https://codebuddies.tech/email/welcome.jpg"');
+    expect(html).toContain('alt="Buddy"');
+    expect(html).not.toContain('class="hero"');
+    // el texto de vista previa no toma el alt de la imagen
+    expect(html).toContain('>Texto');
+  });
+
+  it('numera los pasos', () => {
+    const html = styleEmailContent('<ol class="steps"><li>Uno</li><li>Dos</li><li>Tres</li></ol>');
+    expect(html).toContain('>1</div>');
+    expect(html).toContain('>3</div>');
+    expect(html).not.toContain('<ol');
+  });
+
+  it('arma el cupón con premio, vencimiento y botón al canje', () => {
+    const html = styleEmailContent(
+      '<div class="coupon" data-reward="200 monedas" data-expires="Vence el 31 de octubre" data-url="https://codebuddies.tech/rewards?code=HALLOWEEN">HALLOWEEN</div>',
+    );
+    expect(html).toContain('HALLOWEEN</div>');
+    expect(html).toContain('200 monedas · Vence el 31 de octubre');
+    expect(html).toContain('href="https://codebuddies.tech/rewards?code=HALLOWEEN"');
+    expect(html).toContain('Canjear cupón');
+  });
+});
+
+describe('modo Navidad', () => {
+  const { isChristmasSeason, seasonalHeroSrc } = jest.requireActual('./email-brand');
+  it('va del 1 de diciembre al 6 de enero (hora de Colombia)', () => {
+    expect(isChristmasSeason(new Date('2026-11-30T12:00:00-05:00'))).toBe(false);
+    expect(isChristmasSeason(new Date('2026-12-01T00:30:00-05:00'))).toBe(true);
+    expect(isChristmasSeason(new Date('2027-01-06T23:00:00-05:00'))).toBe(true);
+    expect(isChristmasSeason(new Date('2027-01-07T08:00:00-05:00'))).toBe(false);
+  });
+  it('cambia la portada solo si tiene versión navideña', () => {
+    const dec = new Date('2026-12-10T12:00:00-05:00');
+    expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', dec)).toBe('https://codebuddies.tech/email/navidad/welcome.jpg');
+    expect(seasonalHeroSrc('https://codebuddies.tech/email/halloween.jpg', dec)).toBe('https://codebuddies.tech/email/halloween.jpg');
+    expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', new Date('2026-06-10T12:00:00-05:00'))).toBe('https://codebuddies.tech/email/welcome.jpg');
+  });
+});

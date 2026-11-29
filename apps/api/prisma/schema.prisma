@@ -3136,11 +3136,16 @@ model EmailCampaign {
   roleFilter     Role?
   languageFilter String?
   countryFilter  String?
+  // Cupón que viaja en el correo ({{promoCode}}, {{promoReward}},
+  // {{promoExpires}}, {{promoUrl}}). Sin él, una campaña cuyo template usa
+  // esas variables no se envía.
+  promoCodeId    String?
   createdAt      DateTime            @default(now())
   updatedAt      DateTime            @updatedAt
 
-  template EmailTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
-  logs     EmailLog[]
+  template  EmailTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  promoCode PromoCode?    @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
+  logs      EmailLog[]
 
   @@index([status, scheduledAt])
 }
@@ -3194,7 +3199,8 @@ model PromoCode {
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 
-  redemptions PromoCodeRedemption[]
+  redemptions    PromoCodeRedemption[]
+  emailCampaigns EmailCampaign[]
 
   @@index([active, expiresAt])
 }

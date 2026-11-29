@@ -51,6 +51,14 @@ export class EmailController {
     return this.emailService.upsertTemplate(dto);
   }
 
+  // Reemplaza todos los templates por los textos recomendados.
+  @Post('admin/presets/apply')
+  @UseGuards(RolesGuard)
+  @Roles('ADMIN')
+  applyPresets() {
+    return this.emailService.syncPresets(true);
+  }
+
   @Get('admin/presets')
   @UseGuards(RolesGuard)
   @Roles('ADMIN')

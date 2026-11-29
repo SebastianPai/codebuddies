@@ -491,6 +491,7 @@
   "nameEffectSaveError": "Dein Namenseffekt konnte nicht gespeichert werden.",
   "nameEffectLockedPremiumHint": "In Premium enthalten",
   "nameEffectLockedOwnableHint": "Kaufe ihn im Shop, erhalte ihn als Geschenk oder verdiene ihn aus dem Battle Pass",
+  "promoFromEmailHint": "Wir haben den Code aus deiner E-Mail eingetragen. Tippe auf Einlösen, um dein Geschenk zu bekommen.",
   "promoRedeemLabel": "Code einlösen",
   "promoRedeemPlaceholder": "Gib deinen Code ein",
   "promoRedeemButton": "Einlösen",

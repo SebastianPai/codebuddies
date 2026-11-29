@@ -1,7 +1,9 @@
 "use client";
 
 import { EarnXpWays } from "@/features/codestudio";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/shared/hooks/use-auth";
 import { Filter, Gift, Ticket, Zap } from "lucide-react";
 import { toast } from "react-toastify";
 import { api } from "../../../utils/api";
@@ -54,6 +56,28 @@ export default function RewardsPage() {
   const [error, setError] = useState<string | null>(null);
   const [promoCode, setPromoCode] = useState("");
   const [redeeming, setRedeeming] = useState(false);
+  const [fromEmail, setFromEmail] = useState(false);
+  const promoInputRef = useRef<HTMLInputElement | null>(null);
+  const router = useRouter();
+  const { isAuthenticated, loading: authLoading } = useAuth();
+
+  // Enlace del correo de cupón (/rewards?code=XXXX): el código queda escrito
+  // y a la vista. Sin sesión, primero a entrar y de vuelta acá con el código.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("code");
+    if (!code) return;
+    const clean = code.trim().slice(0, 64);
+    if (!authLoading && !isAuthenticated) {
+      router.replace(`/login?redirect=${encodeURIComponent(`/rewards?code=${clean}`)}`);
+      return;
+    }
+    setPromoCode(clean);
+    setFromEmail(true);
+  }, [authLoading, isAuthenticated, router]);
+
+  useEffect(() => {
+    if (fromEmail) promoInputRef.current?.scrollIntoView({ block: "center" });
+  }, [fromEmail, data]);
 
   const load = async () => {
     setLoading(true);
@@ -88,6 +112,7 @@ export default function RewardsPage() {
         toast.success(t("site.promoRedeemedCoinsToast", { amount: result.promoCode.rewardAmount }));
       }
       setPromoCode("");
+      setFromEmail(false);
       await load();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("site.promoRedeemError"));
@@ -162,6 +187,7 @@ export default function RewardsPage() {
               {t("site.promoRedeemLabel")}
             </span>
             <input
+              ref={promoInputRef}
               value={promoCode}
               onChange={(event) => setPromoCode(event.target.value)}
               placeholder={t("site.promoRedeemPlaceholder")}
@@ -177,6 +203,9 @@ export default function RewardsPage() {
             {redeeming ? t("site.promoRedeemingButton") : t("site.promoRedeemButton")}
           </button>
         </div>
+        {fromEmail && promoCode && (
+          <p className="mt-3 text-sm text-[rgb(var(--secondary-text))]">{t("site.promoFromEmailHint")}</p>
+        )}
       </section>
 
       <section className="mt-6">

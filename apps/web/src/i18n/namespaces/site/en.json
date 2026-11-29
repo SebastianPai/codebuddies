@@ -491,6 +491,7 @@
   "nameEffectSaveError": "Couldn't save your name effect.",
   "nameEffectLockedPremiumHint": "Included with Premium",
   "nameEffectLockedOwnableHint": "Buy it in the shop, get it as a gift, or earn it from the Battle Pass",
+  "promoFromEmailHint": "We filled in the code from your email. Tap Redeem to get your gift.",
   "promoRedeemLabel": "Redeem a code",
   "promoRedeemPlaceholder": "Enter your code",
   "promoRedeemButton": "Redeem",

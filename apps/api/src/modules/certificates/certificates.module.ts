@@ -10,9 +10,10 @@ import { CertificatesRepository } from './repositories/certificates.repository';
 import { CertificateEligibilityService } from './services/certificate-eligibility.service';
 import { CertificateStatsService } from './services/certificate-stats.service';
 import { CertificatesService } from './services/certificates.service';
+import { EmailModule } from '../email/email.module';
 
 @Module({
-  imports: [PrismaModule, NotificationsModule, AdminModule, PremiumAccessModule],
+  imports: [PrismaModule, NotificationsModule, AdminModule, PremiumAccessModule, EmailModule],
   controllers: [CertificatesController, CertificatesAdminController],
   providers: [
     CertificatesService,

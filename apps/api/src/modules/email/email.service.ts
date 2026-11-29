@@ -1,17 +1,19 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import {
   EmailAudienceType,
   EmailCampaignStatus,
   EmailLogStatus,
   EmailTemplate,
   EmailTemplateType,
+  PromoRewardType,
   Role,
 } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { CreateEmailCampaignDto } from './dto/create-email-campaign.dto';
 import { wrapBrandedEmailHtml } from './email-brand';
-import { EMAIL_PRESETS } from './email-presets';
+import { EMAIL_PRESETS, LEGACY_SEED_BODIES, normalizeBody } from './email-presets';
+import { promoVariables } from './email-promo';
 import { UpdateMarketingPreferencesDto } from './dto/update-marketing-preferences.dto';
 import { unsubscribeUrl } from './unsubscribe-token';
 import { UpsertEmailTemplateDto } from './dto/upsert-email-template.dto';
@@ -29,6 +31,11 @@ type AudienceFilters = {
 };
 
 const SEND_DELAY_MS = 550;
+const SITE = 'https://codebuddies.tech';
+
+// Un template "usa cupón" si menciona alguna variable del código promocional.
+const usesPromo = (text: string) => /\{\{promo[A-Za-z]*\}\}/.test(text);
+
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // RFC 8058: baja con un clic desde el propio cliente de correo (Gmail,
@@ -41,13 +48,55 @@ function marketingHeaders(url: string): Record<string, string> {
 }
 
 @Injectable()
-export class EmailService {
+export class EmailService implements OnModuleInit {
   private readonly logger = new Logger(EmailService.name);
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly mailer: MailerService,
   ) {}
+
+  // Al arrancar: instala los textos recomendados donde no hay nada propio.
+  async onModuleInit() {
+    if (process.env.NODE_ENV === 'test') return;
+    try {
+      const result = await this.syncPresets(false);
+      if (result.created || result.updated) {
+        this.logger.log(`Templates de correo: ${result.created} creados, ${result.updated} actualizados.`);
+      }
+    } catch (error) {
+      this.logger.warn(`No se pudieron sincronizar los templates de correo: ${String(error)}`);
+    }
+  }
+
+  // Crea los templates que faltan y reemplaza los que siguen con el texto
+  // original del seed. Con overwrite (botón del admin) reemplaza todos.
+  async syncPresets(overwrite: boolean) {
+    const legacy = new Set(LEGACY_SEED_BODIES.map(normalizeBody));
+    let created = 0;
+    let updated = 0;
+    for (const preset of EMAIL_PRESETS) {
+      const data = {
+        name: preset.name,
+        subject: preset.subject,
+        body: preset.body,
+        variables: preset.variables,
+      };
+      const existing = await this.prisma.emailTemplate.findUnique({
+        where: { type_language: { type: preset.type, language: 'es' } },
+      });
+      if (!existing) {
+        await this.prisma.emailTemplate.create({
+          data: { ...data, type: preset.type, language: 'es', active: true },
+        });
+        created += 1;
+      } else if (overwrite || legacy.has(normalizeBody(existing.body))) {
+        await this.prisma.emailTemplate.update({ where: { id: existing.id }, data });
+        updated += 1;
+      }
+    }
+    return { created, updated };
+  }
 
   listTemplates() {
     return this.prisma.emailTemplate.findMany({
@@ -65,12 +114,19 @@ export class EmailService {
 
   listCampaigns() {
     return this.prisma.emailCampaign.findMany({
-      include: { template: true, _count: { select: { logs: true } } },
+      include: { template: true, promoCode: true, _count: { select: { logs: true } } },
       orderBy: { createdAt: 'desc' },
     });
   }
 
-  createCampaign(adminId: string, dto: CreateEmailCampaignDto) {
+  async createCampaign(adminId: string, dto: CreateEmailCampaignDto) {
+    const template = await this.prisma.emailTemplate.findUnique({ where: { id: dto.templateId } });
+    if (!template) throw new NotFoundException('Template no encontrado');
+    if (usesPromo(template.subject + template.body) && !dto.promoCodeId) {
+      throw new BadRequestException(
+        'Este correo lleva un cupón: elige el código promocional que va a recibir la gente.',
+      );
+    }
     return this.prisma.emailCampaign.create({
       data: {
         templateId: dto.templateId,
@@ -84,6 +140,7 @@ export class EmailService {
         roleFilter: dto.role,
         languageFilter: dto.language,
         countryFilter: dto.country,
+        promoCodeId: dto.promoCodeId ?? null,
       },
     });
   }
@@ -91,9 +148,26 @@ export class EmailService {
   async sendCampaign(campaignId: string) {
     const campaign = await this.prisma.emailCampaign.findUnique({
       where: { id: campaignId },
-      include: { template: true },
+      include: { template: true, promoCode: true },
     });
     if (!campaign) throw new NotFoundException('Campaign not found');
+    if (campaign.status === EmailCampaignStatus.SENT) {
+      throw new BadRequestException('Esta campaña ya se envió.');
+    }
+
+    // Nunca sale un correo con "{{promoCode}}" literal o con un cupón que ya
+    // no sirve.
+    let extra: Record<string, string> = {};
+    if (usesPromo(campaign.template.subject + campaign.template.body)) {
+      const promo = campaign.promoCode;
+      if (!promo) {
+        throw new BadRequestException('La campaña usa un cupón pero no tiene código promocional vinculado.');
+      }
+      if (!promo.active || (promo.expiresAt && promo.expiresAt <= new Date())) {
+        throw new BadRequestException(`El código ${promo.code} está inactivo o vencido.`);
+      }
+      extra = promoVariables(promo);
+    }
 
     const recipients = await this.resolveAudience(campaign.audience, {
       roleFilter: campaign.roleFilter,
@@ -101,7 +175,7 @@ export class EmailService {
       countryFilter: campaign.countryFilter,
     });
 
-    this.dispatchCampaign(campaignId, campaign.template, recipients).catch(
+    this.dispatchCampaign(campaignId, campaign.template, recipients, extra).catch(
       (err) =>
         this.logger.error(
           `Error despachando campaña ${campaignId}: ${err instanceof Error ? err.message : err}`,
@@ -115,16 +189,17 @@ export class EmailService {
     campaignId: string,
     template: EmailTemplate,
     recipients: TransactionalRecipient[],
+    extra: Record<string, string> = {},
   ) {
     for (const recipient of recipients) {
-      const subject = this.renderTemplate(template.subject, recipient);
+      const subject = this.renderTemplate(template.subject, recipient, extra);
       const unsubscribe = unsubscribeUrl(recipient.id);
       const result = await this.mailer.send({
         to: recipient.email,
         subject,
         html: wrapBrandedEmailHtml(
           subject,
-          this.renderTemplate(template.body, recipient),
+          this.renderTemplate(template.body, recipient, extra),
           { unsubscribeUrl: unsubscribe },
         ),
         headers: marketingHeaders(unsubscribe),
@@ -164,7 +239,19 @@ export class EmailService {
       username: 'Ana',
       email: 'ana@ejemplo.com',
     };
-    const vars = { coins: '200', premiumDays: '7', promoCode: 'CODIGO2026', ...variables };
+    const vars = {
+      coins: '200',
+      premiumDays: '7',
+      courseTitle: 'Python con Buddy',
+      certificateUrl: `${SITE}/courses`,
+      ...promoVariables({
+        code: 'CODIGO2026',
+        rewardType: PromoRewardType.COINS,
+        rewardAmount: 200,
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      }),
+      ...variables,
+    };
     const renderedSubject = this.renderTemplate(subject, sample, vars);
     return {
       subject: renderedSubject,
@@ -243,6 +330,33 @@ export class EmailService {
     await this.sendTransactionalEmail(EmailTemplateType.WELCOME, user);
   }
 
+  // Campañas programadas cuya hora ya llegó. Cada una se "reclama" con un
+  // update condicionado para que dos instancias no la manden dos veces.
+  async sendDueScheduledCampaigns() {
+    const due = await this.prisma.emailCampaign.findMany({
+      where: { status: EmailCampaignStatus.SCHEDULED, scheduledAt: { lte: new Date() } },
+      select: { id: true, name: true },
+    });
+    for (const campaign of due) {
+      const claimed = await this.prisma.emailCampaign.updateMany({
+        where: { id: campaign.id, status: EmailCampaignStatus.SCHEDULED },
+        data: { status: EmailCampaignStatus.DRAFT },
+      });
+      if (claimed.count === 0) continue;
+      try {
+        await this.sendCampaign(campaign.id);
+      } catch (error) {
+        // No se puede enviar (ej. cupón vencido): queda cancelada con aviso.
+        await this.prisma.emailCampaign.update({
+          where: { id: campaign.id },
+          data: { status: EmailCampaignStatus.CANCELLED },
+        });
+        this.logger.warn(`Campaña programada "${campaign.name}" cancelada: ${String(error)}`);
+      }
+    }
+    return due.length;
+  }
+
   async sendBirthdayEmail(
     user: TransactionalRecipient,
     extraVariables: Record<string, string> = {},
@@ -255,6 +369,13 @@ export class EmailService {
 
   async sendPremiumActivatedEmail(user: TransactionalRecipient) {
     await this.sendTransactionalEmail(EmailTemplateType.PREMIUM_ACTIVATED, user);
+  }
+
+  async sendCertificateIssuedEmail(
+    user: TransactionalRecipient,
+    data: { courseTitle: string; certificateUrl: string },
+  ) {
+    await this.sendTransactionalEmail(EmailTemplateType.CERTIFICATE_ISSUED, user, 'es', data);
   }
 
   async sendCoinPurchaseEmail(
@@ -287,6 +408,27 @@ export class EmailService {
       return;
     }
 
+    // Si el correo lleva cupón, usa el código vigente más nuevo que empiece
+    // por el tipo (ej. HALLOWEEN2026). Sin código, no se manda nada.
+    let promoCodeId: string | null = null;
+    if (usesPromo(template.subject + template.body)) {
+      const promo = await this.prisma.promoCode.findFirst({
+        where: {
+          code: { startsWith: type, mode: 'insensitive' },
+          active: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+        },
+        orderBy: { createdAt: 'desc' },
+      });
+      if (!promo) {
+        this.logger.warn(
+          `Campaña automática "${name}" sin enviar: crea en /admin/promo-codes un código que empiece por ${type}.`,
+        );
+        return;
+      }
+      promoCodeId = promo.id;
+    }
+
     const campaign = await this.prisma.emailCampaign.create({
       data: {
         templateId: template.id,
@@ -294,6 +436,7 @@ export class EmailService {
         audience: EmailAudienceType.ALL_USERS,
         status: EmailCampaignStatus.DRAFT,
         createdById: null,
+        promoCodeId,
       },
     });
 

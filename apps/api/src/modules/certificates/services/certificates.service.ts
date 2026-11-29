@@ -12,6 +12,7 @@ import { PrismaService } from '../../../prisma/prisma.service';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { paginate } from '../../../common/dto/pagination.dto';
 import { AdminAuditService } from '../../admin/services/admin-audit.service';
+import { EmailService } from '../../email/email.service';
 
 @Injectable()
 export class CertificatesService {
@@ -21,6 +22,7 @@ export class CertificatesService {
     private readonly prisma: PrismaService,
     private readonly notificationsService: NotificationsService,
     private readonly adminAuditService: AdminAuditService,
+    private readonly emailService: EmailService,
   ) {}
 
   listForUser(userId: string) {
@@ -43,8 +45,10 @@ export class CertificatesService {
   }
 
   async issueCertificate(userId: string, courseId: string) {
+    // Solo el certificado recién creado manda correo (no el que ya existía).
+    let issuedNow: { id: string; verificationUrl: string | null } | null = null;
     try {
-      return await this.prisma.$transaction(async (tx) => {
+      const result = await this.prisma.$transaction(async (tx) => {
         const status = await this.certificateEligibilityService.getStatus(
           userId,
           courseId,
@@ -94,8 +98,11 @@ export class CertificatesService {
           },
         });
 
+        issuedNow = certificate;
         return certificate;
       });
+      if (issuedNow) void this.sendIssuedEmail(userId, courseId, issuedNow);
+      return result;
     } catch (error) {
       if ((error as { code?: string }).code === 'P2002') {
         const existing = await this.certificatesRepository.findByUserCourse({
@@ -212,6 +219,35 @@ export class CertificatesService {
     ).replace(/\/$/, '');
 
     return `${baseUrl}/${verificationCode}`;
+  }
+
+  // Correo "tu certificado está listo" (template CERTIFICATE_ISSUED). Fuera
+  // de la transacción y sin bloquear: si el correo falla, el certificado
+  // igual queda emitido.
+  private async sendIssuedEmail(
+    userId: string,
+    courseId: string,
+    certificate: { id: string; verificationUrl: string | null },
+  ) {
+    try {
+      const [user, course] = await Promise.all([
+        this.prisma.user.findUnique({
+          where: { id: userId },
+          select: { id: true, email: true, username: true },
+        }),
+        this.prisma.course.findUnique({
+          where: { id: courseId },
+          select: { translations: { select: { title: true, language: { select: { code: true } } } } },
+        }),
+      ]);
+      if (!user || !course) return;
+      await this.emailService.sendCertificateIssuedEmail(user, {
+        courseTitle: this.getCourseTitle(course),
+        certificateUrl: certificate.verificationUrl ?? `https://codebuddies.tech/certificates/${certificate.id}`,
+      });
+    } catch {
+      // El correo es un extra: nunca rompe la emisión.
+    }
   }
 
   private getCourseTitle(course: {

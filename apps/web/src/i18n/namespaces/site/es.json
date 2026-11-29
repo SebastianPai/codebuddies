@@ -491,6 +491,7 @@
   "nameEffectSaveError": "No se pudo guardar tu efecto de nombre.",
   "nameEffectLockedPremiumHint": "Incluido con Premium",
   "nameEffectLockedOwnableHint": "Cómpralo en la tienda, consíguelo de regalo, o gánalo en el pase de temporada",
+  "promoFromEmailHint": "Escribimos el código de tu correo. Toca Canjear para recibir tu regalo.",
   "promoRedeemLabel": "Canjear un código",
   "promoRedeemPlaceholder": "Ingresa tu código",
   "promoRedeemButton": "Canjear",

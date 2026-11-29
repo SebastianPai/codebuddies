@@ -91,6 +91,22 @@ export default function EmailTemplatesAdminPage() {
     return () => window.clearTimeout(timer);
   }, [form.subject, form.body, testVariables]);
 
+  const [applying, setApplying] = useState(false);
+  const [confirmApply, setConfirmApply] = useState(false);
+  const applyAll = async () => {
+    setApplying(true);
+    try {
+      const result = await api.post<{ created: number; updated: number }>("/email/admin/presets/apply");
+      toast.success(`Listo: ${result.created} creados y ${result.updated} actualizados`);
+      setConfirmApply(false);
+      await load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "No se pudieron aplicar los diseños");
+    } finally {
+      setApplying(false);
+    }
+  };
+
   const preset = presets.find((item) => item.type === form.type);
   const loadPreset = () => {
     if (!preset) return;
@@ -149,7 +165,22 @@ export default function EmailTemplatesAdminPage() {
 
   return (
     <div className="space-y-8 p-10 text-white">
-      <h1 className="text-3xl font-black text-yellow-400">{t("admin.emailTemplatesTitle")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-black text-yellow-400">{t("admin.emailTemplatesTitle")}</h1>
+        {confirmApply ? (
+          <div className="flex flex-wrap items-center gap-3 rounded border border-yellow-400/50 bg-yellow-400/5 px-4 py-2 text-sm">
+            <span>Esto reemplaza el asunto y el cuerpo de todos los correos por los recomendados.</span>
+            <button onClick={() => void applyAll()} disabled={applying} className="rounded bg-yellow-400 px-3 py-1.5 font-bold text-black disabled:opacity-50">
+              {applying ? "Aplicando..." : "Sí, aplicar"}
+            </button>
+            <button onClick={() => setConfirmApply(false)} className="rounded border border-zinc-600 px-3 py-1.5 font-bold">Cancelar</button>
+          </div>
+        ) : (
+          <button onClick={() => setConfirmApply(true)} className="rounded border border-zinc-600 px-4 py-2 font-bold hover:border-yellow-400">
+            Aplicar todos los diseños recomendados
+          </button>
+        )}
+      </div>
       <div className="grid gap-6 xl:grid-cols-2">
       <div className="grid content-start gap-3 rounded-lg border border-zinc-800 bg-[#111] p-5">
         <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="rounded bg-black p-3">
@@ -174,7 +205,11 @@ export default function EmailTemplatesAdminPage() {
             <li>{'<a class="button" href="https://codebuddies.tech/courses">Botón</a>'}</li>
             <li>{'<div class="card" data-title="Título">...contenido...</div>'}</li>
             <li>{'<div class="tip" data-title="Consejo">...contenido...</div>'}</li>
-            <li>{"Variables: {{username}}, {{email}}, {{coins}}, {{premiumDays}}, {{promoCode}}"}</li>
+            <li>{'<img class="hero" src="https://codebuddies.tech/email/welcome.jpg" alt="..."> (al principio)'}</li>
+            <li>{'<ol class="steps"><li>Paso</li></ol>'}</li>
+            <li>{'<div class="coupon" data-reward="{{promoReward}}" data-expires="{{promoExpires}}" data-url="{{promoUrl}}">{{promoCode}}</div>'}</li>
+            <li>{"Siempre: {{username}}, {{email}}. Cumpleaños: {{coins}}, {{premiumDays}}. Monedas: {{coins}}. Certificado: {{courseTitle}}, {{certificateUrl}}."}</li>
+            <li>{"Cupón (el código se elige al crear la campaña): {{promoCode}}, {{promoReward}}, {{promoExpires}}, {{promoUrl}}"}</li>
           </ul>
           <p className="mt-2">El logo, el fondo, el pie y los estilos de títulos, párrafos y listas se ponen solos.</p>
         </details>

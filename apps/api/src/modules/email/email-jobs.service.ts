@@ -21,6 +21,17 @@ export class EmailJobsService {
     private readonly promoCodesService: PromoCodesService,
   ) {}
 
+  // Campañas programadas desde /admin/email-campaigns: se revisan cada 5
+  // minutos y salen cuando llega su hora.
+  @Cron('*/5 * * * *')
+  async sendScheduledCampaigns() {
+    try {
+      await this.emailService.sendDueScheduledCampaigns();
+    } catch (error) {
+      this.logger.warn(`Campañas programadas: ${String(error)}`);
+    }
+  }
+
   @Cron('0 9 * * *')
   async sendBirthdayEmails() {
     const today = new Date();

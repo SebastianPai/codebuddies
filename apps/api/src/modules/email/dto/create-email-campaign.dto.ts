@@ -26,4 +26,9 @@ export class CreateEmailCampaignDto {
   @IsOptional()
   @IsString()
   country?: string;
+
+  // Cupón que va en el correo (obligatorio si el template usa {{promoCode}}).
+  @IsOptional()
+  @IsString()
+  promoCodeId?: string;
 }
