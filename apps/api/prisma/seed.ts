@@ -7,6 +7,7 @@ import { seedLearningGamification } from './seed-learning-gamification';
 import { seedPricingPlans } from './seed-pricing-plans';
 import { seedBattlePass } from './seed-battle-pass';
 import { seedEffectItems } from './seed-effect-items';
+import { EMAIL_PRESETS } from '../src/modules/email/email-presets';
 
 const prisma = new PrismaClient();
 
@@ -64,74 +65,23 @@ async function main() {
     },
   });
 
-  await prisma.emailTemplate.upsert({
-    where: { type_language: { type: 'WELCOME', language: 'es' } },
-    update: {},
-    create: {
-      type: 'WELCOME',
-      language: 'es',
-      name: 'Bienvenida',
-      subject: '¡Bienvenido a CodeBuddies, {{username}}!',
-      body: `
-        <h1>¡Hola {{username}}!</h1>
-        <p>Gracias por registrarte en CodeBuddies. Tu cuenta ({{email}}) ya está lista.</p>
-        <p>¡Nos vemos dentro!</p>
-      `,
-      variables: ['username', 'email'],
-      active: true,
-    },
-  });
-
-  await prisma.emailTemplate.upsert({
-    where: { type_language: { type: 'BIRTHDAY', language: 'es' } },
-    update: {},
-    create: {
-      type: 'BIRTHDAY',
-      language: 'es',
-      name: 'Cumpleaños',
-      subject: '¡Feliz cumpleaños, {{username}}!',
-      body: `
-        <h1>¡Feliz cumpleaños, {{username}}!</h1>
-        <p>Todo el equipo de CodeBuddies te desea un día increíble. ¡Gracias por aprender con nosotros!</p>
-      `,
-      variables: ['username', 'email'],
-      active: true,
-    },
-  });
-
-  await prisma.emailTemplate.upsert({
-    where: { type_language: { type: 'CHRISTMAS', language: 'es' } },
-    update: {},
-    create: {
-      type: 'CHRISTMAS',
-      language: 'es',
-      name: 'Navidad',
-      subject: '¡Feliz Navidad, {{username}}!',
-      body: `
-        <h1>¡Feliz Navidad, {{username}}!</h1>
-        <p>Que esta temporada esté llena de alegría y nuevos aprendizajes. ¡Gracias por ser parte de CodeBuddies!</p>
-      `,
-      variables: ['username', 'email'],
-      active: true,
-    },
-  });
-
-  await prisma.emailTemplate.upsert({
-    where: { type_language: { type: 'NEW_YEAR', language: 'es' } },
-    update: {},
-    create: {
-      type: 'NEW_YEAR',
-      language: 'es',
-      name: 'Año Nuevo',
-      subject: '¡Feliz Año Nuevo, {{username}}!',
-      body: `
-        <h1>¡Feliz Año Nuevo, {{username}}!</h1>
-        <p>Que este año esté lleno de nuevos retos y logros. ¡Sigamos aprendiendo juntos en CodeBuddies!</p>
-      `,
-      variables: ['username', 'email'],
-      active: true,
-    },
-  });
+  // Templates de correo con los textos recomendados (los mismos que ofrece
+  // /admin/email-templates). update: {} -> nunca pisa lo editado en el admin.
+  for (const preset of EMAIL_PRESETS) {
+    await prisma.emailTemplate.upsert({
+      where: { type_language: { type: preset.type, language: 'es' } },
+      update: {},
+      create: {
+        type: preset.type,
+        language: 'es',
+        name: preset.name,
+        subject: preset.subject,
+        body: preset.body,
+        variables: preset.variables,
+        active: true,
+      },
+    });
+  }
 
   await seedCodeStudio(prisma);
   await seedLearningGamification(prisma);

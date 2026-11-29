@@ -15,6 +15,14 @@ function parseVariablesText(text: string): Record<string, string> {
   return result;
 }
 
+type Preset = {
+  type: string;
+  name: string;
+  subject: string;
+  body: string;
+  variables: string[];
+};
+
 type Template = {
   id: string;
   type: string;
@@ -54,10 +62,59 @@ export default function EmailTemplatesAdminPage() {
   const [testVariables, setTestVariables] = useState("coins=200\npremiumDays=7\npromoCode=HALLOWEEN2026");
   const [sendingTest, setSendingTest] = useState(false);
 
+  const [presets, setPresets] = useState<Preset[]>([]);
+  const [previewHtml, setPreviewHtml] = useState("");
+
   const load = () => api.get<Template[]>("/email/admin/templates").then(setTemplates);
   useEffect(() => {
     void load();
+    api.get<Preset[]>("/email/admin/presets").then(setPresets).catch(() => setPresets([]));
   }, []);
+
+  // Vista previa en vivo: el correo tal como llega (con el diseño de marca y
+  // datos de ejemplo), medio segundo después de dejar de escribir.
+  useEffect(() => {
+    if (!form.body.trim()) {
+      setPreviewHtml("");
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      api
+        .post<{ html: string }>("/email/admin/preview", {
+          subject: form.subject || "(sin asunto)",
+          body: form.body,
+          variables: parseVariablesText(testVariables),
+        })
+        .then((result) => setPreviewHtml(result.html))
+        .catch(() => setPreviewHtml(""));
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [form.subject, form.body, testVariables]);
+
+  const preset = presets.find((item) => item.type === form.type);
+  const loadPreset = () => {
+    if (!preset) return;
+    setForm({
+      ...form,
+      language: "es",
+      name: preset.name,
+      subject: preset.subject,
+      body: preset.body,
+      variables: preset.variables.join(", "),
+    });
+  };
+
+  const editTemplate = (template: Template) => {
+    setForm({
+      type: template.type,
+      language: template.language,
+      name: template.name,
+      subject: template.subject,
+      body: template.body,
+      variables: template.variables.join(", "),
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const save = async () => {
     await api.post("/email/admin/templates", {
@@ -93,7 +150,8 @@ export default function EmailTemplatesAdminPage() {
   return (
     <div className="space-y-8 p-10 text-white">
       <h1 className="text-3xl font-black text-yellow-400">{t("admin.emailTemplatesTitle")}</h1>
-      <div className="grid gap-3 rounded-lg border border-zinc-800 bg-[#111] p-5">
+      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid content-start gap-3 rounded-lg border border-zinc-800 bg-[#111] p-5">
         <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="rounded bg-black p-3">
           {templateTypes.map((type) => <option key={type}>{type}</option>)}
         </select>
@@ -101,7 +159,40 @@ export default function EmailTemplatesAdminPage() {
           <input key={field} value={form[field]} onChange={(e) => setForm({ ...form, [field]: e.target.value })} placeholder={field} className="rounded bg-black p-3" />
         ))}
         <textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} placeholder={t("admin.templateBodyPlaceholder")} className="min-h-40 rounded bg-black p-3" />
-        <button onClick={save} className="rounded bg-yellow-400 px-4 py-3 font-bold text-black">{t("admin.saveTemplateButton")}</button>
+        <div className="flex flex-wrap gap-3">
+          <button onClick={save} className="rounded bg-yellow-400 px-4 py-3 font-bold text-black">{t("admin.saveTemplateButton")}</button>
+          {preset && (
+            <button onClick={loadPreset} className="rounded border border-zinc-600 px-4 py-3 font-bold text-zinc-200 hover:border-yellow-400">
+              Cargar diseño recomendado
+            </button>
+          )}
+        </div>
+        <details className="text-sm text-zinc-400">
+          <summary className="cursor-pointer font-semibold text-zinc-300">Piezas de diseño que puedes usar en el cuerpo</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 font-mono text-xs">
+            <li>{"<h1>Título con <mark>palabra resaltada</mark></h1>"}</li>
+            <li>{'<a class="button" href="https://codebuddies.tech/courses">Botón</a>'}</li>
+            <li>{'<div class="card" data-title="Título">...contenido...</div>'}</li>
+            <li>{'<div class="tip" data-title="Consejo">...contenido...</div>'}</li>
+            <li>{"Variables: {{username}}, {{email}}, {{coins}}, {{premiumDays}}, {{promoCode}}"}</li>
+          </ul>
+          <p className="mt-2">El logo, el fondo, el pie y los estilos de títulos, párrafos y listas se ponen solos.</p>
+        </details>
+      </div>
+
+      <div className="rounded-lg border border-zinc-800 bg-[#111] p-5">
+        <h2 className="mb-3 font-black text-yellow-400">Vista previa</h2>
+        {previewHtml ? (
+          <iframe
+            title="Vista previa del correo"
+            srcDoc={previewHtml}
+            sandbox=""
+            className="h-[720px] w-full rounded border border-zinc-800 bg-white"
+          />
+        ) : (
+          <p className="text-sm text-zinc-500">Escribe el cuerpo o carga el diseño recomendado para ver cómo llega el correo.</p>
+        )}
+      </div>
       </div>
 
       <div className="grid gap-3 rounded-lg border border-zinc-800 bg-[#111] p-5">
@@ -132,11 +223,17 @@ export default function EmailTemplatesAdminPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {templates.map((template) => (
-          <div key={template.id} className="rounded border border-zinc-800 bg-[#111] p-4">
+          <button
+            key={template.id}
+            type="button"
+            onClick={() => editTemplate(template)}
+            className="rounded border border-zinc-800 bg-[#111] p-4 text-left transition hover:border-yellow-400"
+          >
             <p className="text-yellow-400">{template.type} / {template.language}</p>
             <h2 className="font-black">{template.name}</h2>
             <p className="text-sm text-zinc-400">{template.subject}</p>
-          </div>
+            <p className="mt-2 text-xs text-zinc-500">Clic para editar</p>
+          </button>
         ))}
       </div>
     </div>

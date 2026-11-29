@@ -11,6 +11,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { CreateEmailCampaignDto } from './dto/create-email-campaign.dto';
 import { wrapBrandedEmailHtml } from './email-brand';
+import { EMAIL_PRESETS } from './email-presets';
 import { UpdateMarketingPreferencesDto } from './dto/update-marketing-preferences.dto';
 import { unsubscribeUrl } from './unsubscribe-token';
 import { UpsertEmailTemplateDto } from './dto/upsert-email-template.dto';
@@ -148,6 +149,27 @@ export class EmailService {
       where: { id: campaignId },
       data: { status: EmailCampaignStatus.SENT, sentAt: new Date() },
     });
+  }
+
+  // Textos recomendados para /admin/email-templates (no se guardan solos).
+  listPresets() {
+    return EMAIL_PRESETS;
+  }
+
+  // Vista previa del correo tal como llega, con datos de ejemplo, para el
+  // editor de templates. No envía nada.
+  previewTemplate(subject: string, body: string, variables: Record<string, string> = {}) {
+    const sample: TransactionalRecipient = {
+      id: 'preview',
+      username: 'Ana',
+      email: 'ana@ejemplo.com',
+    };
+    const vars = { coins: '200', premiumDays: '7', promoCode: 'CODIGO2026', ...variables };
+    const renderedSubject = this.renderTemplate(subject, sample, vars);
+    return {
+      subject: renderedSubject,
+      html: wrapBrandedEmailHtml(renderedSubject, this.renderTemplate(body, sample, vars)),
+    };
   }
 
   async sendTestEmail(

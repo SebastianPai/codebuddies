@@ -14,6 +14,7 @@ import { CurrentUser } from '../identity/decorators/current-user.decorator';
 import type { AuthUser } from '../identity/decorators/current-user.decorator';
 import { CreateEmailCampaignDto } from './dto/create-email-campaign.dto';
 import { SendTestEmailDto } from './dto/send-test-email.dto';
+import { PreviewEmailDto } from './dto/preview-email.dto';
 import { UpdateMarketingPreferencesDto } from './dto/update-marketing-preferences.dto';
 import { UpsertEmailTemplateDto } from './dto/upsert-email-template.dto';
 import { EmailService } from './email.service';
@@ -48,6 +49,20 @@ export class EmailController {
   @Roles('ADMIN')
   upsertTemplate(@Body() dto: UpsertEmailTemplateDto) {
     return this.emailService.upsertTemplate(dto);
+  }
+
+  @Get('admin/presets')
+  @UseGuards(RolesGuard)
+  @Roles('ADMIN')
+  listPresets() {
+    return this.emailService.listPresets();
+  }
+
+  @Post('admin/preview')
+  @UseGuards(RolesGuard)
+  @Roles('ADMIN')
+  preview(@Body() dto: PreviewEmailDto) {
+    return this.emailService.previewTemplate(dto.subject, dto.body, dto.variables);
   }
 
   @Get('admin/campaigns')
