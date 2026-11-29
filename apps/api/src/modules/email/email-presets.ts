@@ -236,4 +236,15 @@ export const LEGACY_SEED_BODIES: string[] = [
         <p>Que este año esté lleno de nuevos retos y logros. ¡Sigamos aprendiendo juntos en CodeBuddies!</p>`,
 ];
 
-export const normalizeBody = (body: string) => body.replace(/\s+/g, ' ').trim();
+// Se compara sin emojis: la base se creó con el seed que todavía los tenía
+// y esos templates no se reconocían como originales.
+export const normalizeBody = (body: string) =>
+  body
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+</g, '<')
+    .replace(/>\s+/g, '>')
+    .trim();
+
+export const isLegacySeedBody = (body: string) =>
+  LEGACY_SEED_BODIES.some((legacy) => normalizeBody(legacy) === normalizeBody(body));

@@ -13,7 +13,7 @@ import { MailerService } from '../mailer/mailer.service';
 import { CreateEmailCampaignDto } from './dto/create-email-campaign.dto';
 import { wrapBrandedEmailHtml } from './email-brand';
 import { passwordResetEmail } from './password-reset-email';
-import { EMAIL_PRESETS, LEGACY_SEED_BODIES, normalizeBody } from './email-presets';
+import { EMAIL_PRESETS, isLegacySeedBody } from './email-presets';
 import { promoVariables } from './email-promo';
 import { UpdateMarketingPreferencesDto } from './dto/update-marketing-preferences.dto';
 import { unsubscribeUrl } from './unsubscribe-token';
@@ -62,9 +62,10 @@ export class EmailService implements OnModuleInit {
     if (process.env.NODE_ENV === 'test') return;
     try {
       const result = await this.syncPresets(false);
-      if (result.created || result.updated) {
-        this.logger.log(`Templates de correo: ${result.created} creados, ${result.updated} actualizados.`);
-      }
+      this.logger.log(
+        `Templates de correo: ${result.created} creados, ${result.updated} actualizados, ` +
+          `conservados con texto propio: ${result.kept.join(', ') || 'ninguno'}.`,
+      );
     } catch (error) {
       this.logger.warn(`No se pudieron sincronizar los templates de correo: ${String(error)}`);
     }
@@ -73,7 +74,7 @@ export class EmailService implements OnModuleInit {
   // Crea los templates que faltan y reemplaza los que siguen con el texto
   // original del seed. Con overwrite (botón del admin) reemplaza todos.
   async syncPresets(overwrite: boolean) {
-    const legacy = new Set(LEGACY_SEED_BODIES.map(normalizeBody));
+    const kept: string[] = [];
     let created = 0;
     let updated = 0;
     for (const preset of EMAIL_PRESETS) {
@@ -91,12 +92,14 @@ export class EmailService implements OnModuleInit {
           data: { ...data, type: preset.type, language: 'es', active: true },
         });
         created += 1;
-      } else if (overwrite || legacy.has(normalizeBody(existing.body))) {
+      } else if (overwrite || isLegacySeedBody(existing.body)) {
         await this.prisma.emailTemplate.update({ where: { id: existing.id }, data });
         updated += 1;
+      } else if (existing.body !== preset.body) {
+        kept.push(preset.type);
       }
     }
-    return { created, updated };
+    return { created, updated, kept };
   }
 
   listTemplates() {
