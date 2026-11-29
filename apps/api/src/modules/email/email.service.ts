@@ -12,6 +12,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { MailerService } from '../mailer/mailer.service';
 import { CreateEmailCampaignDto } from './dto/create-email-campaign.dto';
 import { wrapBrandedEmailHtml } from './email-brand';
+import { passwordResetEmail } from './password-reset-email';
 import { EMAIL_PRESETS, LEGACY_SEED_BODIES, normalizeBody } from './email-presets';
 import { promoVariables } from './email-promo';
 import { UpdateMarketingPreferencesDto } from './dto/update-marketing-preferences.dto';
@@ -322,6 +323,37 @@ export class EmailService implements OnModuleInit {
       return result.success;
     } catch (error) {
       this.logger.warn(`No se pudo enviar "${subject}" a ${user.email}: ${String(error)}`);
+      return false;
+    }
+  }
+
+  /**
+   * Enlace para elegir una contraseña nueva. Texto fijo en el código (no
+   * plantilla editable): si alguien borra la plantilla, nadie podría
+   * recuperar su cuenta. Devuelve si se envió.
+   */
+  async sendPasswordResetEmail(user: TransactionalRecipient, resetUrl: string) {
+    const { subject, innerHtml: body } = passwordResetEmail(user.username, resetUrl, 60);
+    try {
+      const result = await this.mailer.send({
+        to: user.email,
+        subject,
+        html: wrapBrandedEmailHtml(subject, body),
+      });
+      await this.prisma.emailLog.create({
+        data: {
+          campaignId: null,
+          userId: user.id,
+          email: user.email,
+          templateType: null,
+          status: result.success ? EmailLogStatus.SENT : EmailLogStatus.FAILED,
+          error: result.error,
+          sentAt: result.success ? new Date() : null,
+        },
+      });
+      return result.success;
+    } catch (error) {
+      this.logger.error(`No se pudo enviar la recuperación de contraseña a ${user.email}: ${String(error)}`);
       return false;
     }
   }

@@ -92,3 +92,17 @@ describe('modo Navidad', () => {
     expect(seasonalHeroSrc('https://codebuddies.tech/email/welcome.jpg', new Date('2026-06-10T12:00:00-05:00'))).toBe('https://codebuddies.tech/email/welcome.jpg');
   });
 });
+
+describe('correo de contraseña', () => {
+  const { passwordResetEmail } = jest.requireActual('./password-reset-email');
+  it('escapa el nombre, muestra el enlace y la vigencia', () => {
+    const { subject, innerHtml } = passwordResetEmail('<b>Ana</b>', 'https://codebuddies.tech/reset-password?token=abc', 60);
+    expect(subject).toContain('contraseña');
+    expect(innerHtml).toContain('&lt;b&gt;Ana&lt;/b&gt;');
+    expect(innerHtml).toContain('href="https://codebuddies.tech/reset-password?token=abc"');
+    expect(innerHtml).toContain('1 hora');
+    const html = wrapBrandedEmailHtml(subject, innerHtml);
+    expect(html).toContain('Elegir contraseña nueva');
+    expect(html).not.toContain('Darme de baja');
+  });
+});

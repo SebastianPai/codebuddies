@@ -12,6 +12,7 @@ import { Throttle } from '@nestjs/throttler';
 import { IdentityService } from './identity.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { ForgotPasswordDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdateUsernameDto } from './dto/update-username.dto';
 import { JwtAuthGuard } from './guards/jwt.guard';
@@ -51,6 +52,19 @@ export class IdentityController {
     // el frontend lo guarde en localStorage cuando lo necesite fuera de este origen —
     // no se expone una segunda cookie legible por JS sólo para ese propósito.
     return authResponse;
+  }
+
+  // Estricto: cada pedido manda un correo.
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @Post('forgot-password')
+  forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.identityService.requestPasswordReset(dto.email);
+  }
+
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Post('reset-password')
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.identityService.resetPassword(dto.token, dto.password);
   }
 
   @Get('me')

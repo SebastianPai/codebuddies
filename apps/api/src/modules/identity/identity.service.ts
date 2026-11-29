@@ -16,6 +16,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { isDisposableEmail, isWeakPassword } from './auth-rules';
 import { LEGAL_VERSION } from '../../config/legal';
+import { JWT_SECRET } from '../../config/env';
 import {
   SUPPORTED_CHAT_BUBBLE_THEMES,
   UpdateProfileDto,
@@ -436,6 +437,81 @@ export class IdentityService {
   // Aceptación de la versión vigente de los documentos legales por parte de
   // cuentas creadas antes (o de un cambio posterior). Queda registrada con
   // fecha como prueba de la autorización.
+  // --- Recuperar contraseña -------------------------------------------------
+  // Sin tabla nueva: el token es un JWT firmado con JWT_SECRET + el hash
+  // actual de la contraseña. Al cambiarla el hash cambia y el enlace deja de
+  // servir (un solo uso); además vence en 1 hora.
+  private resetSecret(passwordHash: string) {
+    return `${JWT_SECRET}:pwreset:${passwordHash}`;
+  }
+
+  /**
+   * Siempre responde lo mismo, exista o no la cuenta, para no revelar qué
+   * correos están registrados.
+   */
+  async requestPasswordReset(email: string) {
+    const select = { id: true, email: true, username: true, password: true, suspended: true, isSystemAccount: true };
+    const user =
+      (await this.prisma.user.findUnique({ where: { email }, select })) ??
+      (await this.prisma.user.findFirst({
+        where: { email: { equals: email, mode: 'insensitive' } },
+        select,
+      }));
+
+    if (user && !user.suspended && !user.isSystemAccount) {
+      const token = this.jwtService.sign(
+        { sub: user.id, purpose: 'pwreset' },
+        { secret: this.resetSecret(user.password), expiresIn: '1h' },
+      );
+      const webUrl = (process.env.WEB_URL || 'https://codebuddies.tech').replace(/\/+$/, '');
+      // Sin await: la respuesta tarda lo mismo exista o no la cuenta.
+      void this.emailService
+        .sendPasswordResetEmail(user, `${webUrl}/reset-password?token=${encodeURIComponent(token)}`)
+        .then((sent) => {
+          if (!sent) this.logger.warn(`Recuperación de contraseña no enviada (usuario ${user.id}).`);
+        });
+    }
+
+    return { ok: true };
+  }
+
+  async resetPassword(token: string, newPassword: string) {
+    const invalid = () =>
+      new BadRequestException('El enlace no es válido o ya venció. Pide uno nuevo.');
+
+    const decoded = this.jwtService.decode(token) as { sub?: string; purpose?: string } | null;
+    if (!decoded?.sub || decoded.purpose !== 'pwreset') throw invalid();
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: decoded.sub },
+      select: { id: true, username: true, email: true, password: true, suspended: true },
+    });
+    if (!user || user.suspended) throw invalid();
+
+    try {
+      this.jwtService.verify(token, { secret: this.resetSecret(user.password) });
+    } catch {
+      throw invalid();
+    }
+
+    if (isWeakPassword(newPassword, { username: user.username, email: user.email })) {
+      throw new BadRequestException(
+        'Esa contraseña es muy fácil de adivinar. Evita tu usuario, tu correo o claves comunes.',
+      );
+    }
+
+    const hashed = await bcrypt.hash(newPassword, 10);
+    // Condicionado al hash viejo: si dos pestañas usan el mismo enlace a la
+    // vez, solo la primera cambia la contraseña.
+    const { count } = await this.prisma.user.updateMany({
+      where: { id: user.id, password: user.password },
+      data: { password: hashed },
+    });
+    if (count === 0) throw invalid();
+
+    return { ok: true };
+  }
+
   async acceptLegal(userId: string) {
     const now = new Date();
     await this.prisma.user.update({

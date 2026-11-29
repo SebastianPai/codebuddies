@@ -70,5 +70,20 @@
   "loginCaptureAlt": "Avatar walking through the CodeBuddies world with level, XP and coins in view",
   "loginCaptureCaption": "Your avatar, level and coins are right where you left them.",
   "registerCaptureAlt": "Modern house built with blocks in the isometric CodeBuddies world",
-  "registerCaptureCaption": "A room furnished with coins earned in lessons."
+  "registerCaptureCaption": "A room furnished with coins earned in lessons.",
+  "forgotLink": "Forgot your password?",
+  "forgotTitle": "Recover your account",
+  "forgotSubtitle": "Enter the email you signed up with and we will send you a link to choose a new password.",
+  "forgotSubmit": "Send link",
+  "forgotSentTitle": "Check your email",
+  "forgotSent": "If {email} has an account, a link will arrive in a few minutes. It expires in 1 hour. If you do not see it, check Spam or Promotions.",
+  "forgotRetry": "Use another email",
+  "backToLogin": "Back to sign in",
+  "resetTitle": "Choose a new password",
+  "resetSubtitle": "Your progress, coins and streak stay the same.",
+  "resetSubmit": "Save password",
+  "resetDoneTitle": "Done, your password is updated",
+  "resetDone": "You can sign in with it now.",
+  "resetMissing": "This link is incomplete. Ask for a new one.",
+  "resetNewLink": "Get a new link"
 }

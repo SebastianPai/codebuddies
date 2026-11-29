@@ -148,6 +148,15 @@ export default function LoginPage() {
           error={passwordError}
         />
 
+        <div className="-mt-2 text-right">
+          <Link
+            href="/forgot-password"
+            className="text-sm font-semibold text-[rgb(var(--secondary-text))] underline underline-offset-2 hover:text-[rgb(var(--text))]"
+          >
+            {t("auth.forgotLink")}
+          </Link>
+        </div>
+
         {error && <AuthError message={error} />}
 
         <button type="submit" disabled={submitting} className={AUTH_SUBMIT}>

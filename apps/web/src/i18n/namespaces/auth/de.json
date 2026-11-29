@@ -70,5 +70,20 @@
   "loginCaptureAlt": "Avatar in der CodeBuddies-Welt mit Level, XP und Münzen im Blick",
   "loginCaptureCaption": "Dein Avatar, dein Level und deine Münzen warten auf dich.",
   "registerCaptureAlt": "Modernes Haus aus Blöcken in der isometrischen CodeBuddies-Welt",
-  "registerCaptureCaption": "Ein Zimmer, eingerichtet mit Münzen aus den Lektionen."
+  "registerCaptureCaption": "Ein Zimmer, eingerichtet mit Münzen aus den Lektionen.",
+  "forgotLink": "Passwort vergessen?",
+  "forgotTitle": "Konto wiederherstellen",
+  "forgotSubtitle": "Gib die E-Mail ein, mit der du dich registriert hast. Wir schicken dir einen Link, um ein neues Passwort zu wählen.",
+  "forgotSubmit": "Link senden",
+  "forgotSentTitle": "Schau in dein Postfach",
+  "forgotSent": "Wenn {email} ein Konto hat, kommt in wenigen Minuten ein Link. Er läuft nach 1 Stunde ab. Schau auch im Spam-Ordner nach.",
+  "forgotRetry": "Andere E-Mail verwenden",
+  "backToLogin": "Zurück zur Anmeldung",
+  "resetTitle": "Wähle ein neues Passwort",
+  "resetSubtitle": "Dein Fortschritt, deine Münzen und deine Serie bleiben erhalten.",
+  "resetSubmit": "Passwort speichern",
+  "resetDoneTitle": "Fertig, dein Passwort ist geändert",
+  "resetDone": "Du kannst dich jetzt damit anmelden.",
+  "resetMissing": "Dieser Link ist unvollständig. Fordere einen neuen an.",
+  "resetNewLink": "Neuen Link anfordern"
 }
