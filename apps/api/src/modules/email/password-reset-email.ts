@@ -15,7 +15,10 @@ export function passwordResetEmail(username: string, resetUrl: string, expiresIn
     : `${expiresInMinutes} minutos`;
 
   const subject = 'Elige una contraseña nueva para CodeBuddies';
-  const innerHtml = `<h1>Elige una <mark>contraseña nueva</mark></h1>
+  // La portada es decorativa: si el cliente bloquea imágenes, el correo se
+  // entiende igual (botón y enlace de respaldo van en texto).
+  const innerHtml = `<img class="hero" src="https://codebuddies.tech/email/password.jpg" alt="Buddy con una llave junto a un puente que baja para dejarlo pasar">
+<h1>Elige una <mark>contraseña nueva</mark></h1>
 <p>Hola ${name}, alguien pidió cambiar la contraseña de tu cuenta. Si fuiste tú, toca el botón y elige una nueva.</p>
 <a class="button" href="${url}">Elegir contraseña nueva</a>
 <div class="card" data-title="Antes de seguir">

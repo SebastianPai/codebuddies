@@ -36,6 +36,7 @@ Reglas del pedido:
 | xmas-welcome | bienvenida a la Navidad: casita nevada (la misma que navidad/welcome) |
 | velitas | calle colonial colombiana con faroles, estilo puntillista |
 | programmer-day | café nocturno rojo y verde, Buddy celebra frente al monitor |
+| password | puente levadizo que baja y Buddy con una llave (correo de contraseña) |
 | navidad/* | versiones del modo Navidad de welcome, pro, coins, certificate, birthday, promotion y newcourse |
 
 Se recortan centradas a 1200x560 y se guardan en JPG con calidad 86.

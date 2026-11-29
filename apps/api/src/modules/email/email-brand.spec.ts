@@ -103,6 +103,7 @@ describe('correo de contraseña', () => {
     expect(innerHtml).toContain('1 hora');
     const html = wrapBrandedEmailHtml(subject, innerHtml);
     expect(html).toContain('Elegir contraseña nueva');
+    expect(html).toContain('src="https://codebuddies.tech/email/password.jpg"');
     expect(html).not.toContain('Darme de baja');
   });
 });
