@@ -68,6 +68,7 @@ export function buildPythonStageDoc(checks: string, labels: PythonStageLabels, l
   .status { margin: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(148,163,184,.18); color: #fff; font-weight: 700; font-size: 14px; }
   .status.ok { background: #047857; }
   .status.bad { background: #b91c1c; }
+  .status.hidden { display: none; }
   .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
   @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
 </style>
@@ -133,9 +134,14 @@ function report(res) {
   } else {
     passed = true;
     setFace("feliz");
-    setStatus("ok", L.passed);
+    // Sin texto de aprobado, la franja se oculta: la página ya lo dice en un
+    // solo lugar (antes "¡Correcto!" salía tres veces en la pantalla).
+    if (L.passed) setStatus("ok", L.passed);
+    else statusEl.className = "status hidden";
   }
   if (HAS_CHECKS) toParent({ type: "exercise-result", passed: passed, message: message });
+  // Siempre, con o sin pruebas: la página de retos espera esto para mostrar la respuesta.
+  toParent({ type: "python-ran", ok: !!res.ok, output: res.salida || "" });
 }
 
 // ─── El worker con Python ──────────────────────────────────────────────

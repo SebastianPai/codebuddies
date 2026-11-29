@@ -14,7 +14,10 @@ export type AnalyticsEvent =
   | "begin_checkout"
   | "purchase"
   | "lesson_complete"
-  | "exercise_complete";
+  | "exercise_complete"
+  // Página de retos /r/<id> (llegan desde Facebook): correr el código y el paso siguiente.
+  | "reto_run"
+  | "reto_cta";
 
 export function trackEvent(event: AnalyticsEvent, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;

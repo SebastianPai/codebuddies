@@ -436,6 +436,15 @@ export default function FullWidthConfidentialWorkspace() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // En celular el aviso de "siguiente paso" aparece debajo de la consola: se
+  // lleva a la vista con un desplazamiento suave (antes quedaba fuera de pantalla).
+  const guestCardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showGuestSave || !isMobile) return;
+    const timer = setTimeout(() => guestCardRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), 200);
+    return () => clearTimeout(timer);
+  }, [showGuestSave, isMobile]);
+
   useEffect(() => {
     if (!id || authLoading) return;
 
@@ -545,7 +554,9 @@ export default function FullWidthConfidentialWorkspace() {
     loading: t("site.pythonStageLoading"),
     running: t("site.pythonStageRunning"),
     error: t("site.pythonStageError"),
-    passed: t("site.pythonStagePassed"),
+    // Vacío: el aprobado se dice una sola vez (pie o aviso de crear cuenta),
+    // no también dentro de la consola.
+    passed: "",
     console: t("site.pythonStageConsole"),
     inputs: t("site.pythonStageInputs"),
     empty: t("site.pythonStageEmpty"),
@@ -886,6 +897,9 @@ try {
         }
       />
     ) : null;
+  // El visitante que resolvió también puede seguir con "Siguiente" (antes el
+  // botón quedaba gris y solo servía el de la tarjeta).
+  const canGoNext = completed || (!!guestSave && checkResult === "pass");
 
   const InstructionsContent = () => (
     <div className={`${panelClass} h-full overflow-y-auto`}>
@@ -1109,14 +1123,16 @@ try {
             resultado: el aviso de crear cuenta va acá, siempre a la vista
             (antes el visitante resolvía y nunca veía cómo registrarse). */}
         {guestSave && isMobile && (
-          <div className="shrink-0">{guestSave}</div>
+          <div ref={guestCardRef} className="shrink-0 scroll-mb-4">{guestSave}</div>
         )}
 
         {/* FOOTER */}
         {/* En celular: el mensaje arriba y los botones abajo, a todo el ancho
             (en una sola fila no entran y se salían por la derecha). */}
         <footer className="shrink-0 rounded-[28px] border border-[rgb(var(--border))] bg-[rgb(var(--card)/0.85)] backdrop-blur-xl flex flex-col items-stretch gap-3 px-4 py-3 md:h-24 md:flex-row md:items-center md:justify-between md:px-8 md:py-0 md:gap-6">
-          <div className="min-w-0 text-sm font-medium truncate">
+          {/* Visitante que acaba de resolver: el aviso de arriba ya lo felicita;
+              aquí no se repite (en celular la fila desaparece). */}
+          <div className={`min-w-0 text-sm font-medium truncate ${guestSave && checkResult === "pass" && !completed ? "hidden md:block" : ""}`}>
             {completed ? (
               <span className="text-emerald-500 flex items-center gap-2">
                 <CheckCircle size={18} />
@@ -1124,10 +1140,12 @@ try {
                 {coinsGained} coins)
               </span>
             ) : checkResult === "pass" ? (
-              <span className="text-emerald-500 flex items-center gap-2">
-                <CheckCircle size={18} />
-                {t("site.codeExerciseCoreActivatedAlert")}
-              </span>
+              guestSave ? null : (
+                <span className="text-emerald-500 flex items-center gap-2">
+                  <CheckCircle size={18} />
+                  {t("site.codeExerciseCoreActivatedAlert")}
+                </span>
+              )
             ) : checkResult === "fail" ? (
               <span className="text-red-500 line-clamp-2">
                 {checkMessage || t("site.codeExerciseReviewCodeAlert")}
@@ -1223,13 +1241,13 @@ try {
 
             <button
               onClick={() => {
-                if (!completed) return;
+                if (!canGoNext) return;
                 router.push(
                   nextStepPath(exercise) ??
                     (exercise.courseId ? `/courses/${exercise.courseId}` : "/courses"),
                 );
               }}
-              disabled={!completed}
+              disabled={!canGoNext}
               aria-label={
                 completed && !exercise.nextExerciseId
                   ? exercise.nextLessonId
@@ -1238,7 +1256,7 @@ try {
                   : t("common.next")
               }
               className={`
-                ${completed ? "flex-1 min-w-0" : "shrink-0"}
+                ${canGoNext ? "flex-1 min-w-0" : "shrink-0"}
                 md:flex-none
                 h-12
                 px-4
@@ -1259,7 +1277,7 @@ try {
                 disabled:hover:scale-100
               `}
             >
-              <span className={completed ? "truncate" : "hidden sm:inline"}>
+              <span className={canGoNext ? "truncate" : "hidden sm:inline"}>
                 {completed && !exercise.nextExerciseId
                   ? exercise.nextLessonId
                     ? t("site.academyLesson.nextLesson")
