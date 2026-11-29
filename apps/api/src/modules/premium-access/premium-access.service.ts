@@ -11,6 +11,9 @@ type PrismaExecutor = PrismaService | Prisma.TransactionClient;
 // check de gating en un solo lugar reutilizable.
 @Injectable()
 export class PremiumAccessService {
+  // Lecciones de cada curso que se pueden practicar sin cuenta.
+  static readonly GUEST_OPEN_LESSONS = 3;
+
   constructor(private readonly prisma: PrismaService) {}
 
   // Única fuente de verdad de acceso premium en toda la app -- ver el
@@ -119,12 +122,12 @@ export class PremiumAccessService {
     if (lessons.length === 0) {
       return { lockedLessons, lockedExercises, theoryDone, exerciseDone };
     }
-    // Sin cuenta solo se puede probar la primera lección (y sus ejercicios);
-    // el resto pide entrar. Antes un visitante veía el curso entero. Las
-    // recompensas igual exigen cuenta: los envíos tienen JwtAuthGuard.
+    // Sin cuenta se pueden practicar las primeras GUEST_OPEN_LESSONS lecciones
+    // (y sus ejercicios); el resto pide entrar. Las recompensas igual exigen
+    // cuenta: los envíos tienen JwtAuthGuard.
     if (!userId) {
       lessons.forEach((lesson, i) => {
-        if (i === 0) return;
+        if (i < PremiumAccessService.GUEST_OPEN_LESSONS) return;
         lockedLessons.add(lesson.id);
         for (const ex of lesson.exercises) lockedExercises.add(ex.id);
       });
@@ -203,11 +206,14 @@ export class PremiumAccessService {
   }): Promise<boolean> {
     const { courseId, lessonId, lessonOrder, userId, role, bypass } = params;
     if (!userId) {
-      // Sin cuenta: abierta solo si es la primera lección publicada del curso.
+      // Sin cuenta: abiertas las primeras GUEST_OPEN_LESSONS lecciones
+      // publicadas del curso. Antes era solo la primera y el visitante chocaba
+      // con un muro apenas empezaba; ahora el registro se pide cuando ya tiene
+      // algo que perder (su avance, que se guarda en el navegador).
       const earlier = await this.prisma.lesson.count({
         where: { courseId, status: 'PUBLISHED', order: { lt: lessonOrder } },
       });
-      return earlier > 0;
+      return earlier >= PremiumAccessService.GUEST_OPEN_LESSONS;
     }
     if (role === Role.ADMIN && bypass) return false;
 
