@@ -109,14 +109,15 @@ export default function LessonTheoryPage() {
     const requestId = ++requestRef.current;
     setLoadError(false);
     try {
-      const [lessonData, courseData] = await Promise.all([
-        api.get<LessonResponse>(`/lessons/${lessonId}?lang=${apiLang}`),
-        api
-          .get<CourseResponse>(`/courses/${courseId}?lang=${apiLang}`)
-          .catch(() => null),
-      ]);
+      // La lección se pinta apenas llega, sin esperar al curso (menú lateral).
+      const coursePromise = api
+        .get<CourseResponse>(`/courses/${courseId}?lang=${apiLang}`)
+        .catch(() => null);
+      const lessonData = await api.get<LessonResponse>(`/lessons/${lessonId}?lang=${apiLang}`);
       if (requestId !== requestRef.current) return;
       setLesson(lessonData);
+      const courseData = await coursePromise;
+      if (requestId !== requestRef.current) return;
       setCourse(courseData);
     } catch {
       if (requestId !== requestRef.current) return;

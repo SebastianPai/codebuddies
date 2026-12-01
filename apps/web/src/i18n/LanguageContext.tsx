@@ -25,10 +25,32 @@ function migrateLegacyLang(value: string | null | undefined): Lang | null {
 // Un enlace con ?lang=en|es|de (publicaciones en grupos de otro idioma) fija
 // el idioma antes de cualquier efecto: así la primera petición a la API (que
 // lee "lang" para Accept-Language) ya trae la lección en ese idioma.
+// Sin enlace ni idioma guardado se mira el navegador: inglés o alemán solo si
+// el español no está entre sus idiomas (en Colombia hay navegadores en inglés
+// con español de segundo). Los rastreadores dicen "en-US" y deben seguir
+// viendo el sitio en español, que es lo que se indexa.
+export const AUTO_LANG_KEY = "cb:lang-auto";
+const BOT_UA = /bot|crawl|spider|mediapartners|adsbot|lighthouse|facebookexternalhit|headless/i;
+
+function detectBrowserLang(): Lang | null {
+  if (BOT_UA.test(navigator.userAgent)) return null;
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
+  if (langs.some((value) => value?.toLowerCase().startsWith("es"))) return null;
+  const first = langs[0]?.toLowerCase() ?? "";
+  return first.startsWith("en") || first.startsWith("de") ? migrateLegacyLang(first) : null;
+}
+
 if (typeof window !== "undefined") {
   try {
     const fromUrl = migrateLegacyLang(new URLSearchParams(window.location.search).get("lang"));
     if (fromUrl) localStorage.setItem("lang", fromUrl);
+    else if (!localStorage.getItem("lang")) {
+      const detected = detectBrowserLang();
+      if (detected) {
+        localStorage.setItem("lang", detected);
+        localStorage.setItem(AUTO_LANG_KEY, "1");
+      }
+    }
   } catch {
     // localStorage bloqueado: se queda el idioma por defecto.
   }
@@ -95,6 +117,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const changeLanguage = (newLang: Lang) => {
     if (newLang !== lang) trackLanguage(newLang);
     localStorage.setItem("lang", newLang);
+    localStorage.removeItem(AUTO_LANG_KEY);
     setLang(newLang);
     // Mismo campo (User.uiLanguage) que lee/escribe apps/game — así elegir
     // el idioma acá también lo aplica en el juego, y viceversa.

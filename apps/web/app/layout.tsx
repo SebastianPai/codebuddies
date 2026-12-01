@@ -16,6 +16,7 @@ import {
   GoogleTagManagerBody,
   GoogleTagManagerHead,
 } from "../components/analytics/GoogleTagManager";
+import LanguageNotice from "../components/LanguageNotice";
 import CookieBanner from "../components/consent/CookieBanner";
 import { GtmRouteTracker } from "../components/analytics/GtmRouteTracker";
 import { CampaignCapture } from "../components/analytics/CampaignCapture";
@@ -135,6 +136,7 @@ export default function RootLayout({
             <RewardProvider>
               <GlobalNotificationsProvider>
                 <GlobalChatProvider>
+                  <LanguageNotice />
                   {children}
                   <AppToastContainer />
                   <CookieBanner />
