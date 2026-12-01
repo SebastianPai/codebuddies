@@ -121,6 +121,13 @@
       "Fondos e iluminación premium para tu sala",
       "Efectos de nombre incluidos",
       "Insignia Premium y hasta 3 insignias a la vista"
-    ]
+    ],
+    "billingTitle": "Facturación",
+    "billingActive": "Tienes Pro hasta el {date}. No se renueva solo: no hay ningún cobro pendiente.",
+    "billingNone": "No tienes Pro activo en este momento.",
+    "billingCta": "Ver precios",
+    "billingError": "No pudimos cargar tu información. Inténtalo de nuevo.",
+    "certNotSold": "Por ahora los certificados no se venden por separado. Vienen incluidos con Pro.",
+    "certCta": "Ver Pro"
   }
 }

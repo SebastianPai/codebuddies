@@ -8,6 +8,7 @@ import { useTranslation } from "../../../../../src/i18n/useTranslation";
 import { api } from "../../../../../utils/api";
 import { useAuth } from "../../../../../hooks/useAuth";
 import { useTrackToolUsed, trackToolAction } from "../../../../../components/analytics/tool-tracking";
+import { PAYMENTS_WITH_WOMPI } from "@/config/payments";
 import { usePaddle } from "../../../../../src/features/pricing/lib/usePaddle";
 
 interface CourseSummary {
@@ -22,6 +23,36 @@ interface PurchaseCertificateResponse {
 }
 
 export default function CertificatePurchasePage() {
+  return PAYMENTS_WITH_WOMPI ? <CertificateWithPro /> : <PaddleCertificatePurchase />;
+}
+
+// Con Wompi el certificado suelto no se vende: viene con Pro.
+function CertificateWithPro() {
+  const { courseId } = useParams<{ courseId: string }>();
+  const t = useTranslation();
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center px-4 text-[rgb(var(--text))]">
+      <main className="max-w-xl rounded-3xl bg-[rgb(var(--card))] p-8 text-center ring-1 ring-[rgb(var(--border)/0.7)]">
+        <Award className="mx-auto text-[rgb(var(--primary))]" size={40} />
+        <p className="mt-4 text-[rgb(var(--secondary-text))]">{t("pricing.wompi.certNotSold")}</p>
+        <Link
+          href="/pricing"
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[rgb(var(--button))] px-6 font-bold text-[rgb(var(--button-text))]"
+        >
+          {t("pricing.wompi.certCta")}
+        </Link>
+        <Link
+          href={`/courses/${courseId}`}
+          className="mt-4 inline-flex text-sm text-[rgb(var(--secondary-text))] underline"
+        >
+          {t("site.backToCourse")}
+        </Link>
+      </main>
+    </div>
+  );
+}
+
+function PaddleCertificatePurchase() {
   const { courseId } = useParams<{ courseId: string }>();
   const t = useTranslation();
   const router = useRouter();

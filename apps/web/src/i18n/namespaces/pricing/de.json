@@ -121,6 +121,13 @@
       "Premium-Hintergründe und -Beleuchtung für dein Zimmer",
       "Namenseffekte inklusive",
       "Premium-Abzeichen und bis zu 3 sichtbare Abzeichen"
-    ]
+    ],
+    "billingTitle": "Abrechnung",
+    "billingActive": "Du hast Pro bis zum {date}. Es verlängert sich nicht automatisch: Es stehen keine Abbuchungen an.",
+    "billingNone": "Du hast derzeit kein Pro.",
+    "billingCta": "Preise ansehen",
+    "billingError": "Deine Daten konnten nicht geladen werden. Versuch es noch einmal.",
+    "certNotSold": "Zertifikate werden derzeit nicht einzeln verkauft. Sie sind in Pro enthalten.",
+    "certCta": "Pro ansehen"
   }
 }

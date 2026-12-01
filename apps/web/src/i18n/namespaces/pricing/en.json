@@ -121,6 +121,13 @@
       "Premium backgrounds and lighting for your room",
       "Name effects included",
       "Premium badge and up to 3 badges on display"
-    ]
+    ],
+    "billingTitle": "Billing",
+    "billingActive": "You have Pro until {date}. It does not renew automatically: there are no pending charges.",
+    "billingNone": "You don't have Pro right now.",
+    "billingCta": "See pricing",
+    "billingError": "We couldn't load your information. Try again.",
+    "certNotSold": "Certificates are not sold separately for now. They are included with Pro.",
+    "certCta": "See Pro"
   }
 }
