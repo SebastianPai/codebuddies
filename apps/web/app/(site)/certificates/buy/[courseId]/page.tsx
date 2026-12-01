@@ -34,7 +34,7 @@ function CertificateWithPro() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 text-[rgb(var(--text))]">
       <main className="max-w-xl rounded-3xl bg-[rgb(var(--card))] p-8 text-center ring-1 ring-[rgb(var(--border)/0.7)]">
-        <Award className="mx-auto text-[rgb(var(--primary))]" size={40} />
+        <MedalIcon className="mx-auto text-[rgb(var(--primary))]" size={40} />
         <p className="mt-4 text-[rgb(var(--secondary-text))]">{t("pricing.wompi.certNotSold")}</p>
         <Link
           href="/pricing"
