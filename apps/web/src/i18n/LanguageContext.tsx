@@ -22,6 +22,18 @@ function migrateLegacyLang(value: string | null | undefined): Lang | null {
   return null;
 }
 
+// Un enlace con ?lang=en|es|de (publicaciones en grupos de otro idioma) fija
+// el idioma antes de cualquier efecto: así la primera petición a la API (que
+// lee "lang" para Accept-Language) ya trae la lección en ese idioma.
+if (typeof window !== "undefined") {
+  try {
+    const fromUrl = migrateLegacyLang(new URLSearchParams(window.location.search).get("lang"));
+    if (fromUrl) localStorage.setItem("lang", fromUrl);
+  } catch {
+    // localStorage bloqueado: se queda el idioma por defecto.
+  }
+}
+
 type TranslationParams = Record<string, string | number>;
 type TranslationDictionary = Record<string, any>;
 type TranslationFunction = ((key: string, params?: TranslationParams) => string) & TranslationDictionary;
