@@ -92,5 +92,25 @@
     "sponsor": "Mäzen"
   },
   "checkoutError": "Der Bezahlvorgang konnte nicht geöffnet werden. Bitte versuche es in ein paar Minuten erneut.",
-  "paymentsSoon": "Im Moment sind alle Kurse kostenlos: Du kannst alle Lektionen lesen und alle Übungen machen, ohne zu bezahlen."
+  "paymentsSoon": "Im Moment sind alle Kurse kostenlos: Du kannst alle Lektionen lesen und alle Übungen machen, ohne zu bezahlen.",
+  "wompi": {
+    "oneTime": "Einmalzahlung. Sie verlängert sich nicht automatisch: Wenn sie endet, entscheidest du, ob du weitermachst.",
+    "monthlyLabel": "1 Monat Pro",
+    "yearlyLabel": "1 Jahr Pro",
+    "perMonth": "/Monat",
+    "perYear": "/Jahr",
+    "cta": "Mit Wompi bezahlen",
+    "extendCta": "Mehr Pro-Zeit hinzufügen",
+    "methods": "Karte, PSE, Nequi oder Botón Bancolombia",
+    "yearlySaving": "Du sparst {percent} %",
+    "activeUntil": "Du hast Pro bis zum {date}. Wenn du jetzt bezahlst, wird die neue Zeit am Ende hinzugefügt.",
+    "confirming": "Deine Zahlung wird mit Wompi bestätigt...",
+    "pending": "Deine Zahlung wird bearbeitet. Sobald Wompi sie bestätigt, wird Pro automatisch aktiviert und du bekommst eine E-Mail.",
+    "declined": "Die Zahlung wurde nicht bestätigt und dir wurde nichts berechnet.",
+    "retry": "Erneut versuchen",
+    "approvedBody": "Deine Zahlung wurde bestätigt und du hast jetzt Pro. Wir haben dir eine E-Mail mit den Details geschickt.",
+    "yearlyPerMonth": "Das sind {amount} pro Monat",
+    "yearlyCompare": "Monatlich bezahlt wären es {full} im Jahr",
+    "yearlySavings": "Du sparst {amount}"
+  }
 }

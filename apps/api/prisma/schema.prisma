@@ -218,6 +218,7 @@ enum PaymentProviderType {
   STRIPE
   PAYPAL
   PADDLE
+  WOMPI
 }
 
 enum SubscriptionProviderType {
@@ -225,6 +226,7 @@ enum SubscriptionProviderType {
   STRIPE
   PAYPAL
   PADDLE
+  WOMPI
 }
 
 enum CoinPurchaseStatus {
@@ -707,11 +709,11 @@ model User {
   duelsAsPlayer2 Duel[] @relation("DuelPlayer2")
 
   // juego
-  avatar Avatar?
-  items  UserItem[]
-  rooms  Room[]
-  apps   App[]
-  pets   Pet[]
+  avatar  Avatar?
+  items   UserItem[]
+  rooms   Room[]
+  apps    App[]
+  pets    Pet[]
   butlers UserButler[]
 
   itemGiftsSent     ItemGift[] @relation("ItemGiftsSent")
@@ -1017,8 +1019,8 @@ model NpcConfig {
   id  String @id @default(uuid())
   key String @unique
 
-  kind String @default("BUTLER") // BUTLER | EMPLOYEE | GUIDE | SHOPKEEPER ...
-  name String
+  kind   String  @default("BUTLER") // BUTLER | EMPLOYEE | GUIDE | SHOPKEEPER ...
+  name   String
   // Solo EMPLOYEE (skins de empleados de CodeStudio): MALE | FEMALE; null =
   // sirve para cualquiera.
   gender String?
@@ -4456,4 +4458,32 @@ model EventLog {
   @@index([createdAt])
   @@index([userId, createdAt])
   @@index([action, createdAt])
+}
+
+enum WompiPaymentStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  VOIDED
+  ERROR
+}
+
+// Un intento de pago con Wompi (Colombia, COP). El id es la `reference` que
+// viaja al Web Checkout y vuelve en el webhook: así se sabe de quién es el
+// pago y qué plan compró. El monto se guarda acá al crear el checkout y el
+// webhook lo compara con el que cobró Wompi antes de dar Pro.
+model WompiPayment {
+  id                 String             @id @default(uuid())
+  userId             String
+  plan               String
+  amountInCents      Int
+  currency           String             @default("COP")
+  status             WompiPaymentStatus @default(PENDING)
+  wompiTransactionId String?            @unique
+  paymentMethodType  String?
+  premiumGrantedAt   DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([userId, createdAt])
 }

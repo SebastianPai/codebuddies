@@ -92,5 +92,25 @@
     "sponsor": "Patron"
   },
   "checkoutError": "We couldn't open the checkout. Please try again in a few minutes.",
-  "paymentsSoon": "For now every course is free: you can read every lesson and do every exercise without paying."
+  "paymentsSoon": "For now every course is free: you can read every lesson and do every exercise without paying.",
+  "wompi": {
+    "oneTime": "One-time payment. It does not renew automatically: when it ends, you decide whether to continue.",
+    "monthlyLabel": "1 month of Pro",
+    "yearlyLabel": "1 year of Pro",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "cta": "Pay with Wompi",
+    "extendCta": "Add more Pro time",
+    "methods": "Card, PSE, Nequi or Botón Bancolombia",
+    "yearlySaving": "Save {percent}%",
+    "activeUntil": "You have Pro until {date}. If you pay now, the new time is added at the end.",
+    "confirming": "Confirming your payment with Wompi...",
+    "pending": "Your payment is being processed. Once Wompi approves it, Pro turns on automatically and you will get an email.",
+    "declined": "The payment was not approved and you were not charged.",
+    "retry": "Try again",
+    "approvedBody": "Your payment was approved and you now have Pro. We sent you an email with the details.",
+    "yearlyPerMonth": "Works out to {amount} per month",
+    "yearlyCompare": "Paying monthly would cost {full} a year",
+    "yearlySavings": "You save {amount}"
+  }
 }

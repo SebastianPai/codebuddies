@@ -34,6 +34,7 @@ import { CertificatesModule } from './modules/certificates/certificates.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { SubscriptionsModule } from './modules/subscriptions/subscriptions.module';
 import { PaddleWebhookModule } from './modules/paddle/paddle-webhook.module';
+import { WompiModule } from './modules/wompi/wompi.module';
 import { CoinsModule } from './modules/coins/coins.module';
 import { BoostsModule } from './modules/boosts/boosts.module';
 import { WebhooksModule } from './modules/webhooks/webhooks.module';
@@ -107,6 +108,7 @@ import { ScheduleModule } from '@nestjs/schedule';
     CourseProjectsModule,
     ContentDiscussionModule,
     PaddleWebhookModule,
+    WompiModule,
     CoinsModule,
     BoostsModule,
     WebhooksModule,

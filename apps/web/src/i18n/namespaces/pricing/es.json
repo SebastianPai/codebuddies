@@ -92,5 +92,25 @@
     "sponsor": "Mecenas"
   },
   "checkoutError": "No pudimos abrir el pago. Inténtalo de nuevo en unos minutos.",
-  "paymentsSoon": "Por ahora todos los cursos son gratis: puedes leer todas las lecciones y hacer todos los ejercicios sin pagar."
+  "paymentsSoon": "Por ahora todos los cursos son gratis: puedes leer todas las lecciones y hacer todos los ejercicios sin pagar.",
+  "wompi": {
+    "oneTime": "Pago único. No se renueva solo: cuando se acabe, tú decides si sigues.",
+    "monthlyLabel": "1 mes de Pro",
+    "yearlyLabel": "1 año de Pro",
+    "perMonth": "/mes",
+    "perYear": "/año",
+    "cta": "Pagar con Wompi",
+    "extendCta": "Sumar más tiempo de Pro",
+    "methods": "Tarjeta, PSE, Nequi o Botón Bancolombia",
+    "yearlySaving": "Ahorras {percent} %",
+    "activeUntil": "Tienes Pro hasta el {date}. Si pagas ahora, el tiempo nuevo se suma al final.",
+    "confirming": "Confirmando tu pago con Wompi...",
+    "pending": "Tu pago está en proceso. Cuando Wompi lo apruebe, Pro se activa solo y te llega un correo.",
+    "declined": "El pago no se aprobó y no se te cobró nada.",
+    "retry": "Volver a intentar",
+    "approvedBody": "Tu pago se aprobó y ya tienes Pro. Te enviamos un correo con los detalles.",
+    "yearlyPerMonth": "Equivale a {amount} al mes",
+    "yearlyCompare": "Mes a mes pagarías {full} en un año",
+    "yearlySavings": "Ahorras {amount}"
+  }
 }

@@ -1,9 +1,16 @@
 import { headers } from "next/headers";
 import { PricingPageClient } from "../../../src/features/pricing/components/PricingPageClient";
+import { WompiPricingClient } from "../../../src/features/pricing/components/WompiPricingClient";
 
 const FAKE_COUNTRY_CODES = new Set(["OTHERS", "UNKNOWN", "XX", "ZZ", "T1"]);
 
 export default async function PricingPage() {
+  // Con Wompi (Colombia) solo se vende Pro prepago en pesos; Paddle queda
+  // para cuando se apruebe la cuenta.
+  if (process.env.NEXT_PUBLIC_PAYMENTS_PROVIDER === "wompi") {
+    return <WompiPricingClient />;
+  }
+
   const headerList = await headers();
   // x-vercel-ip-country es el ejemplo estandar de header de geo-IP server-
   // side. Si no viene (por ejemplo, fuera de la red de Vercel), no se manda
