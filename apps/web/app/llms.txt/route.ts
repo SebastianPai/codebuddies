@@ -30,7 +30,7 @@ const INTRO: Record<(typeof LANGS)[number], { heading: string; body: string; cou
       "CodeBuddies (codebuddies.tech) es una plataforma para aprender a programar desde cero, disponible en español, inglés y alemán. " +
       "Tiene cursos interactivos (Python, HTML, CSS, JavaScript y \"Programa con Buddy\", donde el código mueve a un robot llamado Buddy), " +
       "ejercicios de código que se corrigen en el momento, videos por lección, un mundo multijugador, insignias, rankings y certificados verificables. " +
-      "Muchos cursos son gratis.",
+      "Todas las lecciones se leen gratis.",
     courses: "Cursos",
   },
   en: {
@@ -39,7 +39,7 @@ const INTRO: Record<(typeof LANGS)[number], { heading: string; body: string; cou
       "CodeBuddies (codebuddies.tech) is a platform to learn programming from scratch, available in Spanish, English and German. " +
       "It offers interactive courses (Python, HTML, CSS, JavaScript and \"Code with Buddy\", where your code moves a robot called Buddy), " +
       "code exercises graded instantly, a video for each lesson, a multiplayer world, badges, rankings and verifiable certificates. " +
-      "Many courses are free.",
+      "Every lesson is free to read.",
     courses: "Courses",
   },
   de: {
@@ -48,7 +48,7 @@ const INTRO: Record<(typeof LANGS)[number], { heading: string; body: string; cou
       "CodeBuddies (codebuddies.tech) ist eine Plattform, um Programmieren von Grund auf zu lernen, auf Spanisch, Englisch und Deutsch. " +
       "Es gibt interaktive Kurse (Python, HTML, CSS, JavaScript und \"Programmieren mit Buddy\", wo dein Code einen Roboter namens Buddy bewegt), " +
       "Code-Übungen mit sofortiger Korrektur, ein Video pro Lektion, eine Multiplayer-Welt, Abzeichen, Ranglisten und überprüfbare Zertifikate. " +
-      "Viele Kurse sind kostenlos.",
+      "Alle Lektionen kann man kostenlos lesen.",
     courses: "Kurse",
   },
 };

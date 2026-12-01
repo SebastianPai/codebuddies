@@ -162,7 +162,7 @@ export class LessonService {
 
     const course = await this.prisma.course.findUnique({
       where: { id: courseId },
-      select: { freeLimit: true },
+      select: { difficulty: true },
     });
     if (!course) throw new NotFoundException('Curso no encontrado');
 
@@ -191,6 +191,13 @@ export class LessonService {
           exercises: l.exercises.map((e) => ({ id: e.id, type: e.type })),
         })),
       });
+    const premiumLocked =
+      await this.premiumAccessService.getPremiumLockedLessonIds({
+        difficulty: course.difficulty,
+        userId: requester.userId,
+        role: requester.role,
+        lessons,
+      });
 
     return lessons.map((lesson) => {
       const translation =
@@ -198,7 +205,8 @@ export class LessonService {
         lesson.translations.find((t) => t.language.code === 'es') ||
         lesson.translations[0];
 
-      const locked = progressionLocked.has(lesson.id);
+      const needsPro = premiumLocked.has(lesson.id);
+      const locked = needsPro || progressionLocked.has(lesson.id);
 
       return {
         id: lesson.id,
@@ -214,7 +222,11 @@ export class LessonService {
         // cualquier visitante (y Google) puede leer el curso completo.
         content: translation?.content ?? null,
         locked,
-        lockedReason: locked ? ('progression' as const) : undefined,
+        lockedReason: needsPro
+          ? ('premium' as const)
+          : locked
+            ? ('progression' as const)
+            : undefined,
         exercises: lesson.exercises,
       };
     });
@@ -279,9 +291,9 @@ export class LessonService {
       coins: lesson.coins,
       title: translation?.title ?? null,
       description: translation?.description ?? null,
-      // La teoría es pública: solo un candado Premium la oculta. El de
-      // progresión deja leer y frena los ejercicios y el registro de avance.
-      content: premiumLocked ? null : (translation?.content ?? null),
+      // La teoría es pública siempre: los candados (Pro o progresión) solo
+      // frenan los ejercicios y el registro de avance.
+      content: translation?.content ?? null,
       locked,
       lockedReason,
       course: lesson.course,

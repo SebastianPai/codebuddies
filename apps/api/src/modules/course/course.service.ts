@@ -1,3 +1,4 @@
+import { effectiveFreeLimit } from '../premium-access/premium-lessons';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateCourseDto } from './dto/create-course.dto';
@@ -219,7 +220,7 @@ export class CourseService {
         title: translation?.title ?? null,
         description: translation?.description ?? null,
         difficulty: course.difficulty,
-        freeLimit: course.freeLimit,
+        freeLimit: effectiveFreeLimit(course, course.lessons.length),
         imageUrl: course.imageUrl,
         status: course.status,
 
@@ -321,6 +322,13 @@ export class CourseService {
           exercises: l.exercises.map((e) => ({ id: e.id, type: e.type })),
         })),
       });
+    const premiumLocked =
+      await this.premiumAccessService.getPremiumLockedLessonIds({
+        difficulty: course.difficulty,
+        userId: requester.userId,
+        role: requester.role,
+        lessons: course.lessons,
+      });
     const isLoggedIn = Boolean(requester.userId);
 
     const allExercises = course.lessons.flatMap((l) => l.exercises);
@@ -340,7 +348,7 @@ export class CourseService {
       title: translation?.title ?? null,
       description: translation?.description ?? null,
       difficulty: course.difficulty,
-      freeLimit: course.freeLimit,
+      freeLimit: effectiveFreeLimit(course, course.lessons.length),
       imageUrl: course.imageUrl,
       status: course.status,
       languages: completeLanguages(course),
@@ -370,10 +378,13 @@ export class CourseService {
           lesson.translations.find((t) => t.language.code === 'es') ||
           lesson.translations[0];
 
-        // Candado de progresión secuencial (el de Premium sigue sin
-        // aplicarse — ver PremiumAccessService#isLessonLocked).
-        const locked = progression.lockedLessons.has(lesson.id);
-        const lockedReason = locked ? ('progression' as const) : undefined;
+        const needsPro = premiumLocked.has(lesson.id);
+        const locked = needsPro || progression.lockedLessons.has(lesson.id);
+        const lockedReason = needsPro
+          ? ('premium' as const)
+          : locked
+            ? ('progression' as const)
+            : undefined;
 
         return {
           id: lesson.id,
@@ -391,7 +402,9 @@ export class CourseService {
             : undefined,
 
           exercises: lesson.exercises.map((ex) => {
-            const exLocked = progression.lockedExercises.has(ex.id);
+            const exLocked =
+              (needsPro && !progression.exerciseDone.has(ex.id)) ||
+              progression.lockedExercises.has(ex.id);
             const exTranslation =
               ex.translations.find((t) => t.language.code === lang) ||
               ex.translations.find((t) => t.language.code === 'es') ||
@@ -406,7 +419,11 @@ export class CourseService {
               coins: ex.coins,
               type: ex.type,
               locked: exLocked,
-              lockedReason: exLocked ? ('progression' as const) : undefined,
+              lockedReason: exLocked
+                ? needsPro
+                  ? ('premium' as const)
+                  : ('progression' as const)
+                : undefined,
               completed: isLoggedIn
                 ? progression.exerciseDone.has(ex.id)
                 : undefined,

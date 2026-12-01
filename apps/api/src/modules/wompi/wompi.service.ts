@@ -14,6 +14,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { EmailService } from '../email/email.service';
 import { addMonths, getWompiPlans, WompiPlanKey } from './wompi-plans';
 import { integritySignature } from './wompi-signature';
+import { premiumLessonsFrom } from '../premium-access/premium-lessons';
 
 const CHECKOUT_URL = 'https://checkout.wompi.co/p/';
 
@@ -70,6 +71,8 @@ export class WompiService {
     const plans = getWompiPlans();
     return {
       enabled: this.isEnabled(),
+      // La web dice la verdad según esté o no encendido el 70/50.
+      lessonLimits: premiumLessonsFrom() !== null,
       currency: 'COP',
       plans: Object.values(plans).map((p) => ({
         key: p.key,

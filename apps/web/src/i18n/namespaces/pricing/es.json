@@ -128,6 +128,8 @@
     "billingCta": "Ver precios",
     "billingError": "No pudimos cargar tu información. Inténtalo de nuevo.",
     "certNotSold": "Por ahora los certificados no se venden por separado. Vienen incluidos con Pro.",
-    "certCta": "Ver Pro"
+    "certCta": "Ver Pro",
+    "descriptionLimits": "Todas las lecciones se leen gratis y los ejercicios de las primeras también (70 % en los cursos fáciles, 50 % en los demás). Pro abre los ejercicios que faltan y te da certificados y extras.",
+    "allLessons": "Los ejercicios de todas las lecciones"
   }
 }

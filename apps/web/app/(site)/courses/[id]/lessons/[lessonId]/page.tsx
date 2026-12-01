@@ -551,27 +551,6 @@ export default function LessonTheoryPage() {
           )}
         </p>
 
-        {lesson.locked && lesson.lockedReason === "premium" ? (
-          <div className="mt-8 rounded-2xl border border-[rgb(var(--cb-warning))] bg-[rgb(var(--cb-warning)/0.08)] p-8 text-center">
-            <Lock
-              size={28}
-              className="mx-auto mb-3 text-[rgb(var(--warning-text))]"
-            />
-            <h2 className="text-xl font-bold text-[rgb(var(--text))]">
-              {t("site.academyLesson.lockedTitle")}
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[rgb(var(--secondary-text))]">
-              {t("site.academyLesson.lockedBody")}
-            </p>
-            <Link
-              href="/premium"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
-            >
-              {t("site.premiumTitle")}
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        ) : (
           <>
 
             {doc.blocks.length > 0 ? (
@@ -592,6 +571,26 @@ export default function LessonTheoryPage() {
             {lesson.locked && !isAuthenticated ? (
               <div className="mt-14">
                 <SignupToSave variant="continue" />
+              </div>
+            ) : lesson.locked && lesson.lockedReason === "premium" ? (
+              <div className="mt-14 rounded-2xl border border-[rgb(var(--cb-warning))] bg-[rgb(var(--cb-warning)/0.08)] p-8 text-center">
+                <Lock
+                  size={28}
+                  className="mx-auto mb-3 text-[rgb(var(--warning-text))]"
+                />
+                <h2 className="text-xl font-bold text-[rgb(var(--text))]">
+                  {t("site.academyLesson.lockedTitle")}
+                </h2>
+                <p className="mx-auto mt-2 max-w-md text-sm text-[rgb(var(--secondary-text))]">
+                  {t("site.academyLesson.lockedBody")}
+                </p>
+                <Link
+                  href="/pricing"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--button))] px-5 py-2.5 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110"
+                >
+                  {t("site.premiumTitle")}
+                  <ArrowRight size={15} />
+                </Link>
               </div>
             ) : lesson.locked ? (
               <div className="mt-14 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8 text-center">
@@ -641,7 +640,6 @@ export default function LessonTheoryPage() {
               </section>
             )}
           </>
-        )}
       </article>
 
     </div>

@@ -376,9 +376,9 @@ export default function CourseDetailPage() {
                 // la suscripción real del usuario.
                 const isLocked = Boolean(lesson.locked);
                 const isProgressionLocked = isLocked && lesson.lockedReason === "progression";
-                // La teoría siempre se puede leer: solo el candado Premium
-                // cierra la lección; el de progresión frena los ejercicios.
-                const canOpen = !isLocked || isProgressionLocked;
+                // La teoría siempre se puede leer: los candados (Pro o
+                // progresión) solo frenan los ejercicios.
+                const canOpen = true;
                 const gradable: CourseExercise[] = (lesson.exercises ?? []).filter(
                   (ex: CourseExercise) => ex.type !== "LIVE",
                 );
@@ -463,7 +463,7 @@ export default function CourseDetailPage() {
 
                         {isLocked && !isProgressionLocked && (
                           <Link
-                            href="/premium"
+                            href="/pricing"
                             className="mx-4 mb-3 inline-flex items-center gap-1.5 text-sm font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4"
                           >
                             <Crown size={14} aria-hidden="true" /> {t("site.premiumTitle")}

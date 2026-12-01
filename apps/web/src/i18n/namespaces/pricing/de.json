@@ -128,6 +128,8 @@
     "billingCta": "Preise ansehen",
     "billingError": "Deine Daten konnten nicht geladen werden. Versuch es noch einmal.",
     "certNotSold": "Zertifikate werden derzeit nicht einzeln verkauft. Sie sind in Pro enthalten.",
-    "certCta": "Pro ansehen"
+    "certCta": "Pro ansehen",
+    "descriptionLimits": "Alle Lektionen kannst du kostenlos lesen, und die Übungen der ersten sind ebenfalls kostenlos (70 % in leichten Kursen, 50 % in den übrigen). Pro öffnet die restlichen Übungen und gibt dir Zertifikate und Extras.",
+    "allLessons": "Die Übungen aller Lektionen"
   }
 }

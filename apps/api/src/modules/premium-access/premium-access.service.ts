@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { PremiumSubscriptionStatus, Prisma, Role } from '@prisma/client';
+import {
+  Difficulty,
+  PremiumSubscriptionStatus,
+  Prisma,
+  Role,
+} from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { freeLessonCount, premiumLessonsFrom } from './premium-lessons';
 
 type PrismaExecutor = PrismaService | Prisma.TransactionClient;
 
@@ -54,23 +60,58 @@ export class PremiumAccessService {
     });
   }
 
-  // Decisión de producto: el CONTENIDO de los cursos (lecciones, ejercicios)
-  // es gratis para cualquiera, con o sin sesión, con o sin Premium. Lo único
-  // que se paga es el certificado — por curso individual (ver
-  // PaymentsService.purchaseCertificate, $CERTIFICATE_PRICE_USD) o para
-  // todos los cursos vía Premium (ver CertificateEligibilityService, que ya
-  // resuelve esto de forma independiente). Se deja toda la lógica de
-  // freeLimit/posición armada y con tests por si el producto vuelve a pedir
-  // gatear contenido más adelante (ej. algún curso exclusivo) — hoy
-  // simplemente no se aplica.
-  async isLessonLocked(_params: {
+  // Decisión de producto (30 nov 2026): la teoría es de todos; los ejercicios
+  // de las últimas lecciones piden Pro a las cuentas nuevas (70 % gratis en
+  // cursos fáciles, 50 % en los demás, ver premium-lessons.ts). A quien no
+  // tiene cuenta lo frena antes el candado de invitado, no este.
+  async isLessonLocked(params: {
     courseId: string;
     lessonOrder: number;
     freeLimit: number;
     userId?: string;
     role?: Role;
   }): Promise<boolean> {
-    return false;
+    const { courseId, lessonOrder, userId, role } = params;
+    if (!(await this.hasLessonLimit(userId, role))) return false;
+    const [course, total, earlier] = await Promise.all([
+      this.prisma.course.findUnique({
+        where: { id: courseId },
+        select: { difficulty: true },
+      }),
+      this.prisma.lesson.count({ where: { courseId, status: 'PUBLISHED' } }),
+      this.prisma.lesson.count({
+        where: { courseId, status: 'PUBLISHED', order: { lt: lessonOrder } },
+      }),
+    ]);
+    if (!course) return false;
+    return earlier >= freeLessonCount(course.difficulty, total);
+  }
+
+  // Lo mismo para un curso entero. `lessons` ordenado por `order` asc.
+  async getPremiumLockedLessonIds(params: {
+    difficulty: Difficulty;
+    userId?: string;
+    role?: Role;
+    lessons: { id: string }[];
+  }): Promise<Set<string>> {
+    const { difficulty, userId, role, lessons } = params;
+    if (!(await this.hasLessonLimit(userId, role))) return new Set();
+    const free = freeLessonCount(difficulty, lessons.length);
+    return new Set(lessons.slice(free).map((l) => l.id));
+  }
+
+  private async hasLessonLimit(
+    userId: string | undefined,
+    role: Role | undefined,
+  ): Promise<boolean> {
+    const from = premiumLessonsFrom();
+    if (!from || !userId || role === Role.ADMIN) return false;
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { createdAt: true },
+    });
+    if (!user || user.createdAt < from) return false;
+    return !(await this.hasPremiumAccess(userId));
   }
 
   // ---- Candado de progresión secuencial -----------------------------------
