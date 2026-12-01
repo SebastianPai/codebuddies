@@ -7,15 +7,13 @@ export const REFUND_POLICY: LegalDocSet = {
   es: {
     title: "Política de reembolsos",
     summary:
-      "Queremos que compres tranquilo: tienes 14 días para pedir un reembolso en los casos que se explican abajo. Los pagos y devoluciones los procesa Paddle, nuestro revendedor autorizado.",
+      "Queremos que compres tranquilo: tienes 14 días para pedir un reembolso en los casos que se explican abajo. Los pagos los procesa Wompi; las devoluciones las decide y las gestiona CodeBuddies.",
     sections: [
       {
         id: "suscripciones",
-        title: "1. Suscripción Premium (mensual o anual)",
+        title: "1. Pro (1 mes o 1 año)",
         list: [
-          "Puedes pedir el reembolso completo dentro de los 14 días siguientes al primer cobro de tu suscripción.",
-          "Las renovaciones también se pueden reembolsar dentro de los 14 días siguientes al cobro, si no usaste los beneficios Premium de ese nuevo período (por ejemplo, no generaste certificados con Premium ni reclamaste recompensas del track Premium).",
-          "Si cancelas, no se cobra la siguiente renovación y conservas Premium hasta el final del período pagado.",
+          "Puedes pedir el reembolso completo dentro de los 14 días siguientes a cada compra.",
           "Pasados los 14 días no hay reembolsos por períodos parciales, salvo que la ley aplicable lo exija.",
         ],
       },
@@ -48,8 +46,8 @@ export const REFUND_POLICY: LegalDocSet = {
         id: "como",
         title: "5. Cómo pedir un reembolso",
         paragraphs: [
-          `Escríbenos a ${E} desde el correo de tu cuenta indicando: el producto, la fecha de compra, el número de pedido de Paddle (aparece en el recibo) y el motivo. También puedes pedirlo directamente a Paddle desde el enlace de tu recibo.`,
-          "Respondemos en un máximo de 5 días hábiles. Si aprobamos el reembolso, Paddle lo devuelve al mismo medio de pago; según tu banco puede tardar entre 5 y 10 días hábiles en verse reflejado. Al reembolsarse se retira el beneficio comprado (Premium, monedas o certificado).",
+          `Escríbenos a ${E} desde el correo de tu cuenta indicando: el producto, la fecha de compra, el número de transacción de Wompi (aparece en el comprobante) y el motivo.`,
+          "Respondemos en un máximo de 5 días hábiles. Si aprobamos el reembolso, te devolvemos el dinero al mismo medio de pago cuando Wompi lo permita o, si no, por transferencia a una cuenta tuya. El tiempo en verse reflejado depende de tu banco. Al reembolsarse se retira el beneficio comprado (Premium, monedas o certificado).",
         ],
       },
       {
@@ -78,15 +76,13 @@ export const REFUND_POLICY: LegalDocSet = {
   en: {
     title: "Refund policy",
     summary:
-      "We want you to buy with confidence: you have 14 days to request a refund in the cases described below. Payments and refunds are processed by Paddle, our authorized reseller.",
+      "We want you to buy with confidence: you have 14 days to request a refund in the cases described below. Payments are processed by Wompi; refunds are decided and handled by CodeBuddies.",
     sections: [
       {
         id: "subscriptions",
-        title: "1. Premium subscription (monthly or yearly)",
+        title: "1. Pro (1 month or 1 year)",
         list: [
-          "You can request a full refund within 14 days of the first charge of your subscription.",
-          "Renewals can also be refunded within 14 days of the charge if you did not use the Premium benefits of that new period (for example, you did not generate certificates with Premium or claim Premium track rewards).",
-          "If you cancel, the next renewal is not charged and you keep Premium until the end of the paid period.",
+          "You can request a full refund within 14 days of each purchase.",
           "After 14 days there are no refunds for partial periods, unless required by applicable law.",
         ],
       },
@@ -119,8 +115,8 @@ export const REFUND_POLICY: LegalDocSet = {
         id: "how",
         title: "5. How to request a refund",
         paragraphs: [
-          `Write to ${E} from your account's email with: the product, the purchase date, the Paddle order number (shown on the receipt) and the reason. You can also request it directly from Paddle via the link in your receipt.`,
-          "We reply within 5 business days. If approved, Paddle returns the money to the same payment method; depending on your bank it may take 5 to 10 business days to appear. When refunded, the purchased benefit (Premium, coins or certificate) is removed.",
+          `Write to ${E} from your account's email with: the product, the purchase date, the Wompi transaction number (shown on the receipt) and the reason.`,
+          "We reply within 5 business days. If approved, we return the money to the same payment method when Wompi allows it or, otherwise, by transfer to an account of yours. How long it takes to appear depends on your bank. When refunded, the purchased benefit (Premium, coins or certificate) is removed.",
         ],
       },
       {
@@ -149,15 +145,13 @@ export const REFUND_POLICY: LegalDocSet = {
   de: {
     title: "Rückerstattungsrichtlinie",
     summary:
-      "Du sollst entspannt kaufen können: In den unten beschriebenen Fällen hast du 14 Tage Zeit, eine Erstattung zu verlangen. Zahlungen und Erstattungen wickelt Paddle ab, unser autorisierter Wiederverkäufer.",
+      "Du sollst entspannt kaufen können: In den unten beschriebenen Fällen hast du 14 Tage Zeit, eine Erstattung zu verlangen. Zahlungen wickelt Wompi ab; über Erstattungen entscheidet CodeBuddies und veranlasst sie.",
     sections: [
       {
         id: "abos",
-        title: "1. Premium-Abo (monatlich oder jährlich)",
+        title: "1. Pro (1 Monat oder 1 Jahr)",
         list: [
-          "Innerhalb von 14 Tagen nach der ersten Abbuchung kannst du die volle Erstattung verlangen.",
-          "Auch Verlängerungen werden innerhalb von 14 Tagen nach der Abbuchung erstattet, wenn du die Premium-Vorteile des neuen Zeitraums nicht genutzt hast (z. B. keine Zertifikate über Premium erstellt und keine Premium-Belohnungen abgeholt).",
-          "Nach einer Kündigung wird die nächste Verlängerung nicht berechnet; Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
+          "Innerhalb von 14 Tagen nach jedem Kauf kannst du die volle Erstattung verlangen.",
           "Nach Ablauf der 14 Tage gibt es keine anteiligen Erstattungen, sofern das Gesetz nichts anderes vorschreibt.",
         ],
       },
@@ -190,8 +184,8 @@ export const REFUND_POLICY: LegalDocSet = {
         id: "antrag",
         title: "5. So beantragst du eine Erstattung",
         paragraphs: [
-          `Schreib von der E-Mail-Adresse deines Kontos an ${E} mit: Produkt, Kaufdatum, Paddle-Bestellnummer (steht auf dem Beleg) und Grund. Du kannst die Erstattung auch direkt bei Paddle über den Link in deinem Beleg beantragen.`,
-          "Wir antworten innerhalb von 5 Werktagen. Bei Genehmigung erstattet Paddle den Betrag auf dasselbe Zahlungsmittel; je nach Bank dauert es 5 bis 10 Werktage. Mit der Erstattung entfällt die gekaufte Leistung (Premium, Münzen oder Zertifikat).",
+          `Schreib von der E-Mail-Adresse deines Kontos an ${E} mit: Produkt, Kaufdatum, Wompi-Transaktionsnummer (steht auf dem Beleg) und Grund.`,
+          "Wir antworten innerhalb von 5 Werktagen. Bei Genehmigung erstatten wir auf dasselbe Zahlungsmittel, wenn Wompi das zulässt, sonst per Überweisung auf dein Konto. Die Dauer hängt von deiner Bank ab. Mit der Erstattung entfällt die gekaufte Leistung (Premium, Münzen oder Zertifikat).",
         ],
       },
       {

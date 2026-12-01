@@ -111,6 +111,16 @@
     "approvedBody": "Tu pago se aprobó y ya tienes Pro. Te enviamos un correo con los detalles.",
     "yearlyPerMonth": "Equivale a {amount} al mes",
     "yearlyCompare": "Mes a mes pagarías",
-    "yearlySavings": "Ahorras {amount}"
+    "yearlySavings": "Ahorras {amount}",
+    "description": "Los cursos son gratis. Pro te da los certificados y los extras para tu sala y tu avatar.",
+    "soon": "Todavía no se puede comprar Pro. Los cursos siguen siendo gratis.",
+    "features": [
+      "Certificados verificables incluidos",
+      "El pase de temporada premium",
+      "Colores premium para tu avatar y tus objetos",
+      "Fondos e iluminación premium para tu sala",
+      "Efectos de nombre incluidos",
+      "Insignia Premium y hasta 3 insignias a la vista"
+    ]
   }
 }

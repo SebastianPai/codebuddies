@@ -111,6 +111,16 @@
     "approvedBody": "Your payment was approved and you now have Pro. We sent you an email with the details.",
     "yearlyPerMonth": "Works out to {amount} per month",
     "yearlyCompare": "Paying monthly:",
-    "yearlySavings": "You save {amount}"
+    "yearlySavings": "You save {amount}",
+    "description": "Courses are free. Pro gives you certificates and extras for your room and avatar.",
+    "soon": "Pro can't be purchased yet. Courses are still free.",
+    "features": [
+      "Verifiable certificates included",
+      "The premium season pass",
+      "Premium colors for your avatar and items",
+      "Premium backgrounds and lighting for your room",
+      "Name effects included",
+      "Premium badge and up to 3 badges on display"
+    ]
   }
 }
