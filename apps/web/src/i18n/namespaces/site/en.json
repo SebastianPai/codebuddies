@@ -180,7 +180,7 @@
   "coursesDeclassifiedBadge": "Catalog",
   "coursesHeroTitle1": "Courses",
   "coursesHeroTitle2": "",
-  "coursesHeroSubtitle": "The first lesson of every course works without an account.",
+  "coursesHeroSubtitle": "The first 3 lessons of every course work without an account.",
   "coursesLoadingBoot": "Loading courses…",
   "startSearchButton": "Search for a course",
   "searchQueryPlaceholder": "Search by name or topic",
@@ -604,7 +604,8 @@
     "reference": "Reference"
   },
   "cookies": {
-    "title": "We use cookies",
+    "title": "Cookies you can't eat",
+    "imageAlt": "Buddy holding a bitten chocolate cookie",
     "body": "Essential cookies make the platform work (session, language, security). With your permission we also use analytics cookies to improve our courses and advertising cookies to show relevant ads.",
     "acceptAll": "Accept all",
     "rejectAll": "Essential only",
@@ -815,7 +816,7 @@
   "courseModulesCount": "{count} modules",
   "courseXpTotal": "{xp} XP",
   "courseGuestTitle": "Start without an account",
-  "courseGuestText": "Lesson 1 is open. If you like it, create an account and everything you did is saved.",
+  "courseGuestText": "The first 3 lessons are open. If you like it, create an account and everything you did is saved.",
   "courseTryFirst": "Try lesson 1",
   "courseCreateAccount": "Create a free account",
   "courseHaveAccount": "I already have an account",

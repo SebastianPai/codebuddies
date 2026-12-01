@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
-import { Zap, RotateCw, BookOpen, Search } from "lucide-react";
+import { Zap, RotateCw, Search } from "lucide-react";
+import { LessonsIcon } from "@/../components/PixelIcons";
 import { CourseCover } from "./course-cover";
 import { api } from "../../../../utils/api";
 import { useTranslation } from "../../../i18n/useTranslation";
@@ -122,7 +123,7 @@ function CourseCard({ course }: { course: Course }) {
         <div className="mt-auto flex items-center gap-4 pt-6 text-sm font-semibold text-[rgb(var(--secondary-text))]">
           {lessons > 0 && (
             <span className="inline-flex items-center gap-1.5">
-              <BookOpen size={16} aria-hidden />
+              <LessonsIcon />
               {lessons === 1 ? t("site.courseCardLesson") : t("site.courseCardLessons", { count: lessons })}
             </span>
           )}

@@ -143,8 +143,8 @@
     "rankings": "See rankings"
   },
   "final": {
-    "title": "The first lesson needs no account",
-    "text": "Open it, write your first line and see what Buddy does. If you like it, create an account to save your progress.",
+    "title": "The first 3 lessons need no account",
+    "text": "Open one, write your first line and see what Buddy does. If you like it, create an account to save your progress.",
     "primary": "Create a free account",
     "secondary": "I already have an account",
     "imageAlt": "Modern house built with blocks in the isometric CodeBuddies world"

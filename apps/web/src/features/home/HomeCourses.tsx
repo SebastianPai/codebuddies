@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Layers, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
+import { AppIcon } from "@/../components/AppIcon";
+import { LessonsIcon, ModulesIcon } from "@/../components/PixelIcons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { useLanguage } from "@/i18n/LanguageContext";
 import {
@@ -76,9 +78,9 @@ function CourseMeta({ course, compact = false }: { course: HomeCourse; compact?:
   const lessons = course.lessons?.length ?? 0;
   const modules = moduleCount(course);
   const items = [
-    lessons > 0 && { icon: <BookOpen size={14} aria-hidden="true" />, text: t("home.courses.lessons", { count: lessons }) },
-    modules > 0 && !compact && { icon: <Layers size={14} aria-hidden="true" />, text: t("home.courses.modules", { count: modules }) },
-    course.xpTotal && !compact && { icon: <Zap size={14} aria-hidden="true" />, text: t("home.courses.xp", { xp: new Intl.NumberFormat(NUMBER_LOCALE[lang] ?? "es-ES").format(course.xpTotal) }) },
+    lessons > 0 && { icon: <LessonsIcon />, text: t("home.courses.lessons", { count: lessons }) },
+    modules > 0 && !compact && { icon: <ModulesIcon />, text: t("home.courses.modules", { count: modules }) },
+    course.xpTotal && !compact && { icon: <AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} aria-hidden="true" />} />, text: t("home.courses.xp", { xp: new Intl.NumberFormat(NUMBER_LOCALE[lang] ?? "es-ES").format(course.xpTotal) }) },
   ].filter(Boolean) as Array<{ icon: React.ReactNode; text: string }>;
 
   return (

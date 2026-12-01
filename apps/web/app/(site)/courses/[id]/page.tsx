@@ -19,7 +19,6 @@ import {
   ExternalLink,
   FileCheck2,
   Flame,
-  Layers,
   Lock,
   PlayCircle,
   Trophy,
@@ -34,6 +33,7 @@ import { CourseReviews } from "@/features/courses/components/course-reviews";
 import { CourseProjectSection } from "@/features/courses/components/course-project-section";
 import { ReferralCourseBanner } from "@/features/courses/components/referral-course-banner";
 import { AppIcon } from "../../../../components/AppIcon";
+import { LessonsIcon, ModulesIcon } from "../../../../components/PixelIcons";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
 import { useInitialData } from "@/features/courses/initial-data-context";
 import { CourseLanguageNotice } from "@/features/courses/components/course-language";
@@ -283,11 +283,11 @@ export default function CourseDetailPage() {
 
           <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-[rgb(var(--secondary-text))]">
             <span className="inline-flex items-center gap-1.5">
-              <BookOpen size={16} aria-hidden="true" /> {t("site.courseLessonsCount", { count: lessons.length })}
+              <LessonsIcon /> {t("site.courseLessonsCount", { count: lessons.length })}
             </span>
             {moduleNames.length > 0 && (
               <span className="inline-flex items-center gap-1.5">
-                <Layers size={16} aria-hidden="true" /> {t("site.courseModulesCount", { count: moduleNames.length })}
+                <ModulesIcon /> {t("site.courseModulesCount", { count: moduleNames.length })}
               </span>
             )}
             {courseXp > 0 && (

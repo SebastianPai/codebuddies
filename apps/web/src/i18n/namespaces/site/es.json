@@ -180,7 +180,7 @@
   "coursesDeclassifiedBadge": "Catálogo",
   "coursesHeroTitle1": "Cursos",
   "coursesHeroTitle2": "",
-  "coursesHeroSubtitle": "La primera lección de cada curso se hace sin cuenta.",
+  "coursesHeroSubtitle": "Las 3 primeras lecciones de cada curso se hacen sin cuenta.",
   "coursesLoadingBoot": "Cargando cursos…",
   "startSearchButton": "Buscar un curso",
   "searchQueryPlaceholder": "Buscar por nombre o tema",
@@ -604,7 +604,8 @@
     "reference": "Referencia"
   },
   "cookies": {
-    "title": "Usamos cookies",
+    "title": "Cookies, de las que no se comen",
+    "imageAlt": "Buddy con una galleta de chocolate mordida",
     "body": "Las necesarias hacen funcionar la plataforma (sesión, idioma, seguridad). Con tu permiso también usamos cookies de analítica para mejorar los cursos y de publicidad para mostrar anuncios relevantes.",
     "acceptAll": "Aceptar todas",
     "rejectAll": "Solo necesarias",
@@ -815,7 +816,7 @@
   "courseModulesCount": "{count} módulos",
   "courseXpTotal": "{xp} XP",
   "courseGuestTitle": "Empieza sin cuenta",
-  "courseGuestText": "La lección 1 está abierta. Si te gusta, creas una cuenta y se guarda todo lo que hiciste.",
+  "courseGuestText": "Las 3 primeras lecciones están abiertas. Si te gusta, creas una cuenta y se guarda todo lo que hiciste.",
   "courseTryFirst": "Probar la lección 1",
   "courseCreateAccount": "Crear cuenta gratis",
   "courseHaveAccount": "Ya tengo cuenta",
