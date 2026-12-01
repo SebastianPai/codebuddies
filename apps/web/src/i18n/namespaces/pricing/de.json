@@ -110,7 +110,7 @@
     "retry": "Erneut versuchen",
     "approvedBody": "Deine Zahlung wurde bestätigt und du hast jetzt Pro. Wir haben dir eine E-Mail mit den Details geschickt.",
     "yearlyPerMonth": "Das sind {amount} pro Monat",
-    "yearlyCompare": "Monatlich bezahlt wären es {full} im Jahr",
+    "yearlyCompare": "Monatlich bezahlt:",
     "yearlySavings": "Du sparst {amount}"
   }
 }

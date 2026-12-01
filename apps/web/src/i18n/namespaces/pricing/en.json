@@ -110,7 +110,7 @@
     "retry": "Try again",
     "approvedBody": "Your payment was approved and you now have Pro. We sent you an email with the details.",
     "yearlyPerMonth": "Works out to {amount} per month",
-    "yearlyCompare": "Paying monthly would cost {full} a year",
+    "yearlyCompare": "Paying monthly:",
     "yearlySavings": "You save {amount}"
   }
 }

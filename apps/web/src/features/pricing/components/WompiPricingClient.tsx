@@ -163,9 +163,8 @@ export function WompiPricingClient() {
                       {t("pricing.wompi.yearlyPerMonth", { amount: cop.format(Math.round(yearly.amountCop / 12)) })}
                     </p>
                     <p className="text-[rgb(var(--secondary-text))]">
-                      <span className="line-through">
-                        {t("pricing.wompi.yearlyCompare", { full: cop.format(monthly.amountCop * 12) })}
-                      </span>{" "}
+                      {t("pricing.wompi.yearlyCompare")}{" "}
+                      <span className="line-through">{cop.format(monthly.amountCop * 12)}</span>{" "}
                       <span className="font-bold text-green-600">
                         {t("pricing.wompi.yearlySavings", { amount: cop.format(monthly.amountCop * 12 - yearly.amountCop) })}
                       </span>

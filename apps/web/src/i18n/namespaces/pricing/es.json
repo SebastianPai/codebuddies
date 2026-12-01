@@ -110,7 +110,7 @@
     "retry": "Volver a intentar",
     "approvedBody": "Tu pago se aprobó y ya tienes Pro. Te enviamos un correo con los detalles.",
     "yearlyPerMonth": "Equivale a {amount} al mes",
-    "yearlyCompare": "Mes a mes pagarías {full} en un año",
+    "yearlyCompare": "Mes a mes pagarías",
     "yearlySavings": "Ahorras {amount}"
   }
 }
