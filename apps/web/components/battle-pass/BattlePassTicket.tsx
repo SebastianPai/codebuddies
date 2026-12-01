@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Award, Check, Crown, Gift, Lock, Zap } from "lucide-react";
+import { Check, Lock, Zap } from "lucide-react";
+import { CrownIcon, GiftIcon, MedalIcon } from "@/../components/GameIcons";
 import { useTranslation } from "../../src/i18n/useTranslation";
 import { BadgeLogo } from "./BadgeLogo";
 import type { BattlePassTier } from "./battle-pass-types";
@@ -11,8 +12,8 @@ import { AppIcon } from "../AppIcon";
 const REWARD_ICON: Record<string, React.ReactNode> = {
   COINS: <CurrencyIcon currency="coins" size={18} />,
   XP: <AppIcon slot="ICON_XP" size={18} fallback={<Zap size={18} />} />,
-  BADGE: <Award size={18} />,
-  TITLE: <Crown size={18} />,
+  BADGE: <MedalIcon size={18} />,
+  TITLE: <CrownIcon size={18} />,
 };
 
 export function rewardLabel(
@@ -48,7 +49,7 @@ export function BattlePassTicket({
   const t = useTranslation();
   const reduceMotion = useReducedMotion();
   const locked = !tier.levelReached || !tier.trackUnlocked;
-  const icon = REWARD_ICON[tier.rewardType] ?? <Gift size={18} />;
+  const icon = REWARD_ICON[tier.rewardType] ?? <GiftIcon size={18} />;
   // El logo Premium se ve tal cual aun bloqueado: es la vitrina del regalo.
   const logo = tier.badgeIcon;
 

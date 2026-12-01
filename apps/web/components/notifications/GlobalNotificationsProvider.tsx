@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { sileo, Toaster } from "sileo";
-import { Zap, Gift } from "lucide-react";
+import { Zap } from "lucide-react";
+import { GiftIcon } from "@/../components/GameIcons";
 import { api } from "../../utils/api";
 import { useAuth } from "../../hooks/useAuth";
 import { getNotificationIcon } from "./notificationIcons";
@@ -87,7 +88,7 @@ function NotificationDescription({ notification }: { notification: RealtimeNotif
         ) : null}
         {rewards.items.map((item, index) => (
           <span key={item.itemId ?? index} className="inline-flex items-center gap-1">
-            <Gift size={14} /> {item.label}
+            <GiftIcon size={14} /> {item.label}
           </span>
         ))}
       </span>

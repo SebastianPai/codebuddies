@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Gift } from "lucide-react";
+import { GiftIcon } from "@/../components/GameIcons";
 import { api } from "../../../../utils/api";
 import { useTranslation } from "../../../i18n/useTranslation";
 
@@ -33,7 +33,7 @@ export function ReferralCourseBanner({ courseId }: { courseId: string }) {
       href="/referrals"
       className="inline-flex items-center gap-2 text-sm font-semibold text-[rgb(var(--secondary-text))] transition-colors hover:text-[rgb(var(--text))]"
     >
-      <Gift size={16} aria-hidden="true" />
+      <GiftIcon size={16} />
       <span className="underline decoration-[rgb(var(--text)/0.25)] underline-offset-4">
         {t("site.referralCourseBanner")}
       </span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import QRCode from "qrcode";
-import { Award, Linkedin, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Linkedin, ShieldAlert, ShieldCheck } from "lucide-react";
+import { MedalIcon } from "@/../components/GameIcons";
 import { getApiUrl } from "@/config/env";
 import {
   CertificateDownloadButton,
@@ -130,7 +131,7 @@ export default async function PublicCertificatePage({ params }: CertificatePageP
           href="/certificates"
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-[rgb(var(--border))] px-6 py-3 text-sm font-bold text-[rgb(var(--text))] transition hover:border-[rgb(var(--primary)/0.6)]"
         >
-          <Award size={16} /> Mis certificados
+          <MedalIcon size={16} /> Mis certificados
         </Link>
       </div>
 

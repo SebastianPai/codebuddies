@@ -1,6 +1,7 @@
 "use client";
 
-import { Coins, Gem, Trophy } from "lucide-react";
+import { Gem } from "lucide-react";
+import { CoinIcon, TrophyIcon } from "@/../components/GameIcons";
 import { classNames } from "@/shared/utils/class-names";
 import { useThemeAsset } from "../../../hooks/useThemeAsset";
 import { ThemeImage } from "../../../components/ThemeImage";
@@ -11,12 +12,6 @@ interface CurrencyIconProps {
   size?: number;
   className?: string;
 }
-
-const ICONS = { coins: Coins, gems: Gem } as const;
-const CLASS_NAMES = {
-  coins: "cb-fx-currency-coins",
-  gems: "cb-fx-currency-gems",
-} as const;
 
 // Imagen administrable (/admin/theme-assets): si hay una variante activa
 // se usa en TODA la web; si no, el ícono de siempre. Pixelada a propósito
@@ -39,8 +34,8 @@ export function CurrencyIcon({ currency, size = 14, className }: CurrencyIconPro
       />
     );
   }
-  const Icon = ICONS[currency];
-  return <Icon size={size} className={classNames(CLASS_NAMES[currency], className)} />;
+  if (currency === "coins") return <CoinIcon size={size} className={classNames("inline-block align-middle", className)} />;
+  return <Gem size={size} className={classNames("cb-fx-currency-gems", className)} />;
 }
 
 /** Ícono de logro, administrable igual que la moneda (slot ACHIEVEMENT_ICON). */
@@ -59,5 +54,5 @@ export function AchievementIcon({ size = 16, className }: { size?: number; class
       />
     );
   }
-  return <Trophy size={size} className={className} />;
+  return <TrophyIcon size={size} className={className} />;
 }

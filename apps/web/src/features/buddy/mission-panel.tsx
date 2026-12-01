@@ -1,6 +1,7 @@
 "use client";
 
-import { Target, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
+import { MissionsIcon } from "@/../components/GameIcons";
 import { LessonContentRenderer, Markdown, type LessonContentDoc } from "@/features/academy";
 import { useTranslation } from "@/i18n/useTranslation";
 
@@ -24,7 +25,7 @@ export function MissionPanel({ doc }: { doc: LessonContentDoc }) {
       {mission && mission.type === "text" && (
         <section className="rounded-2xl border-2 border-yellow-400/70 bg-gradient-to-br from-yellow-400/15 to-transparent p-5">
           <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-yellow-400">
-            <Target size={16} /> {t("site.missionTitle")}
+            <MissionsIcon size={16} /> {t("site.missionTitle")}
           </p>
           <Markdown className="mt-2 text-[17px] font-semibold leading-7 text-[rgb(var(--text))]">{mission.markdown}</Markdown>
         </section>

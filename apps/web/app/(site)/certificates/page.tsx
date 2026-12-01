@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Award, Download, ExternalLink, ShieldCheck } from "lucide-react";
+import { Download, ExternalLink, ShieldCheck } from "lucide-react";
+import { MedalIcon } from "@/../components/GameIcons";
 import { fetcher } from "../../../utils/fetcher";
 import { useTranslation } from "../../../src/i18n/useTranslation";
 import { useTrackToolUsed } from "../../../components/analytics/tool-tracking";
@@ -69,7 +70,7 @@ export default function MyCertificatesPage() {
 
         {!error && certificates.length === 0 && (
           <div className="border-4 border-dashed border-white/15 p-10 text-center">
-            <Award className="mx-auto mb-4 text-[rgb(var(--primary))]" size={48} />
+            <MedalIcon className="mx-auto mb-4 text-[rgb(var(--primary))]" size={48} />
             <p className="text-xl font-bold">{t("site.noCertificates")}</p>
             <p className="mt-2 text-[rgb(var(--secondary-text))]">
               {t("site.completeCourseCertificateHint")}

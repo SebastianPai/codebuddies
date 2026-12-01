@@ -7,23 +7,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
 
-import {
-  ArrowLeft,
-  Award,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Crown,
-  Download,
-  ExternalLink,
-  FileCheck2,
-  Flame,
-  Lock,
-  PlayCircle,
-  Trophy,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, Download, ExternalLink, FileCheck2, Lock, PlayCircle, Zap } from "lucide-react";
+import { CrownIcon, FlameIcon, LessonsIcon, MedalIcon, ModulesIcon, TrophyIcon } from "@/../components/GameIcons";
 
 import { fetcher } from "../../../../utils/fetcher";
 import { getCurrentUser } from "../../../../utils/auth";
@@ -33,7 +18,6 @@ import { CourseReviews } from "@/features/courses/components/course-reviews";
 import { CourseProjectSection } from "@/features/courses/components/course-project-section";
 import { ReferralCourseBanner } from "@/features/courses/components/referral-course-banner";
 import { AppIcon } from "../../../../components/AppIcon";
-import { LessonsIcon, ModulesIcon } from "../../../../components/PixelIcons";
 import { useApiLang } from "@/shared/hooks/use-api-lang";
 import { useInitialData } from "@/features/courses/initial-data-context";
 import { CourseLanguageNotice } from "@/features/courses/components/course-language";
@@ -267,7 +251,7 @@ export default function CourseDetailPage() {
             </span>
             {streak > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-md bg-[rgb(var(--cb-warning)/0.14)] px-2.5 py-1 text-xs font-bold text-[rgb(var(--warning-text))]">
-                <Flame size={13} aria-hidden="true" />
+                <FlameIcon size={13} />
                 {streak} {t(streak > 1 ? "site.streakDaysPlural" : "site.streakDaysSingular")}
               </span>
             )}
@@ -466,7 +450,7 @@ export default function CourseDetailPage() {
                             href="/premium"
                             className="mx-4 mb-3 inline-flex items-center gap-1.5 text-sm font-bold text-[rgb(var(--text))] underline decoration-[rgb(var(--text)/0.3)] underline-offset-4"
                           >
-                            <Crown size={14} aria-hidden="true" /> {t("site.premiumTitle")}
+                            <CrownIcon size={14} /> {t("site.premiumTitle")}
                           </Link>
                         )}
 
@@ -490,7 +474,7 @@ export default function CourseDetailPage() {
                                       {theoryDone ? (
                                         <CheckCircle2 size={19} className="shrink-0 text-[rgb(var(--success))]" aria-hidden="true" />
                                       ) : (
-                                        <BookOpen size={19} className="shrink-0 text-[rgb(var(--text))]" aria-hidden="true" />
+                                        <LessonsIcon size={19} className="shrink-0 text-[rgb(var(--text))]" />
                                       )}
                                       <span className="min-w-0 flex-1 truncate font-semibold">
                                         {theoryDone ? t("site.academyLesson.reviewTheory") : t("courseDetail.startLesson")}
@@ -718,7 +702,7 @@ function CertificatePanel({
     return (
       <div className={card}>
         <h2 className={title}>
-          <Trophy size={20} aria-hidden="true" className="text-[rgb(var(--primary))]" /> {t("site.certificateIssuedTitle")}
+          <TrophyIcon size={20} className="text-[rgb(var(--primary))]" /> {t("site.certificateIssuedTitle")}
         </h2>
         <div className="mt-4 space-y-2.5">
           <Link href={`/certificates/${status.certificateId}`} className={primary}>
@@ -736,7 +720,7 @@ function CertificatePanel({
     return (
       <div className={card}>
         <h2 className={title}>
-          <Award size={20} aria-hidden="true" className="text-[rgb(var(--primary))]" /> {t("site.certificateAvailableTitle")}
+          <MedalIcon size={20} className="text-[rgb(var(--primary))]" /> {t("site.certificateAvailableTitle")}
         </h2>
         <button onClick={onIssue} disabled={issuing} className={`${primary} mt-4`}>
           {issuing ? t("site.generatingEllipsis") : t("site.generateCertificateButton")}
@@ -757,7 +741,7 @@ function CertificatePanel({
           {t("site.buyCertificateTitle")}
         </Link>
         <Link href="/premium" className={secondary}>
-          {t("site.getPremiumLink")} <Crown size={16} aria-hidden="true" />
+          {t("site.getPremiumLink")} <CrownIcon size={16} />
         </Link>
       </div>
     </div>

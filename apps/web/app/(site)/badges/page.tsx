@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Award, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
+import { MedalIcon } from "@/../components/GameIcons";
 import { api } from "../../../utils/api";
 import {
   GamificationEmpty,
@@ -79,7 +80,7 @@ export default function BadgesPage() {
               >
                 <div className="flex items-start gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[rgb(var(--primary)/0.15)] text-[rgb(var(--primary))]">
-                    {badge.earned ? <Award size={20} /> : <Lock size={20} />}
+                    {badge.earned ? <MedalIcon size={20} /> : <Lock size={20} />}
                   </div>
                   <div>
                     <h3 className="font-black">{badge.name}</h3>

@@ -3,17 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Circle,
-  FlaskConical,
-  Lock,
-  RotateCcw,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Circle, FlaskConical, Lock, RotateCcw, Zap } from "lucide-react";
+import { LessonsIcon } from "@/../components/GameIcons";
 
 import { api } from "@/shared/api";
 import { CurrencyIcon, ErrorState, Loader } from "@/shared/ui";
@@ -367,7 +358,7 @@ export default function LessonTheoryPage() {
           </p>
         )}
         <p className="mt-1 flex items-center gap-2 text-sm font-bold text-[rgb(var(--text))]">
-          <BookOpen size={15} className="text-[rgb(var(--primary))]" />
+          <LessonsIcon size={15} className="text-[rgb(var(--primary))]" />
           {course?.title ?? lesson.course?.title ?? t("courseDetail.lessonFallback")}
         </p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-[rgb(var(--border))]">

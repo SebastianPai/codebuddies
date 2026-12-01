@@ -2,7 +2,8 @@
 
 import { CodeStudioMissions } from "@/features/codestudio";
 import { useEffect, useMemo, useState } from "react";
-import { Award, Target, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
+import { MedalIcon, MissionsIcon } from "@/../components/GameIcons";
 import { toast } from "react-toastify";
 import { api } from "../../../utils/api";
 import MissionCard from "../../../components/gamification/MissionCard";
@@ -88,8 +89,8 @@ export default function MissionsPage() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-          <Metric icon={<Target size={16} />} label={t("gamification.completedCount")} value={data.summary.completed} />
-          <Metric icon={<Award size={16} />} label={t("gamification.pendingCount")} value={data.summary.pending} />
+          <Metric icon={<MissionsIcon size={16} />} label={t("gamification.completedCount")} value={data.summary.completed} />
+          <Metric icon={<MedalIcon size={16} />} label={t("gamification.pendingCount")} value={data.summary.pending} />
           <Metric icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} />} />} label="XP" value={data.summary.xpEarned} />
           <Metric icon={<CurrencyIcon currency="coins" size={16} />} label={t("site.coinsLabel")} value={data.summary.coinsEarned} />
         </div>

@@ -28,18 +28,18 @@ Reglas del pedido:
 | pro | jardín de lirios, corona |
 | coins | sembrador de monedas de plata en campo violeta |
 | certificate | campo de lavanda y ciprés de día, birrete y diploma |
-| birthday | almendro en flor, pastel |
+| birthday | almendro en flor, pastel, gorro ladeado junto a la antena |
 | christmas | Buddy en la nieve con gorro |
 | newyear | fuegos artificiales reflejados en un río |
-| halloween | camino nocturno con ciprés y calabazas |
+| halloween | sendero entre lavanda con luna, capa, farol y calabazas coral |
 | promotion | árbol en flor, ticket coral y regalo |
 | newcourse | dormitorio de perspectiva inclinada, portátil |
 | xmas-welcome | bienvenida a la Navidad: casita nevada (la misma que navidad/welcome) |
-| velitas | calle colonial colombiana con faroles, estilo puntillista |
+| velitas | calle colonial colombiana; Buddy apoya un farol de papel al final de la hilera |
 | programmer-day | café nocturno rojo y verde, Buddy celebra frente al monitor |
 | password | puente levadizo que baja y Buddy con una llave (correo de contraseña) |
 | navidad/* | versiones del modo Navidad de welcome, pro, coins, certificate, birthday, promotion y newcourse |
 
-Desde el 2026-11-30: welcome, pro, coins, certificate, newyear, promotion, newcourse y
-password van completas a 1200x800 en JPG progresivo con calidad 84. Las demás siguen a
+Desde el 2026-11-30: welcome, pro, coins, certificate, newyear, promotion, newcourse,
+password, velitas, birthday, halloween y programmer-day van completas a 1200x800 en JPG progresivo con calidad 84. Las demás siguen a
 1200x560 (recortadas); la plantilla acepta ambas medidas.

@@ -1,6 +1,7 @@
 "use client";
 
-import { Award, BadgeCheck, Gift, PawPrint, Shield, Sofa, Sparkles, Star, Zap } from "lucide-react";
+import { BadgeCheck, PawPrint, Shield, Sofa, Sparkles, Zap } from "lucide-react";
+import { GiftIcon, MedalIcon, StarIcon } from "@/../components/GameIcons";
 import type { RewardConfig } from "./gamification-types";
 import { useTranslation } from "../../src/i18n/useTranslation";
 
@@ -9,14 +10,14 @@ import { AppIcon } from "../AppIcon";
 const iconByType: Record<string, React.ReactNode> = {
   COINS: <CurrencyIcon currency="coins" size={14} />,
   XP: <AppIcon slot="ICON_XP" size={14} fallback={<Zap size={14} />} />,
-  ITEM: <Gift size={14} />,
+  ITEM: <GiftIcon size={14} />,
   AVATAR_ITEM: <Sparkles size={14} />,
   FURNITURE: <Sofa size={14} />,
   PET: <PawPrint size={14} />,
   BADGE: <BadgeCheck size={14} />,
-  TITLE: <Award size={14} />,
+  TITLE: <MedalIcon size={14} />,
   ROLE: <Shield size={14} />,
-  CUSTOM: <Star size={14} />,
+  CUSTOM: <StarIcon size={14} />,
 };
 
 export default function RewardChips({ rewards }: { rewards: RewardConfig[] }) {

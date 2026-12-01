@@ -3,16 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  Award,
-  CheckCircle2,
-  Gift,
-  Link2,
-  Sparkles,
-  Trophy,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Link2, Sparkles, Users } from "lucide-react";
+import { GiftIcon, MedalIcon, TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../utils/api";
 import ReferralMetricCard from "../../../components/referrals/ReferralMetricCard";
 import ReferralProgressBar from "../../../components/referrals/ReferralProgressBar";
@@ -184,18 +176,18 @@ export default function ReferralsPage() {
             value={overview.stats.pending}
           />
           <ReferralMetricCard
-            icon={<Award size={18} />}
+            icon={<MedalIcon size={18} />}
             label={t("referrals.validatedMetricLabel")}
             value={overview.stats.validated}
           />
           <ReferralMetricCard
-            icon={<Gift size={18} />}
+            icon={<GiftIcon size={18} />}
             label={t("referrals.rewardsMetricLabel")}
             value={history.length}
             helper={t("referrals.rewardsReceivedHelper")}
           />
           <ReferralMetricCard
-            icon={<Trophy size={18} />}
+            icon={<TrophyIcon size={18} />}
             label={t("referrals.rankingMetricLabel")}
             value={
               overview.leaderboard.currentRank?.currentRank

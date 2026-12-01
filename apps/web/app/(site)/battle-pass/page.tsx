@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
 import { motion, useReducedMotion } from "framer-motion";
-import { Award, Check, ChevronLeft, ChevronRight, Clock, Crown, Gift, Lock, Sparkles, Ticket, Trophy, Zap } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Clock, Lock, Sparkles, Ticket, Zap } from "lucide-react";
+import { CrownIcon, GiftIcon, MedalIcon, TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../utils/api";
 import { useTranslation } from "../../../src/i18n/useTranslation";
 import { useReward } from "../../../contexts/RewardContext";
@@ -188,12 +189,12 @@ export default function BattlePassPage() {
                 </span>
               )}
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--border))] bg-[rgb(var(--background))] px-3 py-1.5">
-                <Trophy size={13} className="text-[rgb(var(--primary))]" />
+                <TrophyIcon size={13} className="text-[rgb(var(--primary))]" />
                 {claimedCount} {t("battlePass.page.claimedCount")}
               </span>
               {hasPremium && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1.5 text-purple-200">
-                  <Crown size={13} /> Premium
+                  <CrownIcon size={13} /> Premium
                 </span>
               )}
             </div>
@@ -245,7 +246,7 @@ export default function BattlePassPage() {
                 disabled={claimingId !== null}
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[rgb(var(--button))] px-4 py-3 text-sm font-black uppercase tracking-wide text-[rgb(var(--button-text))] shadow-[0_8px_24px_rgb(var(--primary)/0.35)] transition hover:brightness-110 disabled:opacity-60"
               >
-                <Gift size={16} />
+                <GiftIcon size={16} />
                 {claimingId === "all" ? t("battlePass.claiming") : t("battlePass.page.claimAll", { count: claimable.length })}
               </button>
             )}
@@ -260,7 +261,7 @@ export default function BattlePassPage() {
         >
           <span className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/25 text-purple-200">
-              <Crown size={20} />
+              <CrownIcon size={20} />
             </span>
             <span className="text-sm">
               <b className="block">{t("battlePass.unlockPremium")}</b>
@@ -364,9 +365,9 @@ function RewardVisual({ tier, size = 44 }: { tier: BattlePassTier; size?: number
   const icon =
     tier.rewardType === "COINS" ? <CurrencyIcon currency="coins" size={22} /> :
     tier.rewardType === "XP" ? <AppIcon slot="ICON_XP" size={22} fallback={<Zap size={22} />} /> :
-    tier.rewardType === "BADGE" ? <Award size={22} /> :
-    tier.rewardType === "TITLE" ? <Crown size={22} /> :
-    <Gift size={22} />;
+    tier.rewardType === "BADGE" ? <MedalIcon size={22} /> :
+    tier.rewardType === "TITLE" ? <CrownIcon size={22} /> :
+    <GiftIcon size={22} />;
   return <span className="text-[rgb(var(--primary))]">{icon}</span>;
 }
 
@@ -412,7 +413,7 @@ function RewardCard({
       }`}
     >
       {premium && (
-        <Crown size={12} className="absolute left-2 top-2 text-purple-300" aria-hidden />
+        <CrownIcon size={12} className="absolute left-2 top-2 text-purple-300" />
       )}
       {tiers.length > 1 && (
         <span className="absolute right-2 top-2 rounded-full bg-[rgb(var(--background))] px-1.5 text-[10px] font-black">+{tiers.length - 1}</span>

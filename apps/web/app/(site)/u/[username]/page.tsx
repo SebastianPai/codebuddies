@@ -1,17 +1,9 @@
 "use client";
 
 import { use, useEffect, useState, useCallback } from "react";
-import {
-  Award,
-  Briefcase,
-  CalendarDays,
-  Flame,
-  Trophy,
-  UserPlus,
-  Users,
-  UserCheck,
-  UserX,
-} from "lucide-react";
+import { Briefcase, CalendarDays, UserPlus, Users, UserCheck, UserX, Zap } from "lucide-react";
+import { AppIcon } from "@/../components/AppIcon";
+import { FlameIcon, MedalIcon, TrophyIcon } from "@/../components/GameIcons";
 
 import { api } from "../../../../utils/api";
 import { useAuth } from "../../../../hooks/useAuth";
@@ -202,7 +194,7 @@ export default function PublicProfilePage({
             <CareerHeadline career={career} />
             <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-[rgb(var(--secondary-text))] md:justify-start">
               <span className="inline-flex items-center gap-1.5">
-                <Trophy className="h-4 w-4" aria-hidden /> {t("site.globalRank", { rank: profile.xpRank })}
+                <TrophyIcon /> {t("site.globalRank", { rank: profile.xpRank })}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays className="h-4 w-4" aria-hidden /> {t("site.joinedLabel")} {formatDate(profile.joinDate, { year: "numeric", month: "long" })}
@@ -270,15 +262,15 @@ export default function PublicProfilePage({
         <aside className="h-fit rounded-3xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6">
           <h2 className="text-lg font-black">{t("site.profileSummary")}</h2>
           <dl className="mt-4 grid grid-cols-2 gap-3">
-            <Stat icon={<Award className="h-4 w-4" />} label={t("gamification.levelLabel")} value={profile.level} />
-            <Stat icon={<Award className="h-4 w-4" />} label={t("site.experienceLabel")} value={profile.xp.toLocaleString()} />
+            <Stat icon={<MedalIcon />} label={t("gamification.levelLabel")} value={profile.level} />
+            <Stat icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} aria-hidden />} />} label={t("site.experienceLabel")} value={profile.xp.toLocaleString()} />
             <Stat
               icon={<CurrencyIcon currency="coins" size={14} />}
               label={t("site.coinsStatLabel")}
               value={<RarityText effect="goldRank">{profile.coins.toLocaleString()}</RarityText>}
             />
-            <Stat icon={<Flame className="h-4 w-4" />} label={t("site.currentStreakLabel")} value={profile.currentStreak} />
-            <Stat icon={<Flame className="h-4 w-4" />} label={t("site.bestStreakLabel")} value={profile.bestStreak} />
+            <Stat icon={<FlameIcon />} label={t("site.currentStreakLabel")} value={profile.currentStreak} />
+            <Stat icon={<FlameIcon />} label={t("site.bestStreakLabel")} value={profile.bestStreak} />
             <Stat label={t("site.coursesCompletedLabel")} value={profile.coursesCompleted} />
             <Stat label={t("site.certificates")} value={profile.certificatesEarned} />
             {career && career.totals.companies > 0 && (

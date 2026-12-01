@@ -1,22 +1,8 @@
 "use client";
 
-import {
-  Award,
-  BookOpen,
-  Code2,
-  Crown,
-  DoorOpen,
-  Flame,
-  Gift,
-  GraduationCap,
-  Medal,
-  Swords,
-  Target,
-  Trophy,
-  Users,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { Code2, DoorOpen, GraduationCap, Swords, Target, Users, Zap } from "lucide-react";
+import { CrownIcon, FlameIcon, GiftIcon, LessonsIcon, MedalIcon, MissionsIcon, TrophyIcon } from "@/../components/GameIcons";
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import GamificationProgress from "./GamificationProgress";
 import RewardChips from "./RewardChips";
@@ -26,26 +12,26 @@ import { Badge, Button } from "../../src/shared/ui";
 
 // La API manda el ícono como nombre ("target", "Flame"...). Antes se
 // imprimía ese texto dentro del cuadrito en vez de dibujar el ícono.
-const MISSION_ICONS: Record<string, LucideIcon> = {
-  target: Target,
-  flame: Flame,
-  trophy: Trophy,
-  medal: Medal,
+const MISSION_ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
+  target: MissionsIcon,
+  flame: FlameIcon,
+  trophy: TrophyIcon,
+  medal: MedalIcon,
   dooropen: DoorOpen,
   swords: Swords,
   graduationcap: GraduationCap,
-  crown: Crown,
+  crown: CrownIcon,
   code: Code2,
-  bookopen: BookOpen,
-  award: Award,
+  bookopen: LessonsIcon,
+  award: MedalIcon,
   zap: Zap,
   users: Users,
-  gift: Gift,
+  gift: GiftIcon,
 };
 
 function MissionIcon({ name }: { name?: string | null }) {
   const Icon = (name && MISSION_ICONS[name.replace(/[^a-z]/gi, "").toLowerCase()]) || Target;
-  return <Icon size={20} aria-hidden="true" />;
+  return <Icon size={24} />;
 }
 
 const statusBadgeVariant: Record<string, "default" | "primary" | "warning" | "success"> = {
@@ -102,7 +88,7 @@ export default function MissionCard({
             isLoading={claiming}
             aria-label={`${t("gamification.claim")}: ${mission.name}`}
           >
-            <Gift size={16} />
+            <GiftIcon size={16} />
             {t("gamification.claim")}
           </Button>
         )}

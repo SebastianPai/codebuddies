@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Gift, Rocket, Sparkles, Trophy, X, Zap } from "lucide-react";
+import { ArrowRight, Rocket, Sparkles, X, Zap } from "lucide-react";
+import { GiftIcon, TrophyIcon } from "@/../components/GameIcons";
 import { ThemeImage, THEME_IMAGE_SPRITE_KEYFRAMES } from "../ThemeImage";
 import { useThemeAsset } from "../../hooks/useThemeAsset";
 import { useTranslation } from "../../src/i18n/useTranslation";
@@ -61,7 +62,7 @@ function CelebrationCard({
   }, [paused, onDismiss]);
 
   const meta = {
-    achievement: { label: t("gamification.celebration.achievement"), Icon: Trophy },
+    achievement: { label: t("gamification.celebration.achievement"), Icon: TrophyIcon },
     level: { label: t("gamification.celebration.levelUp"), Icon: Rocket },
     reward: { label: t("gamification.celebration.reward"), Icon: Sparkles },
   }[item.kind] ?? { label: t("gamification.celebration.reward"), Icon: Sparkles };
@@ -113,7 +114,7 @@ function CelebrationCard({
               )}
               {item.items?.map((label) => (
                 <span key={label} className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--border)/0.7)] px-3 py-1.5">
-                  <Gift size={14} /> {label}
+                  <GiftIcon size={14} /> {label}
                 </span>
               ))}
             </div>

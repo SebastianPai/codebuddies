@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Award, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { MedalIcon } from "@/../components/GameIcons";
 import { useTranslation } from "../../../../../src/i18n/useTranslation";
 import { api } from "../../../../../utils/api";
 import { useAuth } from "../../../../../hooks/useAuth";
@@ -97,7 +98,7 @@ export default function CertificatePurchasePage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] px-4 text-[rgb(var(--text))]">
       <main className="max-w-xl rounded-xl border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8 text-center">
-        <Award className="mx-auto text-[rgb(var(--primary))]" size={40} />
+        <MedalIcon className="mx-auto text-[rgb(var(--primary))]" size={40} />
         <h1 className="mt-4 text-3xl font-black uppercase text-[rgb(var(--primary))]">
           {t("site.buyCertificateTitle")}
         </h1>

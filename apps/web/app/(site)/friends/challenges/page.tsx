@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
-import { Check, Swords, Trophy, X } from "lucide-react";
+import { Check, Swords, X } from "lucide-react";
+import { TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../../utils/api";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
 import { Button, ErrorState, Modal, Skeleton } from "../../../../src/shared/ui";
@@ -254,7 +255,7 @@ export default function FriendChallengesPage() {
                         challenge.isWinner ? "text-green-500" : "text-[rgb(var(--secondary-text))]"
                       }`}
                     >
-                      <Trophy size={16} />
+                      <TrophyIcon size={16} />
                       {challenge.isWinner
                         ? t("site.youWonChallenge")
                         : t("site.youLostChallenge")}

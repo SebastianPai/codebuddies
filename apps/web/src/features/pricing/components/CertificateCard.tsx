@@ -1,6 +1,7 @@
 "use client";
 
-import { Award, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { MedalIcon } from "@/../components/GameIcons";
 import type { PriceByPriceId } from "../lib/usePricePreview";
 import type { Translate } from "./translate.type";
 
@@ -18,7 +19,7 @@ export function CertificateCard({ t, priceId, pricesByPriceId, priceStatus, onBu
 
   return (
     <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-8">
-      <Award className="text-[rgb(var(--primary))]" size={28} />
+      <MedalIcon className="text-[rgb(var(--primary))]" size={28} />
       <h2 className="mt-3 text-xl font-black text-[rgb(var(--text))]">{t("pricing.certificate.name")}</h2>
       <p className="mt-1 text-xs font-bold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
         {t("pricing.certificate.oneTime")}

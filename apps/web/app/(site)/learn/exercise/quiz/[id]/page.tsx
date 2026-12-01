@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Zap, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, RotateCcw, AlertTriangle, Rewind, FastForward, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Circle, Check, BookOpen, Sparkles, Loader2 } from "lucide-react";
+import { Zap, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, RotateCcw, AlertTriangle, Rewind, FastForward, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Circle, Check, Sparkles, Loader2 } from "lucide-react";
+import { LessonsIcon } from "@/../components/GameIcons";
 import { fetcher } from "../../../../../../utils/fetcher";
 import { useReward } from "../../../../../../contexts/RewardContext";
 import { QuizExercise } from "../../../../../../src/types/exercise";
@@ -803,7 +804,7 @@ export default function QuizExercisePage() {
             {lessonHref && (
               <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-5">
                 <p className="flex items-center gap-2 text-sm font-black text-[rgb(var(--text))]">
-                  <BookOpen size={15} className="text-[rgb(var(--primary))]" />
+                  <LessonsIcon size={15} className="text-[rgb(var(--primary))]" />
                   {t("site.academyQuiz.needReview")}
                 </p>
                 <p className="mt-1 text-xs text-[rgb(var(--secondary-text))]">

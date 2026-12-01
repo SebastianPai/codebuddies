@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CourseCover } from "@/features/courses/components/course-cover";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronRight, PlayCircle } from "lucide-react";
+import { ChevronRight, PlayCircle } from "lucide-react";
+import { LessonsIcon } from "@/../components/GameIcons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { EmptyState, Skeleton } from "@/shared/ui";
 import { classNames } from "@/shared/utils/class-names";
@@ -99,7 +100,7 @@ export function LearningSection({
           </div>
         ) : continueLearning.length === 0 ? (
           <EmptyState
-            icon={<BookOpen size={28} />}
+            icon={<LessonsIcon size={28} />}
             title={t("dashboard.noCoursesInProgress")}
             action={
               <Link

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock3, Crown, Gift, Link2, Target, TrendingUp, Trophy, Users, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Clock3, Link2, Target, TrendingUp, Users, Zap } from "lucide-react";
+import { CrownIcon, GiftIcon, TrophyIcon } from "@/../components/GameIcons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { Button, ProgressBar, Skeleton } from "@/shared/ui";
 import { classNames } from "@/shared/utils/class-names";
@@ -142,8 +143,8 @@ export function DashboardSidebar({
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Stat icon={<Users size={16} />} label={t("dashboard.referrals")} value={String(referrals?.referrals.length ?? 0)} />
-              <Stat icon={<Trophy size={16} />} label={t("dashboard.rank")} value={rank ? `#${rank}` : "-"} />
-              <Stat icon={<Gift size={16} />} label={t("dashboard.next")} value={referrals?.nextReward?.threshold ? String(referrals.nextReward.threshold) : "-"} />
+              <Stat icon={<TrophyIcon size={16} />} label={t("dashboard.rank")} value={rank ? `#${rank}` : "-"} />
+              <Stat icon={<GiftIcon size={16} />} label={t("dashboard.next")} value={referrals?.nextReward?.threshold ? String(referrals.nextReward.threshold) : "-"} />
             </div>
             <div className="mt-4">
               <ProgressBar current={validated} target={referralTarget} title={t("dashboard.nextReward")} subtitle={rewardText} />
@@ -155,7 +156,7 @@ export function DashboardSidebar({
       <div className={panelClasses}>
         <div className="mb-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Crown className="text-[rgb(var(--primary))]" />
+            <CrownIcon className="text-[rgb(var(--primary))]" />
             <h2 className="text-2xl font-black">{t("dashboard.topPlayers")}</h2>
           </div>
           <Link
@@ -194,7 +195,7 @@ export function DashboardSidebar({
                       <p className="text-sm text-[rgb(var(--secondary-text))]">{player.value.toLocaleString()} XP</p>
                     </div>
                   </div>
-                  <Trophy size={18} className="text-[rgb(var(--primary))]" />
+                  <TrophyIcon size={18} className="text-[rgb(var(--primary))]" />
                 </div>
               );
 

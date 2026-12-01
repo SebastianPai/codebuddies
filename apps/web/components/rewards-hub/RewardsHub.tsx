@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AppIcon } from "../AppIcon";
-import { Award, Check, ChevronRight, Crown, Flame, Gift, LayoutGrid, Lock, Target, Ticket, Trophy, Users, X, Zap } from "lucide-react";
+import { Check, ChevronRight, Flame, Gift, LayoutGrid, Lock, Target, Ticket, Users, X, Zap } from "lucide-react";
+import { CrownIcon, FlameIcon, GiftIcon, MedalIcon, TrophyIcon } from "@/../components/GameIcons";
 import { toast } from "react-toastify";
 import { api } from "../../utils/api";
 import { useAuth } from "../../hooks/useAuth";
@@ -232,26 +233,34 @@ export default function RewardsHub() {
 
   return (
     <>
-      {/* Lanzador + burbuja */}
-      <div className="pointer-events-none fixed bottom-4 left-4 z-[9000] flex items-end gap-2 sm:bottom-6 sm:left-6">
+      {/* Lanzador + aviso: piezas con las esquinas de píxel del temario. */}
+      <div className="pointer-events-none fixed bottom-4 left-4 z-[9000] flex items-end sm:bottom-6 sm:left-6">
         <motion.button
           type="button"
           onClick={() => (open ? setOpen(false) : openHub())}
-          aria-label={t("battlePass.hub.launcher")}
+          aria-label={count > 0 ? `${t("battlePass.hub.launcher")}: ${count}` : t("battlePass.hub.launcher")}
           aria-expanded={open}
           aria-haspopup="dialog"
           data-tour="rewards-launcher"
-          whileTap={{ scale: 0.94 }}
-          className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgb(var(--primary)/0.5)] bg-[rgb(var(--card))] text-[rgb(var(--primary))] shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:border-[rgb(var(--primary))] sm:h-14 sm:w-14"
+          whileTap={{ scale: 0.95 }}
+          className="pointer-events-auto relative drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
         >
-          <AppIcon slot="ICON_REWARDS_HUB" size={22} fallback={<Gift size={22} />} />
-          {count > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[rgb(var(--error))] px-1 text-[11px] font-black text-white ring-2 ring-[rgb(var(--card))]">
-              {count > 9 ? "9+" : count}
+          <span className="pixel-corners flex h-14 w-14 items-center justify-center bg-[rgb(var(--border))] p-[3px]">
+            <span className="pixel-corners flex h-full w-full items-center justify-center bg-[rgb(var(--card))]">
+              {/* Se sacude una vez cuando hay algo por abrir; sin latido permanente. */}
+              <motion.span
+                className="flex"
+                animate={bubble && !reduceMotion ? { rotate: [0, -12, 10, -6, 4, 0] } : { rotate: 0 }}
+                transition={{ duration: 0.7, delay: 0.5 }}
+              >
+                <AppIcon slot="ICON_REWARDS_HUB" size={32} fallback={<Gift size={28} />} />
+              </motion.span>
             </span>
-          )}
-          {count > 0 && !reduceMotion && (
-            <span className="absolute inset-0 -z-10 animate-ping rounded-2xl bg-[rgb(var(--primary)/0.25)]" />
+          </span>
+          {count > 0 && (
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-[rgb(var(--error))] px-1 text-[11px] font-black tabular-nums text-white">
+              {count > 99 ? "99+" : count}
+            </span>
           )}
         </motion.button>
 
@@ -259,40 +268,30 @@ export default function RewardsHub() {
           {bubble && !open && data && (
             <motion.div
               role="status"
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12, scale: 0.96 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -8, scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="pointer-events-auto relative mb-1 flex max-w-[min(18rem,calc(100vw-6rem))] items-center gap-2 rounded-2xl border border-[rgb(var(--primary)/0.4)] bg-[rgb(var(--card))] py-2 pl-3 pr-2 shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="pointer-events-auto ml-2.5 max-w-[calc(100vw-6.5rem)] drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
             >
-              <span className="absolute -left-1.5 bottom-4 h-3 w-3 rotate-45 border-b border-l border-[rgb(var(--primary)/0.4)] bg-[rgb(var(--card))]" />
-              <button
-                type="button"
-                onClick={() => openHub()}
-                className="min-w-0 flex-1 text-left"
-              >
-                <span className="block text-[0.65rem] font-black uppercase tracking-wide text-[rgb(var(--primary))]">
-                  {data.battlePass?.seasonName ?? t("battlePass.hub.title")}
-                </span>
-                <span className="block text-sm font-bold leading-snug text-[rgb(var(--text))]">
-                  {bubbleText}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => openHub()}
-                className="shrink-0 rounded-xl bg-[rgb(var(--button))] px-3 py-1.5 text-xs font-black uppercase text-[rgb(var(--button-text))] transition hover:brightness-110"
-              >
-                {t("battlePass.hub.open")}
-              </button>
-              <button
-                type="button"
-                onClick={dismissBubble}
-                aria-label={t("battlePass.hub.dismiss")}
-                className="shrink-0 rounded-lg p-1 text-[rgb(var(--secondary-text))] hover:bg-[rgb(var(--border)/0.5)]"
-              >
-                <X size={14} />
-              </button>
+              <div className="pixel-corners bg-[rgb(var(--border))] p-[3px]">
+                <div className="pixel-corners flex min-h-[50px] items-center bg-[rgb(var(--card))]">
+                  <button type="button" onClick={() => openHub()} className="group min-w-0 py-1.5 pl-4 pr-1 text-left">
+                    <span className="block text-sm font-bold leading-snug text-[rgb(var(--text))]">{bubbleText}</span>
+                    <span className="text-[13px] font-semibold leading-snug text-[rgb(var(--secondary-text))] underline decoration-2 underline-offset-4 group-hover:text-[rgb(var(--text))]">
+                      {t("battlePass.hub.open")}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissBubble}
+                    aria-label={t("battlePass.hub.dismiss")}
+                    className="flex h-11 w-10 shrink-0 items-center justify-center text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -325,9 +324,7 @@ export default function RewardsHub() {
               <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-[rgb(var(--border))] sm:hidden" />
 
               <header className="flex items-center gap-3 px-5 pb-3 pt-3 sm:pt-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgb(var(--primary)/0.15)] text-[rgb(var(--primary))]">
-                  <AppIcon slot="ICON_REWARDS_HUB" size={20} fallback={<Gift size={20} />} />
-                </span>
+                <AppIcon slot="ICON_REWARDS_HUB" size={32} fallback={<Gift size={28} />} />
                 <div className="min-w-0 flex-1">
                   <h2 className="truncate text-lg font-black text-[rgb(var(--text))]">
                     {t("battlePass.hub.title")}
@@ -406,7 +403,7 @@ function TabButton({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-black uppercase tracking-wide transition ${
+      className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm font-bold transition ${
         active
           ? "bg-[rgb(var(--card))] text-[rgb(var(--text))] shadow"
           : "text-[rgb(var(--secondary-text))] hover:text-[rgb(var(--text))]"
@@ -424,17 +421,17 @@ function TabButton({
 }
 
 const TIER_ICON: Record<string, React.ReactNode> = {
-  COINS: <CurrencyIcon currency="coins" size={18} />,
-  XP: <AppIcon slot="ICON_XP" size={18} fallback={<Zap size={18} />} />,
-  BADGE: <Award size={18} />,
-  TITLE: <Crown size={18} />,
+  COINS: <CurrencyIcon currency="coins" size={28} />,
+  XP: <AppIcon slot="ICON_XP" size={28} fallback={<Zap size={24} />} />,
+  BADGE: <MedalIcon size={28} />,
+  TITLE: <CrownIcon size={28} />,
 };
 
 function TierIcon({ tier, size = 40 }: { tier: BattlePassTier; size?: number }) {
   if (tier.badgeIcon) {
     return (
       <span
-        className="flex shrink-0 items-center justify-center rounded-xl bg-purple-500/15"
+        className="flex shrink-0 items-center justify-center"
         style={{ width: size, height: size }}
       >
         <BadgeLogo icon={tier.badgeIcon} height={size - 12} />
@@ -443,10 +440,10 @@ function TierIcon({ tier, size = 40 }: { tier: BattlePassTier; size?: number }) 
   }
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--primary)/0.15)] text-[rgb(var(--primary))]"
+      className="flex shrink-0 items-center justify-center"
       style={{ width: size, height: size }}
     >
-      {TIER_ICON[tier.rewardType] ?? <Gift size={18} />}
+      {TIER_ICON[tier.rewardType] ?? <GiftIcon size={28} />}
     </span>
   );
 }
@@ -497,7 +494,7 @@ function PassTab({
       {pass.claimable.length > 0 ? (
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs font-black uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+            <p className="text-sm font-bold text-[rgb(var(--text))]">
               {t("battlePass.hub.readyToClaim")}
             </p>
             {pass.claimable.length > 1 && (
@@ -515,7 +512,7 @@ function PassTab({
             {pass.claimable.map((tier) => (
               <li
                 key={tier.id}
-                className="flex items-center gap-3 rounded-2xl border border-[rgb(var(--primary)/0.4)] bg-[rgb(var(--primary)/0.06)] p-3"
+                className="flex items-center gap-3 rounded-2xl bg-[rgb(var(--background))] p-3"
               >
                 <TierIcon tier={tier} />
                 <div className="min-w-0 flex-1">
@@ -529,7 +526,7 @@ function PassTab({
                   type="button"
                   onClick={() => onClaim(tier)}
                   disabled={busy !== null}
-                  className="shrink-0 rounded-xl bg-[rgb(var(--button))] px-3 py-2 text-xs font-black uppercase text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60"
+                  className="shrink-0 rounded-xl bg-[rgb(var(--button))] px-3 py-2 text-sm font-bold text-[rgb(var(--button-text))] transition hover:brightness-110 disabled:opacity-60"
                 >
                   {busy === tier.id ? t("battlePass.claiming") : t("battlePass.claim")}
                 </button>
@@ -545,7 +542,7 @@ function PassTab({
 
       {!pass.isMaxLevel && nextFree.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-black uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+          <p className="mb-2 text-sm font-bold text-[rgb(var(--text))]">
             {daily ? t("battlePass.hub.tomorrow") : t("battlePass.hub.nextLevel")}
           </p>
           <ul className="space-y-2">
@@ -569,9 +566,9 @@ function PassTab({
         <Link
           href="/premium"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-2xl border border-[rgb(var(--primary)/0.35)] bg-[rgb(var(--primary)/0.06)] p-3 text-sm font-bold text-[rgb(var(--text))] transition hover:bg-[rgb(var(--primary)/0.12)]"
+          className="flex items-center gap-3 rounded-2xl bg-[rgb(var(--background))] p-3 text-sm font-bold text-[rgb(var(--text))] transition hover:bg-[rgb(var(--border)/0.6)]"
         >
-          <Crown size={18} className="shrink-0 text-[rgb(var(--primary))]" />
+          <CrownIcon size={18} className="shrink-0 text-[rgb(var(--primary))]" />
           <span className="min-w-0 flex-1">{t("battlePass.hub.premiumWaiting", { count: pass.lockedPremium })}</span>
           <ChevronRight size={16} />
         </Link>
@@ -603,12 +600,10 @@ function StreakTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4 rounded-2xl border border-[rgb(var(--cb-warning)/0.5)] bg-[rgb(var(--cb-warning)/0.08)] p-4">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[rgb(var(--cb-warning)/0.18)] text-[rgb(var(--cb-warning))]">
-          <Flame size={30} />
-        </span>
+      <div className="flex items-center gap-4 rounded-2xl bg-[rgb(var(--background))] p-4">
+        <FlameIcon size={32} className="m-2" />
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wide text-[rgb(var(--secondary-text))]">
+          <p className="text-sm text-[rgb(var(--secondary-text))]">
             {t("battlePass.hub.streakCurrent")}
           </p>
           <p className="text-2xl font-black text-[rgb(var(--text))]">
@@ -635,7 +630,7 @@ function StreakTab({
                 key={milestone.id}
                 className={`relative flex items-center gap-3 rounded-2xl border p-3 ${
                   milestone.status === "CLAIMABLE"
-                    ? "border-[rgb(var(--primary)/0.5)] bg-[rgb(var(--primary)/0.06)]"
+                    ? "border-transparent bg-[rgb(var(--background))]"
                     : "border-[rgb(var(--border))] bg-[rgb(var(--card))]"
                 }`}
               >
@@ -672,12 +667,12 @@ function StreakTab({
                     type="button"
                     onClick={() => onClaim(milestone)}
                     disabled={busy !== null}
-                    className="shrink-0 rounded-xl bg-[rgb(var(--button))] px-3 py-2 text-xs font-black uppercase text-[rgb(var(--button-text))] disabled:opacity-60"
+                    className="shrink-0 rounded-xl bg-[rgb(var(--button))] px-3 py-2 text-sm font-bold text-[rgb(var(--button-text))] disabled:opacity-60"
                   >
                     {busy === milestone.id ? t("battlePass.claiming") : t("battlePass.claim")}
                   </button>
                 ) : milestone.status === "CLAIMED" ? (
-                  <span className="shrink-0 text-[10px] font-black uppercase text-[rgb(var(--success-text))]">
+                  <span className="shrink-0 text-xs font-bold text-[rgb(var(--success-text))]">
                     {t("battlePass.hub.claimedLabel")}
                   </span>
                 ) : (
@@ -699,9 +694,9 @@ function MoreTab({ onNavigate }: { onNavigate: () => void }) {
   const tiles = [
     { href: "/battle-pass", icon: <AppIcon slot="ICON_BATTLE_PASS" size={22} fallback={<Ticket size={22} />} />, label: t("navbar.battlePass") },
     { href: "/missions", icon: <AppIcon slot="ICON_MISSIONS" size={22} fallback={<Target size={22} />} />, label: t("navbar.missions") },
-    { href: "/achievements", icon: <AppIcon slot="ACHIEVEMENT_ICON" size={22} fallback={<Trophy size={22} />} />, label: t("navbar.achievements") },
-    { href: "/badges", icon: <AppIcon slot="ICON_BADGES" size={22} fallback={<Award size={22} />} />, label: t("navbar.badges") },
-    { href: "/rewards", icon: <AppIcon slot="ICON_REWARDS" size={22} fallback={<Gift size={22} />} />, label: t("navbar.rewardCenter") },
+    { href: "/achievements", icon: <AppIcon slot="ACHIEVEMENT_ICON" size={22} fallback={<TrophyIcon size={22} />} />, label: t("navbar.achievements") },
+    { href: "/badges", icon: <AppIcon slot="ICON_BADGES" size={22} fallback={<MedalIcon size={22} />} />, label: t("navbar.badges") },
+    { href: "/rewards", icon: <AppIcon slot="ICON_REWARDS" size={22} fallback={<GiftIcon size={22} />} />, label: t("navbar.rewardCenter") },
     { href: "/referrals", icon: <AppIcon slot="ICON_FRIENDS" size={22} fallback={<Users size={22} />} />, label: t("navbar.referrals") },
   ];
   return (
@@ -713,9 +708,9 @@ function MoreTab({ onNavigate }: { onNavigate: () => void }) {
             key={tile.href}
             href={tile.href}
             onClick={onNavigate}
-            className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-2 text-center text-[11px] font-black uppercase leading-tight text-[rgb(var(--text))] transition hover:-translate-y-0.5 hover:border-[rgb(var(--primary)/0.6)]"
+            className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--background))] p-2 text-center text-xs font-bold leading-tight text-[rgb(var(--text))] transition hover:-translate-y-0.5 hover:border-[rgb(var(--primary)/0.6)]"
           >
-            <span className="text-[rgb(var(--primary))]">{tile.icon}</span>
+            <span className="text-[rgb(var(--secondary-text))]">{tile.icon}</span>
             {tile.label}
           </Link>
         ))}

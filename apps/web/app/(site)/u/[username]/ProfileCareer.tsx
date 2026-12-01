@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Briefcase, Building2, DoorOpen, Globe, Lock, Trophy, Users } from "lucide-react";
+import { Briefcase, Building2, DoorOpen, Globe, Lock, Users } from "lucide-react";
+import { TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../../utils/api";
 import { getGameUrl } from "@/config/env";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
@@ -101,7 +102,7 @@ export function ExperienceSection({ career }: { career: Career | null }) {
                   <h3 className="truncate text-lg font-black">{company.name}</h3>
                   {company.rank && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2 py-0.5 text-xs font-bold text-amber-500">
-                      <Trophy className="h-3 w-3" aria-hidden /> #{company.rank}
+                      <TrophyIcon /> #{company.rank}
                     </span>
                   )}
                 </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Trophy } from "lucide-react";
+import { TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../../../utils/api";
 import { useAuth } from "../../../../../hooks/useAuth";
 import { useTranslation } from "../../../../../src/i18n/useTranslation";
@@ -66,7 +66,7 @@ export default function SeasonDetailPage() {
   return (
     <div className="py-12">
       <div className="mb-8 flex items-center gap-3">
-        <Trophy className="text-[rgb(var(--primary))]" size={28} />
+        <TrophyIcon className="text-[rgb(var(--primary))]" size={28} />
         <div>
           <h1 className="text-4xl font-black">{data.season.name}</h1>
           <p className="text-sm text-[rgb(var(--secondary-text))]">

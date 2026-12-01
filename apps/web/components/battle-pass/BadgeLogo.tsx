@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Crown } from "lucide-react";
+import { CrownIcon } from "@/../components/GameIcons";
 import type { BattlePassBadgeIcon } from "./battle-pass-types";
 
 // Mismo recorrido de cuadros que usa el juego (UserBadges / PlayerHUD) para
@@ -36,7 +36,7 @@ function useFrameAspect(url: string | null, frameCount: number): number {
 export function BadgeLogo({ icon, height }: { icon: BattlePassBadgeIcon; height: number }) {
   const aspect = useFrameAspect(icon.mode === "SPRITE" ? icon.iconUrl : null, icon.frameCount);
 
-  if (!icon.iconUrl) return <Crown size={height * 0.7} color="#a855f7" />;
+  if (!icon.iconUrl) return <CrownIcon size={height * 0.7} />;
 
   if (icon.mode === "SPRITE" && icon.frameCount > 1) {
     return (

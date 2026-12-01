@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Crown, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { CrownIcon } from "@/../components/GameIcons";
 import { useTranslation } from "../../../src/i18n/useTranslation";
 import { api } from "../../../utils/api";
 import { useAuth } from "../../../hooks/useAuth";
@@ -61,7 +62,7 @@ export default function PremiumPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] px-4 text-[rgb(var(--text))]">
       <main className="max-w-xl rounded-3xl bg-[rgb(var(--card))] ring-1 ring-[rgb(var(--border)/0.7)] p-8 text-center">
-        <Crown className="mx-auto text-[rgb(var(--primary))]" size={40} />
+        <CrownIcon className="mx-auto text-[rgb(var(--primary))]" size={40} />
         <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight [font-family:var(--font-home-display),system-ui,sans-serif]">
           {t("site.premiumTitle")}
         </h1>

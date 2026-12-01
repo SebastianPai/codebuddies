@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, Trophy } from "lucide-react";
+import { Calendar } from "lucide-react";
+import { TrophyIcon } from "@/../components/GameIcons";
 import { api } from "../../../../utils/api";
 import { useTranslation } from "../../../../src/i18n/useTranslation";
 import { EmptyState, ErrorState, Skeleton } from "../../../../src/shared/ui";
@@ -32,7 +33,7 @@ export default function PastSeasonsPage() {
   return (
     <div className="py-12">
       <div className="mb-8 flex items-center gap-3">
-        <Trophy className="text-[rgb(var(--primary))]" size={28} />
+        <TrophyIcon className="text-[rgb(var(--primary))]" size={28} />
         <h1 className="text-4xl font-black">{t("site.pastSeasonsLink")}</h1>
       </div>
 

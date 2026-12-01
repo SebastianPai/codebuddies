@@ -4,7 +4,8 @@ import { EarnXpWays } from "@/features/codestudio";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/shared/hooks/use-auth";
-import { Filter, Gift, Ticket, Zap } from "lucide-react";
+import { Filter, Ticket, Zap } from "lucide-react";
+import { GiftIcon } from "@/../components/GameIcons";
 import { toast } from "react-toastify";
 import { api } from "../../../utils/api";
 import {
@@ -139,7 +140,7 @@ export default function RewardsPage() {
           <div className="flex flex-wrap gap-x-10 gap-y-4">
             <Metric icon={<CurrencyIcon currency="coins" size={16} />} label={t("site.coinsLabel")} value={data?.summary.coins ?? 0} />
             <Metric icon={<AppIcon slot="ICON_XP" size={16} fallback={<Zap size={16} />} />} label="XP" value={data?.summary.xp ?? 0} />
-            <Metric icon={<Gift size={16} />} label={t("gamification.objectsCount")} value={data?.summary.objects ?? 0} />
+            <Metric icon={<GiftIcon size={16} />} label={t("gamification.objectsCount")} value={data?.summary.objects ?? 0} />
           </div>
         </div>
 

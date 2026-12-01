@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Gamepad2, Gift, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Gamepad2, Zap } from "lucide-react";
+import { GiftIcon } from "@/../components/GameIcons";
 import { useTranslation } from "@/i18n/useTranslation";
 import { CurrencyIcon } from "@/shared/ui/currency-icon";
 import { codeStudioLink, useCodeStudioSummary } from "./use-codestudio-summary";
@@ -64,7 +65,7 @@ export function CodeStudioMissions() {
       </ul>
 
       <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-[rgb(var(--secondary-text))]">
-        <Gift size={15} className="text-[rgb(var(--primary))]" />
+        <GiftIcon size={15} className="text-[rgb(var(--primary))]" />
         {bonus.done ? t("site.codestudioPromo.bonusDone") : t("site.codestudioPromo.bonus", { xp: bonus.xp, coins: bonus.coins })}
         <span className="opacity-70">· {t("site.codestudioPromo.resets", { hours, minutes })}</span>
       </p>

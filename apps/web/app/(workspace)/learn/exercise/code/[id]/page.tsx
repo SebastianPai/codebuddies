@@ -6,17 +6,8 @@ import Link from "next/link";
 import Editor from "@monaco-editor/react";
 import { useTheme } from "next-themes";
 
-import {
-  BookOpen,
-  RotateCcw,
-  Cpu,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle,
-  Eye,
-  Sparkles,
-  Lightbulb,
-} from "lucide-react";
+import { RotateCcw, Cpu, ChevronLeft, ChevronRight, CheckCircle, Eye, Sparkles, Lightbulb } from "lucide-react";
+import { LessonsIcon } from "@/../components/GameIcons";
 
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { api } from "../../../../../../utils/api";
@@ -965,7 +956,7 @@ try {
     <div className={`${panelClass} h-full overflow-y-auto`}>
       <div className={`px-6 py-5 border-b border-[rgb(var(--border))] ${isMobile ? "hidden" : ""}`}>
         <div className="flex items-center gap-3">
-          <BookOpen className="text-yellow-400" size={20} />
+          <LessonsIcon className="text-yellow-400" size={20} />
 
           <h2 className="text-[rgb(var(--text))] font-semibold text-lg">{t("site.codeExerciseInstructionsTitle")}</h2>
         </div>
