@@ -111,6 +111,25 @@
     "approvedBody": "Deine Zahlung wurde bestätigt und du hast jetzt Pro. Wir haben dir eine E-Mail mit den Details geschickt.",
     "yearlyPerMonth": "Das sind {amount} pro Monat",
     "yearlyCompare": "Monatlich bezahlt:",
-    "yearlySavings": "Du sparst {amount}"
+    "yearlySavings": "Du sparst {amount}",
+    "description": "Die Kurse sind kostenlos. Pro gibt dir Zertifikate und Extras für dein Zimmer und deinen Avatar.",
+    "soon": "Pro kann noch nicht gekauft werden. Die Kurse bleiben kostenlos.",
+    "features": [
+      "Überprüfbare Zertifikate inklusive",
+      "Der Premium-Saisonpass",
+      "Premium-Farben für deinen Avatar und deine Objekte",
+      "Premium-Hintergründe und -Beleuchtung für dein Zimmer",
+      "Namenseffekte inklusive",
+      "Premium-Abzeichen und bis zu 3 sichtbare Abzeichen"
+    ],
+    "billingTitle": "Abrechnung",
+    "billingActive": "Du hast Pro bis zum {date}. Es verlängert sich nicht automatisch: Es stehen keine Abbuchungen an.",
+    "billingNone": "Du hast derzeit kein Pro.",
+    "billingCta": "Preise ansehen",
+    "billingError": "Deine Daten konnten nicht geladen werden. Versuch es noch einmal.",
+    "certNotSold": "Zertifikate werden derzeit nicht einzeln verkauft. Sie sind in Pro enthalten.",
+    "certCta": "Pro ansehen",
+    "descriptionLimits": "Alle Lektionen kannst du kostenlos lesen, und die Übungen der ersten sind ebenfalls kostenlos (70 % in leichten Kursen, 50 % in den übrigen). Pro öffnet die restlichen Übungen und gibt dir Zertifikate und Extras.",
+    "allLessons": "Die Übungen aller Lektionen"
   }
 }

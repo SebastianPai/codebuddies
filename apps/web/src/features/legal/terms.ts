@@ -29,14 +29,14 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "pagos",
-        title: "3. Planes, pagos y renovación",
+        title: "3. Planes y pagos",
         paragraphs: [
-          "Los pagos los procesa Paddle.com, que actúa como revendedor autorizado (Merchant of Record): Paddle es quien te vende y factura, cobra los impuestos aplicables y gestiona el cobro. Al pagar también aceptas las condiciones de compra de Paddle.",
+          "Quien te vende es CodeBuddies, un proyecto de una persona natural en Colombia. Los pagos los procesa Wompi, una pasarela de pagos colombiana, en su propia página y en pesos colombianos (COP). Al pagar también aceptas las condiciones de Wompi.",
         ],
         list: [
-          "CodeBuddies Premium se ofrece como suscripción mensual o anual que se renueva automáticamente al final de cada período, al precio vigente, hasta que la canceles.",
-          "Puedes cancelar cuando quieras desde Facturación o desde el enlace del recibo de Paddle. Mantienes el acceso Premium hasta el final del período ya pagado.",
-          "Si cambiamos el precio de tu suscripción te avisaremos con al menos 30 días de anticipación; el nuevo precio se aplica desde la siguiente renovación y puedes cancelar antes.",
+          "CodeBuddies Pro (también llamado Premium) es un pago único por 1 mes o 1 año. No se renueva solo ni guardamos tu tarjeta para cobrarte después. Si pagas de nuevo antes de que termine, el tiempo nuevo se suma al final.",
+          "Como no hay renovación, no hay nada que cancelar: cuando termina el tiempo pagado, Pro se desactiva.",
+          "Si cambia el precio, el nuevo valor solo aplica a compras futuras; nunca al tiempo que ya pagaste.",
           "Los certificados individuales se pagan una sola vez por curso.",
           "Los reembolsos se rigen por la Política de reembolsos.",
         ],
@@ -130,7 +130,7 @@ export const TERMS: LegalDocSet = {
         title: "11 bis. Tus derechos como consumidor",
         paragraphs: [
           "Si estás en Colombia, te protege el Estatuto del Consumidor (Ley 1480 de 2011): tienes derecho de retracto dentro de los 5 días hábiles siguientes a la compra (art. 47), salvo en bienes o servicios que por su naturaleza ya se consumieron o entregaron, y a la reversión del pago en los casos del art. 51 (fraude, operación no solicitada, producto no recibido o defectuoso), que puedes pedir dentro de los 5 días hábiles siguientes a conocer el hecho. Nuestra Política de reembolsos es más amplia: 14 días.",
-          "Si estás en la Unión Europea, el checkout de Paddle te pide consentimiento expreso para empezar a disfrutar el contenido digital de inmediato y te informa sobre tu derecho de desistimiento de 14 días.",
+          "Si estás en la Unión Europea, la ley te da un derecho de desistimiento de 14 días en compras a distancia, como se explica en la Política de reembolsos.",
         ],
       },
       {
@@ -178,14 +178,14 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "payments",
-        title: "3. Plans, payments and renewal",
+        title: "3. Plans and payments",
         paragraphs: [
-          "Payments are processed by Paddle.com, acting as our authorized reseller (Merchant of Record): Paddle sells to you and invoices you, collects applicable taxes and handles billing. When you pay you also accept Paddle's buyer terms.",
+          "The seller is CodeBuddies, a project run by an individual in Colombia. Payments are processed by Wompi, a Colombian payment gateway, on its own page and in Colombian pesos (COP). When you pay you also accept Wompi's terms.",
         ],
         list: [
-          "CodeBuddies Premium is offered as a monthly or yearly subscription that renews automatically at the end of each period, at the current price, until you cancel.",
-          "You can cancel at any time from Billing or via the link in your Paddle receipt. You keep Premium access until the end of the period already paid.",
-          "If we change your subscription price we will notify you at least 30 days in advance; the new price applies from the next renewal and you may cancel before then.",
+          "CodeBuddies Pro (also called Premium) is a one-time payment for 1 month or 1 year. It does not renew automatically and we do not store your card to charge you later. If you pay again before it ends, the new time is added at the end.",
+          "Since nothing renews, there is nothing to cancel: when the paid time ends, Pro turns off.",
+          "If the price changes, the new price only applies to future purchases, never to time you already paid for.",
           "Individual certificates are a one-time payment per course.",
           "Refunds are governed by the Refund policy.",
         ],
@@ -279,7 +279,7 @@ export const TERMS: LegalDocSet = {
         title: "11a. Your consumer rights",
         paragraphs: [
           "If you are in Colombia, the Consumer Statute (Law 1480 of 2011) gives you a right of withdrawal within 5 business days of purchase (art. 47), except for goods or services already consumed or delivered by their nature, and a payment reversal in the cases of art. 51 (fraud, unsolicited transaction, product not received or defective), which you may request within 5 business days of learning of the event. Our Refund policy is broader: 14 days.",
-          "If you are in the European Union, Paddle's checkout asks for your express consent to start using digital content immediately and informs you about your 14-day right of withdrawal.",
+          "If you are in the European Union, the law gives you a 14-day right of withdrawal for distance purchases, as explained in the Refund policy.",
         ],
       },
       {
@@ -327,14 +327,14 @@ export const TERMS: LegalDocSet = {
       },
       {
         id: "zahlungen",
-        title: "3. Tarife, Zahlungen und Verlängerung",
+        title: "3. Tarife und Zahlungen",
         paragraphs: [
-          "Zahlungen wickelt Paddle.com als autorisierter Wiederverkäufer (Merchant of Record) ab: Paddle verkauft dir die Leistung, stellt die Rechnung aus, führt die anfallenden Steuern ab und übernimmt den Zahlungseinzug. Mit der Zahlung akzeptierst du auch die Käuferbedingungen von Paddle.",
+          "Verkäufer ist CodeBuddies, das Projekt einer Privatperson in Kolumbien. Zahlungen wickelt Wompi, ein kolumbianischer Zahlungsdienst, auf seiner eigenen Seite und in kolumbianischen Pesos (COP) ab. Mit der Zahlung akzeptierst du auch die Bedingungen von Wompi.",
         ],
         list: [
-          "CodeBuddies Premium ist ein monatliches oder jährliches Abo, das sich am Ende jedes Zeitraums zum jeweils gültigen Preis automatisch verlängert, bis du kündigst.",
-          "Du kannst jederzeit über „Abrechnung“ oder den Link in deinem Paddle-Beleg kündigen. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
-          "Preisänderungen deines Abos kündigen wir mindestens 30 Tage vorher an; der neue Preis gilt ab der nächsten Verlängerung und du kannst vorher kündigen.",
+          "CodeBuddies Pro (auch Premium genannt) ist eine Einmalzahlung für 1 Monat oder 1 Jahr. Es verlängert sich nicht automatisch und wir speichern deine Karte nicht für spätere Abbuchungen. Zahlst du vor dem Ende erneut, wird die neue Zeit hinten angehängt.",
+          "Da sich nichts verlängert, musst du nichts kündigen: Nach Ablauf der bezahlten Zeit endet Pro.",
+          "Preisänderungen gelten nur für künftige Käufe, nie für bereits bezahlte Zeit.",
           "Einzelzertifikate sind eine einmalige Zahlung pro Kurs.",
           "Rückerstattungen richten sich nach der Rückerstattungsrichtlinie.",
         ],
@@ -427,7 +427,7 @@ export const TERMS: LegalDocSet = {
         id: "verbraucher",
         title: "11a. Deine Verbraucherrechte",
         paragraphs: [
-          "In der Europäischen Union holt der Paddle-Checkout deine ausdrückliche Zustimmung ein, digitale Inhalte sofort zu nutzen, und informiert dich über dein 14-tägiges Widerrufsrecht.",
+          "In der Europäischen Union hast du bei Fernabsatzkäufen ein gesetzliches 14-tägiges Widerrufsrecht, siehe Rückerstattungsrichtlinie.",
           "In Kolumbien gilt das Verbraucherstatut (Gesetz 1480 von 2011) mit Widerrufsrecht innerhalb von 5 Werktagen (Art. 47) und Zahlungsrückabwicklung in den Fällen des Art. 51. Unsere Rückerstattungsrichtlinie geht darüber hinaus: 14 Tage.",
         ],
       },

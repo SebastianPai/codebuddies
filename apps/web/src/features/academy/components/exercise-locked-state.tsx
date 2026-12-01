@@ -27,8 +27,9 @@ export function ExerciseLockedState({
   let Icon = Lock;
 
   if (lockedReason === "premium") {
-    body = t("site.exerciseLockedMessage");
-    href = "/premium";
+    title = t("site.academyLesson.lockedTitle");
+    body = t("site.academyLesson.lockedBody");
+    href = "/pricing";
     cta = t("site.premiumTitle");
   } else if (lockedStep?.kind === "theory" && courseId) {
     title = t("site.academyLesson.lockedTheoryTitle");

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { useTranslation } from "../../../src/i18n/useTranslation";
 import { getGameUrl } from "@/config/env";
+import { PAYMENTS_WITH_WOMPI } from "@/config/payments";
 
 import { CurrencyIcon } from "@/shared/ui/currency-icon";
 
@@ -16,7 +17,8 @@ function usePurchaseReturn() {
   const router = useRouter();
   const [ok, setOk] = useState<boolean | null>(null);
   useEffect(() => {
-    const fromCheckout = new URLSearchParams(window.location.search).get("compra") === "ok";
+    const fromCheckout =
+      !PAYMENTS_WITH_WOMPI && new URLSearchParams(window.location.search).get("compra") === "ok";
     if (!fromCheckout) router.replace("/pricing");
     // Se lee una sola vez, al llegar: no es un valor que cambie después.
     // eslint-disable-next-line react-hooks/set-state-in-effect

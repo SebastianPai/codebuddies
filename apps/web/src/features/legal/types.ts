@@ -18,4 +18,4 @@ export interface LegalDoc {
 export type LegalDocSet = Record<LegalLang, LegalDoc>;
 
 // Fecha de entrada en vigor de la versión actual de los documentos.
-export const LEGAL_UPDATED_AT = "2026-09-26";
+export const LEGAL_UPDATED_AT = "2026-11-30";

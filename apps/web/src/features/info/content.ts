@@ -34,7 +34,7 @@ export const ABOUT: InfoDocSet = {
       {
         title: "Qué es gratis y qué es de pago",
         paragraphs: [
-          "Hay cursos completos gratuitos y, en los demás, las primeras lecciones también son gratis. CodeBuddies Pro da acceso a todos los cursos y certificados, y los certificados también se pueden comprar por separado. Los precios están en la página de precios y las condiciones en los Términos y la Política de reembolsos.",
+          "Todas las lecciones se leen gratis y la práctica de las primeras lecciones de cada curso también. CodeBuddies Pro incluye la práctica de todas las lecciones, los certificados y extras del juego. Qué parte de cada curso es gratis y los precios están en la página de precios y las condiciones en los Términos y la Política de reembolsos.",
         ],
       },
       {
@@ -82,7 +82,7 @@ export const ABOUT: InfoDocSet = {
       {
         title: "What is free and what is paid",
         paragraphs: [
-          "Some courses are completely free, and in the rest the first lessons are free too. CodeBuddies Pro gives access to every course and certificate, and certificates can also be bought one by one. Prices are on the pricing page and the conditions in the Terms and the Refund policy.",
+          "Every lesson is free to read, and practice in the first lessons of each course is free too. CodeBuddies Pro includes practice in every lesson, certificates and game extras. Which part of each course is free and the prices are on the pricing page and the conditions in the Terms and the Refund policy.",
         ],
       },
       {
@@ -130,7 +130,7 @@ export const ABOUT: InfoDocSet = {
       {
         title: "Was kostenlos ist und was kostet",
         paragraphs: [
-          "Einige Kurse sind komplett kostenlos, bei den übrigen sind die ersten Lektionen ebenfalls gratis. CodeBuddies Pro öffnet alle Kurse und Zertifikate; Zertifikate kann man auch einzeln kaufen. Die Preise stehen auf der Preisseite, die Bedingungen in den AGB und der Rückerstattungsrichtlinie.",
+          "Alle Lektionen kann man kostenlos lesen, und die Übungen der ersten Lektionen jedes Kurses sind ebenfalls kostenlos. CodeBuddies Pro enthält die Übungen aller Lektionen, Zertifikate und Spiel-Extras. Welcher Teil jedes Kurses kostenlos ist und die Preise stehen auf der Preisseite, die Bedingungen in den AGB und der Rückerstattungsrichtlinie.",
         ],
       },
       {

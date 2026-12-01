@@ -1,7 +1,7 @@
 import type { LegalDocSet } from "./types";
 
 // Lo que realmente guarda la web (ver utils/auth.ts, i18n, consent, hub de
-// recompensas, lecciones y quiz) más lo que ponen Google y Paddle.
+// recompensas, lecciones y quiz) más lo que pone Google.
 const NECESSARY_ROWS = {
   es: [
     ["token, userId, user", "CodeBuddies (almacenamiento local)", "Mantener tu sesión iniciada", "Hasta que cierras sesión"],
@@ -9,7 +9,6 @@ const NECESSARY_ROWS = {
     ["cb-consent", "CodeBuddies (almacenamiento local)", "Guardar tu elección de cookies", "Hasta que la cambies"],
     ["cb:lesson-read:*, cb:quiz:saved, cb:rewards-hub:*", "CodeBuddies (almacenamiento local)", "Recordar lecciones leídas, ejercicios guardados y avisos ya vistos", "Persistente"],
     ["codebuddies:presence-session-id", "CodeBuddies (almacenamiento de sesión)", "Mostrar tu estado en línea a tus amigos", "Hasta cerrar la pestaña"],
-    ["Cookies de Paddle", "Paddle", "Procesar el pago de forma segura (solo al abrir el checkout)", "Según Paddle"],
   ],
   en: [
     ["token, userId, user", "CodeBuddies (local storage)", "Keep you signed in", "Until you log out"],
@@ -17,7 +16,6 @@ const NECESSARY_ROWS = {
     ["cb-consent", "CodeBuddies (local storage)", "Store your cookie choice", "Until you change it"],
     ["cb:lesson-read:*, cb:quiz:saved, cb:rewards-hub:*", "CodeBuddies (local storage)", "Remember read lessons, saved exercises and notices already seen", "Persistent"],
     ["codebuddies:presence-session-id", "CodeBuddies (session storage)", "Show your online status to friends", "Until the tab is closed"],
-    ["Paddle cookies", "Paddle", "Process payment securely (only when the checkout opens)", "As set by Paddle"],
   ],
   de: [
     ["token, userId, user", "CodeBuddies (lokaler Speicher)", "Angemeldet bleiben", "Bis zur Abmeldung"],
@@ -25,7 +23,6 @@ const NECESSARY_ROWS = {
     ["cb-consent", "CodeBuddies (lokaler Speicher)", "Deine Cookie-Auswahl speichern", "Bis du sie änderst"],
     ["cb:lesson-read:*, cb:quiz:saved, cb:rewards-hub:*", "CodeBuddies (lokaler Speicher)", "Gelesene Lektionen, gespeicherte Übungen und gesehene Hinweise merken", "Dauerhaft"],
     ["codebuddies:presence-session-id", "CodeBuddies (Sitzungsspeicher)", "Deinen Online-Status für Freunde anzeigen", "Bis der Tab geschlossen wird"],
-    ["Paddle-Cookies", "Paddle", "Sichere Zahlungsabwicklung (nur beim Öffnen des Checkouts)", "Laut Paddle"],
   ],
 };
 

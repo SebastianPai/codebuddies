@@ -15,6 +15,7 @@ type PlanKey = "pro_monthly" | "pro_yearly";
 
 interface WompiPlans {
   enabled: boolean;
+  lessonLimits?: boolean;
   currency: string;
   plans: { key: PlanKey; amountCop: number; months: number }[];
 }
@@ -63,7 +64,10 @@ export function WompiPricingClient() {
     monthly && yearly
       ? Math.round((1 - yearly.amountCop / (monthly.amountCop * 12)) * 100)
       : 0;
-  const features = (t.pricing?.pro?.features ?? []) as string[];
+  const features = [
+    ...(plans?.lessonLimits ? [t("pricing.wompi.allLessons")] : []),
+    ...((t.pricing?.wompi?.features ?? []) as string[]),
+  ];
   const paymentsSoon = plans !== null && !plans.enabled;
 
   async function handleCheckout() {
@@ -83,7 +87,7 @@ export function WompiPricingClient() {
       const e = err as ApiException | undefined;
       setError(
         e?.status === 503
-          ? t("pricing.paymentsSoon")
+          ? t("pricing.wompi.soon")
           : e?.status && e.status >= 400 && e.status < 500 && e.status !== 401 && e.message
             ? e.message
             : t("pricing.checkoutError"),
@@ -101,7 +105,7 @@ export function WompiPricingClient() {
 
       {paymentsSoon && (
         <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-[rgb(var(--primary))]/40 bg-[rgb(var(--primary))]/10 p-3 text-center text-sm font-semibold text-[rgb(var(--primary))]">
-          {t("pricing.paymentsSoon")}
+          {t("pricing.wompi.soon")}
         </p>
       )}
       {error && (
@@ -118,7 +122,7 @@ export function WompiPricingClient() {
       <section className="mx-auto mt-12 max-w-md">
         <div className="rounded-2xl border-2 border-[rgb(var(--primary))] bg-[rgb(var(--card))] p-8 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
           <h2 className="text-2xl font-black text-[rgb(var(--text))]">{t("pricing.pro.name")}</h2>
-          <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">{t("pricing.pro.description")}</p>
+          <p className="mt-2 text-sm text-[rgb(var(--secondary-text))]">{plans?.lessonLimits ? t("pricing.wompi.descriptionLimits") : t("pricing.wompi.description")}</p>
 
           <div className="mt-6 flex items-center gap-1 rounded-full bg-[rgba(var(--background),0.6)] p-1">
             {(["pro_monthly", "pro_yearly"] as const).map((key) => (

@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { PAYMENTS_WITH_WOMPI } from "@/config/payments";
 import { PricingPageClient } from "../../../src/features/pricing/components/PricingPageClient";
 import { WompiPricingClient } from "../../../src/features/pricing/components/WompiPricingClient";
 
@@ -7,7 +8,7 @@ const FAKE_COUNTRY_CODES = new Set(["OTHERS", "UNKNOWN", "XX", "ZZ", "T1"]);
 export default async function PricingPage() {
   // Con Wompi (Colombia) solo se vende Pro prepago en pesos; Paddle queda
   // para cuando se apruebe la cuenta.
-  if (process.env.NEXT_PUBLIC_PAYMENTS_PROVIDER === "wompi") {
+  if (PAYMENTS_WITH_WOMPI) {
     return <WompiPricingClient />;
   }
 

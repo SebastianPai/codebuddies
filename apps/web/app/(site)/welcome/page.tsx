@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "../../../src/i18n/useTranslation";
 import { api } from "../../../src/shared/api";
+import { PAYMENTS_WITH_WOMPI } from "@/config/payments";
 
 type ReturnState = "checking" | "approved" | "pending" | "declined";
 
@@ -21,7 +22,7 @@ function usePurchaseReturn(): ReturnState | null {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const compra = params.get("compra");
-    if (compra === "ok") {
+    if (compra === "ok" && !PAYMENTS_WITH_WOMPI) {
       // Se lee una sola vez, al llegar: no es un valor que cambie después.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setState("approved");
