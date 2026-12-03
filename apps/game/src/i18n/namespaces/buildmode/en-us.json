@@ -133,5 +133,17 @@
   "spawnPointHint": "Spawn point: players appear here. Move it wherever you like.",
   "notYourRoomTitle": "This isn't your room",
   "notYourRoomMessage": "You can only build in your own rooms or where the owner gave you permission to edit.",
-  "moveSpawnPoint": "Move spawn point"
+  "moveSpawnPoint": "Move spawn point",
+  "groupCopy": "Copy area",
+  "groupPaste": "Paste copy",
+  "groupSelectHint": "Drag over the floor to pick the area you want to copy",
+  "groupPasteLabel": "Pasting {count} pieces",
+  "groupPasteHint": "Click to paste. You can paste several times.",
+  "groupBlocked": "Doesn't fit here: it hits something or leaves the floor",
+  "groupPasting": "Pasting…",
+  "groupPasted": "Done. Click to paste another copy.",
+  "groupError": "Could not paste. Try again.",
+  "groupEmpty": "You have not copied anything yet. Use \"Copy area\" first.",
+  "groupNothingSelected": "There are no pieces in that area. Try again.",
+  "groupTooMany": "That area has too many pieces (400 max)."
 }

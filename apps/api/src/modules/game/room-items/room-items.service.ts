@@ -56,6 +56,22 @@ function isDesignable(item: {
 // Punto de aparición: categoría "spawn". Cada sala tiene uno; el diseño
 // predeterminado (tag spawn:default, lo elige el admin) no se compra ni se
 // guarda en inventario. Otros diseños sí: se compran y reemplazan al actual.
+/** Una pieza de un grupo copiado, relativa a la esquina del grupo. */
+export type PastePiece = {
+  itemId: string;
+  dx: number;
+  dy: number;
+  elevation: number;
+  rotation: number;
+  color?: number | null;
+  /** Id de la pieza dentro del grupo (para reconstruir lo apilado). */
+  ref: string;
+  parentRef?: string | null;
+};
+
+/** Tope de piezas por pegado (una casa grande ronda las 150-250). */
+export const MAX_PASTE_PIECES = 400;
+
 export const SPAWN_CATEGORY = 'spawn';
 export const SPAWN_DEFAULT_TAG = 'spawn:default';
 const isSpawnItem = (item: any) => item?.category === SPAWN_CATEGORY;
@@ -998,6 +1014,240 @@ export class RoomItemsService {
     throw new ForbiddenException(
       hasPremium ? 'Ese color no existe en la paleta.' : 'Ese color es Premium.',
     );
+  }
+
+  // ====================== PEGAR UN GRUPO (copiar y pegar) ======================
+  /**
+   * Coloca de una vez un grupo copiado (una casa entera). Todo o nada, en una
+   * sola transacción: si una pieza choca, falta en el inventario o cae fuera
+   * del suelo, no se coloca ninguna.
+   *
+   * Las piezas traen su posición RELATIVA (dx, dy) y su altura tal como
+   * estaban en la sala de origen, que ya eran válidas; acá se revisa contra
+   * lo que hay en la sala de destino: casilla de suelo y sin nada a la misma
+   * altura (el punto de aparición incluido). Los pisos (kind FLOOR) solo
+   * chocan con otro piso en la misma casilla.
+   */
+  async pasteItems(
+    userId: string,
+    roomId: string,
+    originX: number,
+    originY: number,
+    rawPieces: PastePiece[],
+  ) {
+    const permissions = await this.getEffectivePermissions(userId, roomId);
+    if (!permissions.canPlaceObjects) {
+      throw new ForbiddenException('No puedes modificar esta sala');
+    }
+
+    if (!Array.isArray(rawPieces) || rawPieces.length === 0) {
+      throw new BadRequestException('No hay nada para pegar');
+    }
+    if (rawPieces.length > MAX_PASTE_PIECES) {
+      throw new BadRequestException(
+        `Se pueden pegar hasta ${MAX_PASTE_PIECES} piezas de una vez`,
+      );
+    }
+
+    const int = (value: unknown) => Math.trunc(Number(value));
+    const pieces = rawPieces.map((piece, index) => ({
+      index,
+      itemId: String(piece?.itemId ?? ''),
+      x: int(originX) + int(piece?.dx),
+      y: int(originY) + int(piece?.dy),
+      elevation: int(piece?.elevation) || 0,
+      rotation: (((int(piece?.rotation) || 0) % 4) + 4) % 4,
+      color: piece?.color === null || piece?.color === undefined ? null : int(piece.color),
+      ref: String(piece?.ref ?? index),
+      parentRef: piece?.parentRef ? String(piece.parentRef) : null,
+    }));
+
+    for (const piece of pieces) {
+      if (
+        !piece.itemId ||
+        !Number.isFinite(piece.x) ||
+        !Number.isFinite(piece.y) ||
+        piece.elevation < 0 ||
+        piece.elevation > ROOM_MAX_ELEVATION
+      ) {
+        throw new BadRequestException('Hay una pieza con datos inválidos');
+      }
+    }
+
+    for (const color of new Set(pieces.map((piece) => piece.color))) {
+      await this.assertColorAllowed(userId, color);
+    }
+
+    const grid = await this.getRoomGridSize(roomId);
+    const floor = await this.getGroundFloorMask(roomId);
+    const design = await this.isDesignRoom(roomId);
+    const itemIds = [...new Set(pieces.map((piece) => piece.itemId))];
+
+    return this.prisma.$transaction(async (tx) => {
+      await this.lockRoomForWrite(tx, roomId);
+
+      const items = await tx.item.findMany({
+        where: { id: { in: itemIds } },
+        include: { worldData: true },
+      });
+      const itemById = new Map(items.map((item) => [item.id, item]));
+
+      for (const piece of pieces) {
+        const item = itemById.get(piece.itemId);
+        if (!item?.worldData) {
+          throw new BadRequestException('Hay una pieza que no se puede colocar en salas');
+        }
+        if (
+          isSpawnItem(item) ||
+          item.worldData.placementType === PlacementType.WALL ||
+          item.worldData.kind === 'WALL'
+        ) {
+          throw new BadRequestException('El grupo trae piezas que no se pegan (pared o punto de aparición)');
+        }
+        if (piece.color !== null && !item.colorable) piece.color = null;
+      }
+
+      // Inventario: cuántas de cada una hacen falta y cuántas hay.
+      const needed = new Map<string, number>();
+      for (const piece of pieces) {
+        needed.set(piece.itemId, (needed.get(piece.itemId) ?? 0) + 1);
+      }
+      const owned = await tx.userItem.findMany({
+        where: { userId, itemId: { in: itemIds } },
+      });
+      const ownedById = new Map(owned.map((entry) => [entry.itemId, entry.amount]));
+      let missing = 0;
+      for (const [itemId, count] of needed) {
+        const have = ownedById.get(itemId) ?? 0;
+        if (design) {
+          const item = itemById.get(itemId)!;
+          if (have <= 0 && !isDesignable(item)) missing += count;
+        } else if (have < count) {
+          missing += count - have;
+        }
+      }
+      if (missing > 0) {
+        throw new BadRequestException(
+          design
+            ? missing === 1
+              ? 'Hay 1 pieza que no se puede usar en la sala de diseño'
+              : `Hay ${missing} piezas que no se pueden usar en la sala de diseño`
+            : missing === 1
+              ? 'Te falta 1 pieza en el inventario para pegar todo el grupo'
+              : `Te faltan ${missing} piezas en el inventario para pegar todo el grupo`,
+        );
+      }
+
+      // Lo que ya hay en la sala, por casilla y con su tramo de altura.
+      const existing = await tx.roomItem.findMany({
+        where: { roomId, wallSide: null },
+        include: { item: { include: { worldData: true } } },
+      });
+      const levels = new Map<string, Array<{ elevation: number; height: number }>>();
+      const floors = new Set<string>();
+      for (const roomItem of existing) {
+        const data = roomItem.item.worldData;
+        const footprint = this.getFootprint(data, roomItem.rotation, roomItem.state);
+        const tiles = this.toWorldTiles(roomItem.x, roomItem.y, footprint);
+        if (roomItem.state && (roomItem.state as any).surface) continue;
+        if (data?.kind === 'FLOOR') {
+          tiles.forEach((tile) => floors.add(`${tile.x},${tile.y}`));
+          continue;
+        }
+        if (data?.kind === 'WALL') continue;
+        const entry = { elevation: roomItem.elevation, height: itemLevelHeight(data) };
+        for (const tile of tiles) {
+          const key = `${tile.x},${tile.y}`;
+          const list = levels.get(key);
+          if (list) list.push(entry);
+          else levels.set(key, [entry]);
+        }
+      }
+
+      for (const piece of pieces) {
+        const data = itemById.get(piece.itemId)!.worldData!;
+        const footprint = this.getFootprint(data, piece.rotation);
+        const tiles = this.toWorldTiles(piece.x, piece.y, footprint);
+        const height = itemLevelHeight(data);
+        for (const tile of tiles) {
+          const key = `${tile.x},${tile.y}`;
+          if (
+            tile.x < 0 ||
+            tile.y < 0 ||
+            tile.x >= grid.width ||
+            tile.y >= grid.height ||
+            (floor && !floor.has(key))
+          ) {
+            throw new BadRequestException('Una parte del grupo queda fuera del suelo');
+          }
+          if (data.kind === 'FLOOR') {
+            if (floors.has(key)) {
+              throw new BadRequestException('Ya hay piso donde va el piso del grupo');
+            }
+            continue;
+          }
+          const clash = (levels.get(key) ?? []).some((other) =>
+            levelsOverlap(other.elevation, other.height, piece.elevation, height),
+          );
+          if (clash) {
+            throw new BadRequestException('El grupo choca con lo que ya hay en la sala');
+          }
+        }
+        // Solo se compara con lo que YA había en la sala: las piezas del
+        // grupo comparten casilla entre sí igual que en la sala de origen
+        // (dos macetas sobre un bloque), donde ya eran válidas.
+      }
+
+      // Crear de abajo hacia arriba, así cada pieza apilada encuentra a su base.
+      const createdByRef = new Map<string, string>();
+      const created: any[] = [];
+      for (const piece of [...pieces].sort((a, b) => a.elevation - b.elevation)) {
+        const parentRoomItemId = piece.parentRef
+          ? createdByRef.get(piece.parentRef)
+          : undefined;
+        const roomItem = await tx.roomItem.create({
+          data: {
+            roomId,
+            userId,
+            itemId: piece.itemId,
+            x: piece.x,
+            y: piece.y,
+            rotation: piece.rotation,
+            elevation: piece.elevation,
+            zIndex: piece.elevation,
+            parentRoomItemId,
+            color: piece.color,
+          },
+          include: { item: { include: { worldData: true } } },
+        });
+        createdByRef.set(piece.ref, roomItem.id);
+        created.push(roomItem);
+      }
+
+      if (!design) {
+        for (const [itemId, count] of needed) {
+          const have = ownedById.get(itemId) ?? 0;
+          if (have <= count) {
+            await tx.userItem.delete({ where: { userId_itemId: { userId, itemId } } });
+          } else {
+            await tx.userItem.update({
+              where: { userId_itemId: { userId, itemId } },
+              data: { amount: { decrement: count } },
+            });
+          }
+          await tx.marketplacePurchase.updateMany({
+            where: { buyerId: userId, itemId },
+            data: {
+              useCount: { increment: count },
+              usedAt: new Date(),
+              placedAt: new Date(),
+            },
+          });
+        }
+      }
+
+      return created;
+    }, { timeout: 30000 });
   }
 
   // ====================== COLOREAR UN OBJETO ======================

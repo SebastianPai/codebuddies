@@ -133,5 +133,17 @@
   "spawnPointHint": "Punto de aparición: aquí aparecen los jugadores. Muévelo a donde quieras.",
   "notYourRoomTitle": "Esta sala no es tuya",
   "notYourRoomMessage": "Solo puedes construir en tus salas o donde el dueño te dio permiso para editar.",
-  "moveSpawnPoint": "Mover punto de aparición"
+  "moveSpawnPoint": "Mover punto de aparición",
+  "groupCopy": "Copiar zona",
+  "groupPaste": "Pegar lo copiado",
+  "groupSelectHint": "Arrastra sobre el piso para elegir la zona que quieres copiar",
+  "groupPasteLabel": "Pegando {count} piezas",
+  "groupPasteHint": "Haz clic para pegar. Puedes pegar varias veces.",
+  "groupBlocked": "No cabe aquí: choca con algo o se sale del piso",
+  "groupPasting": "Pegando…",
+  "groupPasted": "Listo. Haz clic para pegar otra copia.",
+  "groupError": "No se pudo pegar. Inténtalo de nuevo.",
+  "groupEmpty": "Todavía no copiaste nada. Usa \"Copiar zona\" primero.",
+  "groupNothingSelected": "No hay piezas dentro de esa zona. Prueba otra vez.",
+  "groupTooMany": "Esa zona tiene demasiadas piezas (máximo 400)."
 }

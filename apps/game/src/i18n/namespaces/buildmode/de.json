@@ -133,5 +133,17 @@
   "spawnPointHint": "Startpunkt: hier erscheinen die Spieler. Verschieb ihn, wohin du willst.",
   "notYourRoomTitle": "Das ist nicht dein Raum",
   "notYourRoomMessage": "Du kannst nur in deinen Räumen bauen oder wo der Besitzer dir Bearbeitungsrechte gegeben hat.",
-  "moveSpawnPoint": "Startpunkt verschieben"
+  "moveSpawnPoint": "Startpunkt verschieben",
+  "groupCopy": "Bereich kopieren",
+  "groupPaste": "Kopie einfügen",
+  "groupSelectHint": "Zieh über den Boden, um den Bereich zum Kopieren zu wählen",
+  "groupPasteLabel": "{count} Teile werden eingefügt",
+  "groupPasteHint": "Klick zum Einfügen. Du kannst mehrmals einfügen.",
+  "groupBlocked": "Passt hier nicht: stößt an etwas oder liegt außerhalb des Bodens",
+  "groupPasting": "Wird eingefügt…",
+  "groupPasted": "Fertig. Klick für eine weitere Kopie.",
+  "groupError": "Einfügen fehlgeschlagen. Versuch es noch einmal.",
+  "groupEmpty": "Du hast noch nichts kopiert. Nutze zuerst „Bereich kopieren“.",
+  "groupNothingSelected": "In diesem Bereich sind keine Teile. Versuch es noch einmal.",
+  "groupTooMany": "Dieser Bereich hat zu viele Teile (max. 400)."
 }

@@ -13,6 +13,7 @@ import {
   PlaceItemDto,
   RemoveItemDto,
   RotateItemDto,
+  PasteItemsDto,
 } from '../dto/room-items.dto';
 
 /**
@@ -86,6 +87,40 @@ export class RoomItemsHandler {
       this.logger.error(`Error al colocar item en sala`, err);
       socket.emit('room:item:error', {
         message: err.message || 'No se pudo colocar el item',
+      });
+    }
+  }
+
+  // ====================== PEGAR UN GRUPO ======================
+  async pasteItems(
+    server: Server,
+    socket: Socket,
+    userId: string,
+    data: PasteItemsDto,
+  ) {
+    try {
+      const created = await this.roomItemsService.pasteItems(
+        userId,
+        data.roomId,
+        data.x,
+        data.y,
+        data.pieces,
+      );
+
+      // Mismo evento que colocar uno: todos los clientes ya saben dibujarlo.
+      for (const roomItem of created) {
+        server.to(data.roomId).emit('room:item:placed', roomItem);
+      }
+      socket.emit('room:items:pasted', { count: created.length });
+      socket.emit('inventory:refresh');
+
+      this.logger.log(
+        `Grupo de ${created.length} piezas pegado en sala ${data.roomId} por ${userId}`,
+      );
+    } catch (err: any) {
+      this.logger.error(`Error al pegar un grupo`, err);
+      socket.emit('room:items:paste:error', {
+        message: err.message || 'No se pudo pegar el grupo',
       });
     }
   }

@@ -48,6 +48,7 @@ const SOCKET_EVENTS = new Set([
   'room:role:delete',
   'room:role:assign',
   'room:item:place',
+  'room:items:paste',
   'room:item:move',
   'room:item:rotate',
   'room:item:remove',

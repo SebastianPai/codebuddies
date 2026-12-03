@@ -7,6 +7,7 @@ import PlayerHUD from "../hud/PlayerHUD";
 import { AvatarSlot } from "../types/avatar";
 
 import BuildSystem from "../systems/BuildSystem";
+import GroupClipboard from "../systems/GroupClipboard";
 import RoomCompanions from "../systems/RoomCompanions";
 import { isSpawnItem } from "../utils/spawnPoint";
 import { WALK_HEAD_CLEARANCE } from "@codebuddies/world-objects";
@@ -189,6 +190,9 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     height: number;
   } | null = null;
   private movingRoomItem: any = null;
+
+  // Copiar y pegar un grupo (una casa entera), ver GroupClipboard.
+  groupClipboard?: GroupClipboard;
   private buildCommandStack = new BuildCommandStack();
   // Item + rotación copiados con "Copiar" en FurnitureContextMenu — Ctrl+V
   // arranca una colocación nueva con este item, igual que elegirlo desde
@@ -567,6 +571,10 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
       this.updateHoverHighlight(pointer),
     );
     this.input.on("pointermove", (pointer: Phaser.Input.Pointer) => {
+      if (this.groupClipboard?.isActive()) {
+        this.groupClipboard.handlePointerMove(pointer);
+        return;
+      }
       if (!pointer.isDown) return;
       if (this.paintSelectedSurfaceTexture(pointer)) return;
       this.paintSelectedFloorTile(pointer);
@@ -576,7 +584,13 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     );
     this.input.on("pointerup", () => {
       this.lastPaintedTileKey = null;
+      this.groupClipboard?.handlePointerUp();
     });
+
+    // Copiar y pegar un grupo, desde el panel de construir.
+    window.addEventListener("build:group:copy", () => this.groupClipboard?.startSelect());
+    window.addEventListener("build:group:paste", () => this.groupClipboard?.startPaste());
+    window.addEventListener("build:group:cancel", () => this.groupClipboard?.cancel());
 
     this.input.keyboard?.on("keydown-R", () => {
       this.buildSystem.rotate();
@@ -587,6 +601,10 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     // ESC: cancela pintura, un mueble que se está moviendo, o termina la
     // colocación continua de un mueble del inventario.
     this.input.keyboard?.on("keydown-ESC", () => {
+      if (this.groupClipboard?.isActive()) {
+        this.groupClipboard.cancel();
+        return;
+      }
       if (this.selectedSurfaceTexture || this.selectedFloorTileIndex !== null) {
         window.dispatchEvent(new CustomEvent("build:surface:cancel"));
       }
@@ -1181,6 +1199,7 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     }
 
     this.roomItems?.setSpawnVisible(active);
+    if (!active) this.groupClipboard?.cancel();
   }
 
   private createWorld(user: any, socket: any, players: Player[], items: any[]) {
@@ -1356,6 +1375,8 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     this.placementValidator.configure(this.isoGrid, this.roomItems);
 
     this.buildSystem = new BuildSystem(this);
+    this.groupClipboard?.destroy();
+    this.groupClipboard = new GroupClipboard(this);
 
     // Puente para FurnitureContextMenu (React): registra el "deshacer" de
     // un giro justo antes de emitirlo, mismo patrón que window.phaserSocket.
@@ -1654,6 +1675,7 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
 
   private handleClickToMove(pointer: Phaser.Input.Pointer) {
     if (!this.isoGrid) return;
+    if (this.groupClipboard?.handlePointerDown(pointer)) return;
     // this.movingRoomItem primero: al mover un mueble ya colocado,
     // buildSystem.getCurrentItem() también queda con valor (mismo ghost que
     // colocar uno nuevo), así que el guard de abajo bloqueaba por completo

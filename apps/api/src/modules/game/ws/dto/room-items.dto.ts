@@ -1,4 +1,8 @@
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
+  ValidateNested,
   IsBoolean,
   IsEnum,
   IsInt,
@@ -10,6 +14,7 @@ import {
 } from 'class-validator';
 import { InteractionType, WallSide } from '@prisma/client';
 import { ROOM_MAX_ELEVATION } from '@codebuddies/world-objects';
+import { Type } from 'class-transformer';
 
 export class PlaceItemDto {
   @IsString()
@@ -164,4 +169,55 @@ export class OpenDesignDto {
   @IsOptional()
   @IsBoolean()
   reset?: boolean;
+}
+
+// Copiar y pegar un grupo (una casa entera): ver RoomItemsService.pasteItems.
+export class PastePieceDto {
+  @IsString()
+  itemId!: string;
+
+  @IsInt()
+  dx!: number;
+
+  @IsInt()
+  dy!: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(ROOM_MAX_ELEVATION)
+  elevation!: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(3)
+  rotation!: number;
+
+  @IsOptional()
+  @IsInt()
+  color?: number | null;
+
+  @IsString()
+  ref!: string;
+
+  @IsOptional()
+  @IsString()
+  parentRef?: string | null;
+}
+
+export class PasteItemsDto {
+  @IsString()
+  roomId!: string;
+
+  @IsInt()
+  x!: number;
+
+  @IsInt()
+  y!: number;
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(400)
+  @ValidateNested({ each: true })
+  @Type(() => PastePieceDto)
+  pieces!: PastePieceDto[];
 }

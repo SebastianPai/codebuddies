@@ -18,6 +18,8 @@ import {
   Undo2,
   X,
   MapPin,
+  Copy,
+  ClipboardPaste,
 } from "lucide-react";
 import { BUILD_COMMAND_STACK_CHANGED_EVENT } from "../../systems/BuildCommandStack";
 import {
@@ -246,6 +248,25 @@ export default function BuildModePanel({
   const [activePlacementItem, setActivePlacementItem] = useState<any | null>(null);
   const [placementRemaining, setPlacementRemaining] = useState(0);
   const [rowMode, setRowMode] = useState(false);
+  // Copiar y pegar un grupo (GroupClipboard en la escena avisa su estado).
+  const [groupState, setGroupState] = useState<{
+    mode: "idle" | "select" | "paste";
+    count: number;
+    valid: boolean;
+    pending: boolean;
+    message: string | null;
+  }>({ mode: "idle", count: 0, valid: false, pending: false, message: null });
+  useEffect(() => {
+    const onState = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (detail) setGroupState(detail);
+    };
+    window.addEventListener("build:group:state", onState);
+    return () => {
+      window.removeEventListener("build:group:state", onState);
+      window.dispatchEvent(new CustomEvent("build:group:cancel"));
+    };
+  }, []);
   // Compra desde el catálogo: la ficha abierta y el id que se coloca apenas
   // llega al inventario.
   const [buyEntry, setBuyEntry] = useState<Entry | null>(null);
@@ -630,6 +651,24 @@ export default function BuildModePanel({
                 type="button"
                 onClick={() => {
                   setShowMore(false);
+                  window.dispatchEvent(new CustomEvent("build:group:copy"));
+                }}
+              >
+                <Copy size={15} /> {t("buildmode.groupCopy")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMore(false);
+                  window.dispatchEvent(new CustomEvent("build:group:paste"));
+                }}
+              >
+                <ClipboardPaste size={15} /> {t("buildmode.groupPaste")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMore(false);
                   window.dispatchEvent(new CustomEvent("build:spawn:move"));
                 }}
               >
@@ -645,6 +684,50 @@ export default function BuildModePanel({
           )}
         </div>
       </div>
+
+      {/* ============ Copiar y pegar un grupo ============ */}
+      {(groupState.mode !== "idle" || groupState.message === "noClipboard") && (
+        <div className={`${styles.glass} ${styles.status}`} role="status">
+          <span className={styles.statusText}>
+            {groupState.mode === "select" && <b>{t("buildmode.groupSelectHint")}</b>}
+            {groupState.mode === "paste" && (
+              <>
+                <b>{t("buildmode.groupPasteLabel", { count: groupState.count })}</b>
+                <span className={styles.statusSub}>
+                  {groupState.pending
+                    ? t("buildmode.groupPasting")
+                    : groupState.message === "pasted"
+                      ? t("buildmode.groupPasted")
+                      : groupState.message && !["blocked", "emptySelection", "tooMany", "noClipboard"].includes(groupState.message)
+                        ? groupState.message === "error"
+                          ? t("buildmode.groupError")
+                          : groupState.message
+                        : groupState.valid
+                          ? t("buildmode.groupPasteHint")
+                          : t("buildmode.groupBlocked")}
+                </span>
+              </>
+            )}
+            {groupState.mode === "idle" && <b>{t("buildmode.groupEmpty")}</b>}
+            {groupState.mode === "select" && groupState.message === "emptySelection" && (
+              <span className={styles.statusSub}>{t("buildmode.groupNothingSelected")}</span>
+            )}
+            {groupState.mode === "select" && groupState.message === "tooMany" && (
+              <span className={styles.statusSub}>{t("buildmode.groupTooMany")}</span>
+            )}
+          </span>
+          <button
+            type="button"
+            className={styles.statusButton}
+            onClick={() => {
+              window.dispatchEvent(new CustomEvent("build:group:cancel"));
+              setGroupState((state) => ({ ...state, mode: "idle", message: null }));
+            }}
+          >
+            {groupState.mode === "idle" ? t("common.understood") : t("buildmode.finishButton")} <kbd>ESC</kbd>
+          </button>
+        </div>
+      )}
 
       {/* ============ Aviso de lo que se está haciendo (con botones para tablet) ============ */}
       {activePlacementItem && (

@@ -75,6 +75,7 @@ import {
   RotateItemDto,
   ColorItemDto,
   OpenDesignDto,
+  PasteItemsDto,
 } from './ws/dto/room-items.dto';
 
 import { PetService } from './pets/pet.service';
@@ -551,6 +552,19 @@ export class GameGateway
     @ConnectedSocket() socket: Socket,
   ) {
     this.roomItemsHandler.placeItem(
+      this.server,
+      socket,
+      socket.data.user?.userId,
+      data,
+    );
+  }
+
+  @SubscribeMessage('room:items:paste')
+  handlePasteRoomItems(
+    @MessageBody() data: PasteItemsDto,
+    @ConnectedSocket() socket: Socket,
+  ) {
+    this.roomItemsHandler.pasteItems(
       this.server,
       socket,
       socket.data.user?.userId,

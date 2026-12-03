@@ -305,6 +305,10 @@ export default class RoomItemsManager {
           if ((this.scene as any).buildSystem?.getCurrentItem?.()) {
             return;
           }
+          // Copiando o pegando un grupo: el clic es para la herramienta.
+          if ((this.scene as any).groupClipboard?.isActive?.()) {
+            return;
+          }
 
           // Sin esto, el pointerdown global de la escena (this.input.on
           // "pointerdown" -> handleClickToMove) también se dispara y el
