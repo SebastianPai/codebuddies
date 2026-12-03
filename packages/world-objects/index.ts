@@ -193,3 +193,13 @@ export {
   JS_CHECK_LOCK,
   JS_CHECK_HELPERS,
 } from './webcheck';
+
+// Alturas de la sala: tope de apilado, altura libre para caminar, puertas.
+export {
+  ROOM_MAX_ELEVATION,
+  WALK_HEAD_CLEARANCE,
+  MAX_ITEMS_PER_TILE_LEVEL,
+  isOpenStateKey,
+  itemLevelHeight,
+  levelsOverlap,
+} from './room-height';

@@ -17,6 +17,7 @@ import {
   Boxes,
   Undo2,
   X,
+  MapPin,
 } from "lucide-react";
 import { BUILD_COMMAND_STACK_CHANGED_EVENT } from "../../systems/BuildCommandStack";
 import {
@@ -625,6 +626,15 @@ export default function BuildModePanel({
                   </button>
                 </>
               )}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMore(false);
+                  window.dispatchEvent(new CustomEvent("build:spawn:move"));
+                }}
+              >
+                <MapPin size={15} /> {t("buildmode.moveSpawnPoint")}
+              </button>
               <button type="button" onClick={() => { setShowMore(false); onOpenMarketplace(); }}>
                 <Store size={15} /> {t("buildmode.tabMarketplace")}
               </button>

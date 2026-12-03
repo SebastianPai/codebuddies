@@ -137,15 +137,22 @@ export default class BuildSystem {
     const tile = sideAttach ?? grid.pointerToTile(this.scene.cameras.main, pointer);
     if (!tile) return;
 
-    const roomItems = (this.scene as any).roomItems;
-    const highest = sideAttach ? null : roomItems?.getHighestItemAt(tile.x, tile.y);
-
-    let elevation = sideAttach?.elevation ?? 0;
-
-    if (highest) {
-      const stackHeight = highest.item?.worldData?.stackHeight ?? 1;
-      elevation = highest.elevation + stackHeight;
-    }
+    // La altura del fantasma sale de la MISMA regla que decide si se puede
+    // colocar (PlacementValidator.resolvePlacement), que es la del servidor.
+    // Antes se ponía encima de lo más alto de la casilla, fuera lo que fuera:
+    // bajo un techo el fantasma salía arriba del techo.
+    const scene = this.scene as any;
+    const moving = scene.movingRoomItem;
+    const elevation = sideAttach
+      ? sideAttach.elevation
+      : (scene.placementValidator?.resolvePlacement(
+          tile.x,
+          tile.y,
+          this.selectedItem,
+          this.rotation,
+          moving?.roomItemId,
+          moving?.elevation ?? 0,
+        )?.elevation ?? 0);
 
     // Mismo ancla que usará el mueble real al colocarse: el del footprint
     // completo, no el del tile bajo el cursor. Sin esto el ghost y el

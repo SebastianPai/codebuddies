@@ -18,7 +18,34 @@ import { loadTextureOnce } from "../utils/phaserAssetCache";
 import { isSpawnItem } from "../utils/spawnPoint";
 import WorldObjectAnimator from "./WorldObjectAnimator";
 import { emitRoomItemInteraction } from "../network/roomItemInteractions";
-import type { RemoteStateUpdate } from "@codebuddies/world-objects";
+import {
+  WALK_HEAD_CLEARANCE,
+  isOpenStateKey,
+  itemLevelHeight,
+  type RemoteStateUpdate,
+} from "@codebuddies/world-objects";
+
+/** Una pieza dentro de una casilla, con su tramo de altura. */
+export type TileLevelEntry = {
+  id: string;
+  elevation: number;
+  height: number;
+  collides: boolean;
+  singleTile: boolean;
+  /** ¿Tiene superficie para apilar encima (bloque, mesa)? */
+  surface: boolean;
+  /** ¿Es el punto de aparición? (no comparte casilla) */
+  spawn: boolean;
+};
+
+type Occupancy = {
+  blocking: Set<string>;
+  occupied: Set<string>;
+  /** "x,y" -> piezas en esa casilla (para apilar, flotar y compartir). */
+  levels: Map<string, TileLevelEntry[]>;
+  /** "x,y,h" de los bloques en el aire a los que se puede pegar otro al costado. */
+  sideBlocks: Set<string>;
+};
 
 /**
  * Payload de un room item tal como lo entrega el servidor (evento
@@ -103,6 +130,14 @@ export default class RoomItemsManager {
     this.animator = new WorldObjectAnimator(scene.textures as any, (url) =>
       loadTextureOnce(scene, url),
     );
+    // Una puerta que termina de abrirse o cerrarse cambia la colisión. Solo
+    // se recalcula si el objeto bloquea el paso; el resto no cuesta nada.
+    this.animator.setStateListener((id) => {
+      const worldData = this.items.get(id)?.item?.worldData;
+      if (worldData?.isCollidable === true && !worldData?.walkable) {
+        this.invalidateOccupancy();
+      }
+    });
   }
 
   /**
@@ -578,6 +613,14 @@ export default class RoomItemsManager {
   }
 
   /** Casilla del punto de aparición, si la sala tiene uno. */
+  /** El punto de aparición colocado (para moverlo desde el panel). */
+  getSpawnObject(): WorldObject | null {
+    for (const worldObject of this.items.values()) {
+      if (isSpawnItem(worldObject.item)) return worldObject;
+    }
+    return null;
+  }
+
   getSpawnTile(): { x: number; y: number } | null {
     for (const worldObject of this.items.values()) {
       if (isSpawnItem(worldObject.item)) return { x: worldObject.tileX, y: worldObject.tileY };
@@ -609,7 +652,7 @@ export default class RoomItemsManager {
   // mouse sobre un tile nuevo (updateHoverHighlight → isWalkable) y cada
   // frame en build mode (updateBuildPreviewTint → canPlace). El resultado
   // solo cambia cuando algo se coloca/mueve/rota/elimina, así que se cachea.
-  private occupancyCache: { blocking: Set<string>; occupied: Set<string> } | null = null;
+  private occupancyCache: Occupancy | null = null;
 
   /**
    * Aviso de que la ocupación cambió. Lo usa la navegación para mantener su
@@ -680,9 +723,11 @@ export default class RoomItemsManager {
     this.ghosted = next;
   }
 
-  private computeOccupancyEntries(excludeId?: string) {
+  private computeOccupancyEntries(excludeId?: string): Occupancy {
     const blocking = new Set<string>();
     const occupied = new Set<string>();
+    const levels = new Map<string, TileLevelEntry[]>();
+    const sideBlocks = new Set<string>();
 
     this.items.forEach((worldObject, id) => {
       if (id === excludeId) return;
@@ -694,24 +739,48 @@ export default class RoomItemsManager {
         worldData?.kind === "FLOOR" ||
         worldData?.kind === "WALL";
 
-      if (isWallObject) return;
+      if (isWallObject || worldObject.state?.surface) return;
 
+      const elevation = worldObject.elevation || 0;
+      const collides = worldData?.isCollidable === true && !worldData?.walkable;
+      // Bloquea el paso solo si está a la altura del personaje (un techo o un
+      // balcón dejan pasar por debajo) y no es una puerta abierta.
       const blocksMovement =
-        worldData?.isCollidable === true && !worldData?.walkable;
+        collides &&
+        elevation < WALK_HEAD_CLEARANCE &&
+        !isOpenStateKey(this.animator.stateKeyOf(id));
 
-      for (const tile of this.occupiedTilesOf(
+      const tiles = this.occupiedTilesOf(
         worldObject.tileX,
         worldObject.tileY,
         worldData,
         worldObject.rotation,
-      )) {
+      );
+      const entry: TileLevelEntry = {
+        id,
+        elevation,
+        height: itemLevelHeight(worldData),
+        collides,
+        singleTile: tiles.length === 1,
+        surface: worldData?.allowsStacking === true,
+        spawn: isSpawnItem(worldObject.item),
+      };
+
+      if (elevation > 0 && (worldData?.canBeStacked || worldData?.allowsStacking)) {
+        sideBlocks.add(`${worldObject.tileX},${worldObject.tileY},${elevation}`);
+      }
+
+      for (const tile of tiles) {
         const key = `${tile.x},${tile.y}`;
         occupied.add(key);
         if (blocksMovement) blocking.add(key);
+        const list = levels.get(key);
+        if (list) list.push(entry);
+        else levels.set(key, [entry]);
       }
     });
 
-    return { blocking, occupied };
+    return { blocking, occupied, levels, sideBlocks };
   }
 
   private computeOccupancy() {
@@ -722,8 +791,13 @@ export default class RoomItemsManager {
   // Variante sin caché para el ghost de "mover un mueble ya colocado": el
   // mueble que se está moviendo no puede contarse como ocupando SUS PROPIAS
   // tiles, si no canPlace() siempre lo vería bloqueado por sí mismo.
-  getOccupancyExcluding(excludeId: string): { blocking: Set<string>; occupied: Set<string> } {
+  getOccupancyExcluding(excludeId: string): Occupancy {
     return this.computeOccupancyEntries(excludeId);
+  }
+
+  /** Ocupación completa (cacheada): casillas, tramos de altura y bloques en el aire. */
+  getOccupancy(): Occupancy {
+    return this.occupancyCache ?? this.computeOccupancy();
   }
 
   // Tiles intransitables para el pathfinding (solo items colisionables).

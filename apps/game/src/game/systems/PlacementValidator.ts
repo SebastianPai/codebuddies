@@ -6,15 +6,70 @@ import {
 } from "./IsoFootprint";
 import type IsoGrid from "../iso/IsoGrid";
 import { depthFromTile } from "../iso/IsoDepth";
+import {
+  MAX_ITEMS_PER_TILE_LEVEL,
+  ROOM_MAX_ELEVATION,
+  itemLevelHeight,
+  levelsOverlap,
+} from "@codebuddies/world-objects";
+import type { TileLevelEntry } from "./RoomItemsManager";
+import { isSpawnItem } from "../utils/spawnPoint";
 
-// Si el item no define maxStackHeight, antes se trataba como "sin límite" y
-// una pila podía crecer hasta invadir el rango de profundidad de la fila de
-// tile siguiente (cada nivel de elevación suma 100 al depth, una fila entera
-// son 1000). Este tope por defecto deja margen de sobra (500 de 1000).
-const DEFAULT_MAX_STACK_HEIGHT = 5;
+// Tope de altura compartido con la API (ver room-height.ts). Cada nivel suma
+// 50 al depth y una fila entera son 1000: 16 niveles = 800, sin invadir la
+// fila siguiente.
+const DEFAULT_MAX_STACK_HEIGHT = ROOM_MAX_ELEVATION;
+
+/** Piezas de la lista que se cruzan con el tramo [base, base+alto). */
+function atLevel(
+  list: TileLevelEntry[] | undefined,
+  base: number,
+  height: number,
+  ignoreId?: string,
+): TileLevelEntry[] {
+  if (!list) return [];
+  return list.filter(
+    (entry) =>
+      entry.id !== ignoreId &&
+      levelsOverlap(entry.elevation, entry.height, base, height),
+  );
+}
+
+/**
+ * Misma regla que RoomItemsService.canShareTile: hasta
+ * MAX_ITEMS_PER_TILE_LEVEL piezas de 1x1 por casilla y nivel, y como mucho
+ * una que bloquee el paso (baranda + maceta sí, dos sillas no).
+ */
+function canShareTile(
+  sameLevel: TileLevelEntry[],
+  newCollides: boolean,
+  newIsSpawn = false,
+  newIsSurface = false,
+): boolean {
+  if (sameLevel.length === 0) return true;
+  // El punto de aparición no comparte casilla (ver RoomItemsService).
+  if (newIsSpawn || sameLevel.some((entry) => entry.spawn)) return false;
+  // Bloques, losas y mesas ocupan la casilla entera.
+  if (newIsSurface || sameLevel.some((entry) => entry.surface)) return false;
+  if (sameLevel.length + 1 > MAX_ITEMS_PER_TILE_LEVEL) return false;
+  let collidable = newCollides ? 1 : 0;
+  for (const entry of sameLevel) {
+    if (!entry.singleTile) return false;
+    if (entry.collides) collidable++;
+  }
+  return collidable <= 1;
+}
 
 // Casilla vecina de un bloque donde pegar otro bloque "en el aire", a la
 // misma altura que el vecino (como poner un cubo en la cara lateral de otro).
+export interface PlacementResult {
+  ok: boolean;
+  /** Altura a la que quedaría. */
+  elevation: number;
+  /** ¿Va apilada sobre otra pieza? */
+  stacked: boolean;
+}
+
 export interface SideAttachTarget {
   x: number;
   y: number;
@@ -47,58 +102,107 @@ export default class PlacementValidator {
     item: any,
     rotation = 0,
     excludeRoomItemId?: string,
+    movingElevation = 0,
   ): boolean {
-    if (!this.grid || !this.roomItems) return false;
-    if (!item) return false;
-    if (!this.grid.contains(x, y)) return false;
+    return this.resolvePlacement(x, y, item, rotation, excludeRoomItemId, movingElevation).ok;
+  }
+
+  /**
+   * Dónde quedaría `item` en la casilla (x,y): si cabe, a qué altura y si va
+   * apilado. Es la ÚNICA regla del cliente — la usan el color del fantasma,
+   * su altura en pantalla y canPlace — y repite la de
+   * RoomItemsService.placeItem/moveItem:
+   *
+   *   1. Si en el suelo no hay nada a la altura de la pieza (lo de arriba,
+   *      como un techo, no estorba), va al suelo.
+   *   2. Si en el suelo hay algo con superficie (bloque, mesa), se apila
+   *      sobre lo más alto con superficie.
+   *   3. Si no, comparte la casilla (canShareTile).
+   *
+   * Al MOVER, la pieza conserva su altura y solo se mira que no choque.
+   */
+  resolvePlacement(
+    x: number,
+    y: number,
+    item: any,
+    rotation = 0,
+    excludeRoomItemId?: string,
+    movingElevation = 0,
+  ): PlacementResult {
+    const no: PlacementResult = { ok: false, elevation: 0, stacked: false };
+    if (!this.grid || !this.roomItems) return no;
+    if (!item) return no;
+    if (!this.grid.contains(x, y)) return no;
 
     const worldData = item.worldData;
     const placementType = worldData?.placementType ?? "FLOOR";
 
-    if (placementType === "WALL") return true;
+    if (placementType === "WALL") return { ok: true, elevation: 0, stacked: false };
 
     const footprint = getDirectionalFootprint(worldData, rotation);
-    const { blocking: blockingTiles, occupied: occupiedTiles } = excludeRoomItemId
+    const occupancy = excludeRoomItemId
       ? this.roomItems.getOccupancyExcluding(excludeRoomItemId)
-      : // getOccupiedTiles() cuenta CUALQUIER item ya colocado, colisionable o
-        // no — antes solo se miraba blockingTiles (solo items colisionables),
-        // así que un item no colisionable (alfombra, cuadro) nunca marcaba su
-        // tile como ocupado y se podía apilar sin límite en el mismo lugar.
-        { blocking: this.roomItems.getBlockingTiles(), occupied: this.roomItems.getOccupiedTiles() };
-    let blocked = false;
+      : this.roomItems.getOccupancy();
 
+    // Lo que hay en TODAS las casillas de la huella, sin repetir.
+    const seen = new Set<string>();
+    const present: TileLevelEntry[] = [];
     for (const tile of toWorldTiles(x, y, footprint)) {
-      const tx = tile.x;
-      const ty = tile.y;
-
       // Misma autoridad de suelo que la navegación: un mueble no se puede
       // colocar sobre una casilla que no es suelo (antes bastaba con que
       // hubiera CUALQUIER tile pintado, piezas de pared incluidas).
-      if (!this.grid.isFloorTile(tx, ty)) return false;
-
-      if (blockingTiles.has(`${tx},${ty}`) || occupiedTiles.has(`${tx},${ty}`)) {
-        blocked = true;
+      if (!this.grid.isFloorTile(tile.x, tile.y)) return no;
+      for (const entry of occupancy.levels.get(`${tile.x},${tile.y}`) ?? []) {
+        if (seen.has(entry.id)) continue;
+        seen.add(entry.id);
+        present.push(entry);
       }
     }
 
-    if (!blocked) return true;
+    const newHeight = itemLevelHeight(worldData);
+    const size = getFootprintSize(footprint);
+    const singleTile = size.width === 1 && size.height === 1;
+    const newCollides = worldData?.isCollidable === true && !worldData?.walkable;
+    const newIsSpawn = isSpawnItem(item);
+    const newIsSurface = worldData?.allowsStacking === true;
 
-    const stackTarget = this.roomItems.getStackTarget(x, y);
-    if (
-      !stackTarget ||
-      !worldData?.canBeStacked ||
-      getFootprintSize(footprint).width !== 1 ||
-      getFootprintSize(footprint).height !== 1
-    ) {
-      return false;
+    if (excludeRoomItemId) {
+      const sameLevel = atLevel(present, movingElevation, newHeight);
+      const ok =
+        sameLevel.length === 0 ||
+        (singleTile && canShareTile(sameLevel, newCollides, newIsSpawn, newIsSurface));
+      return { ok, elevation: movingElevation, stacked: false };
     }
 
-    const targetData = stackTarget.item?.worldData;
-    const nextElevation =
-      stackTarget.elevation + (targetData?.stackHeight ?? 1);
-    const maxStackHeight = targetData?.maxStackHeight || DEFAULT_MAX_STACK_HEIGHT;
+    const onGround = atLevel(present, 0, newHeight);
+    if (onGround.length === 0) return { ok: true, elevation: 0, stacked: false };
 
-    return nextElevation <= maxStackHeight;
+    if (onGround.some((entry) => entry.surface)) {
+      const stackTarget = this.roomItems.getStackTarget(x, y);
+      if (!stackTarget || !worldData?.canBeStacked || !singleTile) return no;
+      const targetData = stackTarget.item?.worldData;
+      const nextElevation =
+        stackTarget.elevation + (targetData?.stackHeight ?? 1);
+      const maxStackHeight = Math.min(
+        targetData?.maxStackHeight || DEFAULT_MAX_STACK_HEIGHT,
+        DEFAULT_MAX_STACK_HEIGHT,
+      );
+      if (nextElevation > maxStackHeight) return no;
+      const ok = canShareTile(
+        atLevel(present, nextElevation, newHeight, stackTarget.roomItemId),
+        newCollides,
+        newIsSpawn,
+        newIsSurface,
+      );
+      return { ok, elevation: nextElevation, stacked: true };
+    }
+
+    if (!singleTile) return no;
+    return {
+      ok: canShareTile(onGround, newCollides, newIsSpawn, newIsSurface),
+      elevation: 0,
+      stacked: false,
+    };
   }
 
   /**
@@ -129,19 +233,13 @@ export default class PlacementValidator {
     const size = getFootprintSize(getDirectionalFootprint(worldData, rotation));
     if (size.width !== 1 || size.height !== 1) return null;
 
-    // "x,y,h" de cada bloque colocado que no sea superficie, de pared ni
-    // esté en el suelo.
-    const blocks = new Set<string>();
-    for (const placed of this.roomItems.getAll()) {
-      const data = placed.item?.worldData;
-      if (!placed.elevation || placed.wallSide || placed.state?.surface) continue;
-      if (!data?.canBeStacked && !data?.allowsStacking) continue;
-      blocks.add(`${placed.tileX},${placed.tileY},${placed.elevation}`);
-    }
-    if (blocks.size === 0) return null;
+    // Todo sale de la ocupación cacheada: este método corre con cada
+    // movimiento del mouse en modo construir y antes recorría todos los
+    // objetos de la sala cada vez.
+    const { sideBlocks, levels } = this.roomItems.getOccupancy();
+    if (sideBlocks.size === 0) return null;
 
-    const occupied = this.roomItems.getOccupiedTiles();
-    const blocking = this.roomItems.getBlockingTiles();
+    const newHeight = itemLevelHeight(worldData);
     let best: SideAttachTarget | null = null;
     let bestDepth = -Infinity;
 
@@ -153,11 +251,14 @@ export default class PlacementValidator {
       if (!tile || !this.grid.contains(tile.x, tile.y)) continue;
       if (!this.grid.isFloorTile(tile.x, tile.y)) continue;
 
-      const key = `${tile.x},${tile.y}`;
-      if (occupied.has(key) || blocking.has(key)) continue;
+      // La casilla puede tener cosas debajo o encima (un techo sobre una
+      // silla), pero nada en el tramo de altura de la pieza nueva.
+      if (atLevel(levels.get(`${tile.x},${tile.y}`), h, newHeight).length > 0) {
+        continue;
+      }
 
       const touchesBlock = SIDE_NEIGHBORS.some(([dx, dy]) =>
-        blocks.has(`${tile.x + dx},${tile.y + dy},${h}`),
+        sideBlocks.has(`${tile.x + dx},${tile.y + dy},${h}`),
       );
       if (!touchesBlock) continue;
 

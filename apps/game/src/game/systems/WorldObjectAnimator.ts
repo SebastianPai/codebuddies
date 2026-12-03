@@ -119,6 +119,8 @@ type Entry = {
   loading: Set<string>;
   /** Último frame aplicado, para no llamar a setFrame de balde. */
   lastFrameKey: string;
+  /** Último estado lógico avisado (OPEN, CLOSED...), para avisar solo cambios. */
+  lastStateKey: string;
 };
 
 export default class WorldObjectAnimator {
@@ -165,12 +167,37 @@ export default class WorldObjectAnimator {
       loaded: new Map(),
       loading: new Set(),
       lastFrameKey: "",
+      lastStateKey: "",
     };
+    entry.lastStateKey = entry.runtime.stateKey;
 
     this.entries.set(object.roomItemId, entry);
     this.render(entry, now);
     this.prefetchDestination(entry);
     return true;
+  }
+
+  /**
+   * Aviso de que un objeto cambió de estado lógico (una puerta que termina de
+   * abrirse). Lo usa RoomItemsManager para recalcular la colisión SOLO
+   * cuando hace falta: no se mira nada por frame.
+   */
+  private stateListener?: (roomItemId: string, stateKey: string) => void;
+
+  setStateListener(listener: ((roomItemId: string, stateKey: string) => void) | undefined) {
+    this.stateListener = listener;
+  }
+
+  /** Estado lógico actual de un objeto animado, o null si no tiene behavior. */
+  stateKeyOf(roomItemId: string): string | null {
+    return this.entries.get(roomItemId)?.runtime.stateKey ?? null;
+  }
+
+  private noteStateChange(entry: Entry): void {
+    const key = entry.runtime.stateKey;
+    if (key === entry.lastStateKey) return;
+    entry.lastStateKey = key;
+    this.stateListener?.(entry.object.roomItemId, key);
   }
 
   /** ¿Este objeto lo lleva el animator? */
@@ -208,6 +235,7 @@ export default class WorldObjectAnimator {
 
     entry.runtime = applyRemoteState(entry.behavior, entry.runtime, update, now);
     this.render(entry, now);
+    this.noteStateChange(entry);
     this.prefetchDestination(entry);
   }
 
@@ -221,6 +249,7 @@ export default class WorldObjectAnimator {
 
     entry.runtime = createRuntimeFromPersisted(entry.behavior, rawState, now);
     this.render(entry, now);
+    this.noteStateChange(entry);
   }
 
   /**
@@ -243,6 +272,7 @@ export default class WorldObjectAnimator {
       // onComplete). Devuelve el MISMO runtime si no hubo cambio.
       entry.runtime = tick(entry.behavior, entry.runtime, now);
       this.render(entry, now);
+      this.noteStateChange(entry);
     }
   }
 

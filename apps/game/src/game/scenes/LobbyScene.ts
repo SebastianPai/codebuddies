@@ -9,6 +9,7 @@ import { AvatarSlot } from "../types/avatar";
 import BuildSystem from "../systems/BuildSystem";
 import RoomCompanions from "../systems/RoomCompanions";
 import { isSpawnItem } from "../utils/spawnPoint";
+import { WALK_HEAD_CLEARANCE } from "@codebuddies/world-objects";
 import PetSystem from "../systems/PetSystem";
 import ButlerSystem from "../systems/ButlerSystem";
 import BuildCommandStack from "../systems/BuildCommandStack";
@@ -45,6 +46,28 @@ import TileWalkability, {
 // cualquier sala, y al que se cae si el layout de la sala no trae su propio
 // tilesets[0] válido -- mismos valores que se usaban hardcodeados antes de
 // que las salas pudieran declarar su propio tileset.
+/**
+ * Casillas del suelo que bloquean el paso según el payload crudo de la sala
+ * (al aparecer los muebles aún no están cargados en RoomItemsManager). Misma
+ * regla que RoomItemsManager.computeOccupancyEntries.
+ */
+function blockedGroundTiles(items: any[]): Set<string> {
+  const blocked = new Set<string>();
+  for (const entry of items) {
+    const worldData = entry?.item?.worldData;
+    if (!worldData || entry.wallSide || entry.state?.surface) continue;
+    if (worldData.kind === "FLOOR" || worldData.kind === "WALL") continue;
+    if (worldData.placementType === "WALL") continue;
+    if (worldData.isCollidable !== true || worldData.walkable) continue;
+    if ((entry.elevation || 0) >= WALK_HEAD_CLEARANCE) continue;
+    const footprint = getDirectionalFootprint(worldData, entry.rotation ?? 0);
+    for (const tile of toWorldTiles(entry.x, entry.y, footprint)) {
+      blocked.add(`${tile.x},${tile.y}`);
+    }
+  }
+  return blocked;
+}
+
 const DEFAULT_TILESET_NAME = "tiles3";
 const DEFAULT_TILESET_KEY = "tiles";
 
@@ -503,6 +526,15 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
       if (this.movingRoomItem?.item) {
         this.buildSystem.start(this.movingRoomItem.item, this.movingRoomItem.rotation ?? 0);
       }
+    });
+
+    // Botón "Mover punto de aparición" del panel de construir: agarra el
+    // punto de aparición sin tener que encontrarlo ni hacerle clic (es plano
+    // y queda tapado por lo que haya alrededor).
+    window.addEventListener("build:spawn:move", () => {
+      const spawn = this.roomItems?.getSpawnObject();
+      if (!spawn) return;
+      window.dispatchEvent(new CustomEvent("build:item:move", { detail: spawn }));
     });
 
     // El lado React (Game.tsx) dispara esto al cerrar el menú de un mueble
@@ -1042,7 +1074,14 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     // aparece encima, nunca dentro de un bloque.
     const spawnPoint = items.find((entry) => isSpawnItem(entry?.item));
     if (spawnPoint && this.isoGrid.isFloorTile(spawnPoint.x, spawnPoint.y)) {
-      const anchor = this.isoGrid.groundAnchor(spawnPoint.x, spawnPoint.y);
+      // Si algo que bloquea el paso quedó encima (salas viejas, o un mueble
+      // colocado antes de esta regla), se aparece en la casilla libre más
+      // cercana en vez de quedar atrapado dentro.
+      const blocked = blockedGroundTiles(items);
+      const free = blocked.has(`${spawnPoint.x},${spawnPoint.y}`)
+        ? this.findNearestFreeTile(spawnPoint.x, spawnPoint.y, blocked)
+        : { x: spawnPoint.x, y: spawnPoint.y };
+      const anchor = free && this.isoGrid.groundAnchor(free.x, free.y);
       if (anchor) return [anchor.x, anchor.y];
     }
 
@@ -1057,6 +1096,28 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     // movimiento.
     const anchor = this.isoGrid.groundAnchor(spawnTile.x, spawnTile.y);
     return anchor ? [anchor.x, anchor.y] : null;
+  }
+
+  /** Suelo libre (sin nada que bloquee) más cercano, en anillos crecientes. */
+  private findNearestFreeTile(
+    cx: number,
+    cy: number,
+    blocked: Set<string>,
+  ): NavTile | null {
+    const grid = this.isoGrid;
+    if (!grid) return null;
+    const maxRadius = Math.max(grid.width, grid.height);
+    for (let r = 1; r <= maxRadius; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const x = cx + dx;
+          const y = cy + dy;
+          if (grid.isFloorTile(x, y) && !blocked.has(`${x},${y}`)) return { x, y };
+        }
+      }
+    }
+    return null;
   }
 
   /** Suelo más cercano a (cx, cy) en anillos crecientes. Sólo terreno. */
@@ -1299,6 +1360,9 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     // Puente para FurnitureContextMenu (React): registra el "deshacer" de
     // un giro justo antes de emitirlo, mismo patrón que window.phaserSocket.
     (window as any).buildCommandStack = this.buildCommandStack;
+
+    // Solo en desarrollo: acceso a la escena para las pruebas de Playwright.
+    if (process.env.NODE_ENV !== "production") (window as any).__lobbyScene = this;
 
     this.furniturePlacement = new FurniturePlacementSystem(
       this,
@@ -1710,6 +1774,7 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
       this.movingRoomItem.item,
       this.buildSystem.getRotation(),
       this.movingRoomItem.roomItemId,
+      this.movingRoomItem.elevation ?? 0,
     );
 
     if (!canPlace) {
@@ -2098,19 +2163,21 @@ export default class LobbyScene extends Phaser.Scene implements LobbySceneType {
     }
 
     const { x: tx, y: ty } = tile;
-    const canPlace = this.placementValidator.canPlace(
+    const placement = this.placementValidator.resolvePlacement(
       tx,
       ty,
       item,
       this.buildSystem.getRotation(),
       this.movingRoomItem?.roomItemId,
+      this.movingRoomItem?.elevation ?? 0,
     );
+    const canPlace = placement.ok;
 
     // Tiles ABSOLUTOS: drawFootprint los resuelve con IsoGrid.groundDiamond,
     // la misma fuente que el resaltado del cursor. Antes se pasaban como
     // offsets relativos y el rombo se recalculaba con una fórmula aparte.
     const tiles = this.buildSystem.getFootprintTilesAt(tx, ty);
-    const hasStackSupport = Boolean(this.roomItems?.getStackTarget(tx, ty));
+    const hasStackSupport = canPlace && placement.stacked;
 
     this.buildSystem.drawFootprint(
       tiles,

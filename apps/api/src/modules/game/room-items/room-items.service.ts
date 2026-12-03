@@ -27,13 +27,16 @@ import {
 } from '@codebuddies/world-objects';
 
 import {
+  MAX_ITEMS_PER_TILE_LEVEL,
+  ROOM_MAX_ELEVATION,
+  itemLevelHeight,
+  levelsOverlap,
+} from '@codebuddies/world-objects';
+import {
   lockedStatesForOwner,
   lockedStatesForPairs,
 } from '../../item-upgrades/item-upgrades.util';
 
-// Tope de altura de un bloque pegado al costado de otro. Igual que
-// DEFAULT_MAX_STACK_HEIGHT del juego (PlacementValidator.ts).
-const SIDE_ATTACH_MAX_ELEVATION = 5;
 
 // Lo que se puede poner gratis en la sala de diseño: lo que se vende en la
 // tienda con monedas (lo de eventos o VIP no, porque no se podría pagar
@@ -227,6 +230,39 @@ export class RoomItemsService {
     return a.some((tile) => bSet.has(`${tile.x},${tile.y}`));
   }
 
+  /**
+   * ¿Cabe una pieza más en una casilla al mismo nivel que `sameLevel`?
+   * Hasta MAX_ITEMS_PER_TILE_LEVEL piezas de 1x1 y como mucho UNA que
+   * bloquee el paso: baranda + maceta o enredadera + silla sí; dos sillas
+   * no. Sin nada al mismo nivel, siempre cabe.
+   */
+  private canShareTile(
+    sameLevel: any[],
+    newCollides: boolean,
+    newIsSpawn = false,
+    newIsSurface = false,
+  ) {
+    if (sameLevel.length === 0) return true;
+    // El punto de aparición no comparte casilla: si algo lo tapara, los
+    // jugadores aparecerían dentro de un mueble y no se podría hacer clic en él.
+    if (newIsSpawn || sameLevel.some((other) => isSpawnItem(other.item))) return false;
+    // Un bloque, losa o mesa (pieza con superficie) ocupa la casilla entera:
+    // no comparte, si no quedaría metido dentro de las macetas.
+    if (newIsSurface || sameLevel.some((other) => other.item?.worldData?.allowsStacking)) {
+      return false;
+    }
+    if (sameLevel.length + 1 > MAX_ITEMS_PER_TILE_LEVEL) return false;
+
+    let collidable = newCollides ? 1 : 0;
+    for (const other of sameLevel) {
+      const data = other.item?.worldData;
+      const size = this.getFootprint(data, other.rotation, other.state);
+      if (size.width !== 1 || size.height !== 1) return false;
+      if (data?.isCollidable === true && !data?.walkable) collidable++;
+    }
+    return collidable <= 1;
+  }
+
   private isSurfaceRoomItem(roomItem: any) {
     const kind = roomItem.item?.worldData?.kind;
     const state = roomItem.state;
@@ -324,7 +360,7 @@ export class RoomItemsService {
       if (x < 0 || y < 0 || x >= grid.width || y >= grid.height) {
         throw new BadRequestException('Posición fuera de los límites de la sala');
       }
-      if (sideElevation > SIDE_ATTACH_MAX_ELEVATION) {
+      if (sideElevation > ROOM_MAX_ELEVATION) {
         throw new BadRequestException('Demasiado alto');
       }
     }
@@ -406,14 +442,31 @@ export class RoomItemsService {
       let elevation = 0;
       let parentRoomItemId: string | undefined;
 
+      const newHeight = itemLevelHeight(item.worldData);
+      const newCollides =
+        item.worldData.isCollidable === true && !item.worldData.walkable;
+      const isSingleTile = footprint.width === 1 && footprint.height === 1;
+      // Lo que ya hay en la casilla y se cruza con la altura [base, base+alto)
+      // de la pieza nueva. Lo que está más arriba o más abajo no estorba: así
+      // un techo flota sobre una silla y una silla cabe bajo un techo.
+      const sameLevel = (base: number, ignoreId?: string) =>
+        occupyingItems.filter(
+          (other) =>
+            other.id !== ignoreId &&
+            levelsOverlap(
+              other.elevation,
+              itemLevelHeight(other.item.worldData),
+              base,
+              newHeight,
+            ),
+        );
+
       if (floating) {
-        if (
-          occupyingItems.length > 0 ||
-          !item.worldData.canBeStacked ||
-          footprint.width !== 1 ||
-          footprint.height !== 1
-        ) {
+        if (!item.worldData.canBeStacked || !isSingleTile) {
           throw new BadRequestException('No puedes colocar ese objeto ahí');
+        }
+        if (sameLevel(sideElevation).length > 0) {
+          throw new BadRequestException('Ya hay algo a esa altura');
         }
 
         const neighbors = await tx.roomItem.findMany({
@@ -444,32 +497,64 @@ export class RoomItemsService {
 
         elevation = sideElevation;
       } else if (!wallSide && occupyingItems.length > 0) {
-        const stackTarget = occupyingItems
-          .filter((roomItem) => roomItem.item.worldData?.allowsStacking)
-          .sort((a, b) => b.elevation - a.elevation)[0];
+        // Primero el suelo: si lo que hay en la casilla está más arriba (un
+        // techo o un balcón), la pieza va al suelo, debajo. Solo se apila
+        // cuando en el suelo hay algo con superficie (un bloque, una mesa).
+        const onGround = sameLevel(0);
+        const groundSurface = onGround.some(
+          (roomItem) => roomItem.item.worldData?.allowsStacking,
+        );
+        const stackTarget = groundSurface
+          ? occupyingItems
+              .filter((roomItem) => roomItem.item.worldData?.allowsStacking)
+              .sort((a, b) => b.elevation - a.elevation)[0]
+          : undefined;
 
-        if (
-          !stackTarget ||
-          !item.worldData.canBeStacked ||
-          footprint.width !== 1 ||
-          footprint.height !== 1
+        if (onGround.length === 0) {
+          elevation = 0;
+        } else if (stackTarget) {
+          if (!item.worldData.canBeStacked || !isSingleTile) {
+            throw new BadRequestException('No puedes colocar ese objeto ahí');
+          }
+          const targetData = stackTarget.item.worldData;
+          const nextElevation =
+            stackTarget.elevation + (targetData?.stackHeight ?? 1);
+
+          if (
+            nextElevation > ROOM_MAX_ELEVATION ||
+            (targetData?.maxStackHeight &&
+              nextElevation > targetData.maxStackHeight)
+          ) {
+            throw new BadRequestException('La pila ya alcanzó su altura máxima');
+          }
+          if (
+            !this.canShareTile(
+              sameLevel(nextElevation, stackTarget.id),
+              newCollides,
+              isSpawnItem(item),
+              item.worldData.allowsStacking,
+            )
+          ) {
+            throw new BadRequestException('Ya hay algo a esa altura');
+          }
+
+          elevation = nextElevation;
+          parentRoomItemId = stackTarget.id;
+        } else if (
+          !isSingleTile ||
+          !this.canShareTile(
+            onGround,
+            newCollides,
+            isSpawnItem(item),
+            item.worldData.allowsStacking,
+          )
         ) {
-          throw new BadRequestException('No puedes colocar ese objeto ahí');
+          throw new BadRequestException(
+            onGround.some((other) => isSpawnItem(other.item))
+              ? 'Ahí aparecen los jugadores: mueve primero el punto de aparición'
+              : 'No puedes colocar ese objeto ahí',
+          );
         }
-
-        const targetData = stackTarget.item.worldData;
-        const nextElevation =
-          stackTarget.elevation + (targetData?.stackHeight ?? 1);
-
-        if (
-          targetData?.maxStackHeight &&
-          nextElevation > targetData.maxStackHeight
-        ) {
-          throw new BadRequestException('La pila ya alcanzó su altura máxima');
-        }
-
-        elevation = nextElevation;
-        parentRoomItemId = stackTarget.id;
       }
 
       const roomItem = await tx.roomItem.create({
@@ -755,8 +840,35 @@ export class RoomItemsService {
           roomItemId,
         );
 
-        if (occupyingItems.length > 0) {
-          throw new BadRequestException('No puedes mover el objeto ahi');
+        // La pieza conserva su altura al moverse: solo no puede chocar con
+        // lo que haya a esa altura (debajo de un techo sí se puede mover).
+        const height = itemLevelHeight(roomItem.item.worldData);
+        const newCollides =
+          roomItem.item.worldData?.isCollidable === true &&
+          !roomItem.item.worldData?.walkable;
+        const sameLevel = occupyingItems.filter((other) =>
+          levelsOverlap(
+            other.elevation,
+            itemLevelHeight(other.item.worldData),
+            roomItem.elevation,
+            height,
+          ),
+        );
+        const single = footprint.width === 1 && footprint.height === 1;
+        if (
+          sameLevel.length > 0 &&
+          !(single && this.canShareTile(
+            sameLevel,
+            newCollides,
+            isSpawnItem(roomItem.item),
+            roomItem.item.worldData?.allowsStacking,
+          ))
+        ) {
+          throw new BadRequestException(
+            isSpawnItem(roomItem.item)
+              ? 'El punto de aparición necesita una casilla libre'
+              : 'No puedes mover el objeto ahi',
+          );
         }
       }
 
@@ -827,7 +939,35 @@ export class RoomItemsService {
           roomItemId,
         );
 
-        if (occupyingItems.length > 0) {
+        // Igual que al mover: solo choca lo que está a su misma altura y no
+        // comparte casilla con ella (una silla junto a una baranda rota).
+        const height = itemLevelHeight(roomItem.item.worldData);
+        const newCollides =
+          roomItem.item.worldData?.isCollidable === true &&
+          !roomItem.item.worldData?.walkable;
+        const sameLevel = occupyingItems.filter((other) =>
+          levelsOverlap(
+            other.elevation,
+            itemLevelHeight(other.item.worldData),
+            roomItem.elevation,
+            height,
+          ),
+        );
+        const footprintSize = this.getFootprint(
+          roomItem.item.worldData,
+          nextRotation,
+          roomItem.state,
+        );
+        const single = footprintSize.width === 1 && footprintSize.height === 1;
+        if (
+          sameLevel.length > 0 &&
+          !(single && this.canShareTile(
+            sameLevel,
+            newCollides,
+            isSpawnItem(roomItem.item),
+            roomItem.item.worldData?.allowsStacking,
+          ))
+        ) {
           throw new BadRequestException('No puedes rotar el objeto ahi');
         }
       }

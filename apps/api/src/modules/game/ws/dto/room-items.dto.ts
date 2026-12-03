@@ -9,6 +9,7 @@ import {
   Min,
 } from 'class-validator';
 import { InteractionType, WallSide } from '@prisma/client';
+import { ROOM_MAX_ELEVATION } from '@codebuddies/world-objects';
 
 export class PlaceItemDto {
   @IsString()
@@ -47,7 +48,7 @@ export class PlaceItemDto {
   @IsOptional()
   @IsInt()
   @Min(1)
-  @Max(5)
+  @Max(ROOM_MAX_ELEVATION)
   elevation?: number;
 }
 

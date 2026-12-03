@@ -1,3 +1,4 @@
+import { ROOM_MAX_ELEVATION } from "@codebuddies/world-objects";
 import type IsoGrid from "./IsoGrid";
 
 /**
@@ -31,7 +32,7 @@ import type IsoGrid from "./IsoGrid";
  *     tiles con idéntica Y de pantalla) por la X de pantalla. Estable y
  *     determinista, |tx − ty| < ROW_STEP siempre.
  *   · `elevation` ordena una pila dentro de su propia línea sin invadir la
- *     siguiente (tope de apilado 5 ⇒ 500 < 1000).
+ *     siguiente (tope ROOM_MAX_ELEVATION 16 · 50 = 800 < 1000).
  *
  * Sin ramas por dirección, sin excepciones por objeto, sin z-index manual.
  *
@@ -53,7 +54,7 @@ import type IsoGrid from "./IsoGrid";
 export const DEPTH_ROW_STEP = 1000;
 
 /** Separación entre niveles de apilado dentro de una misma línea. */
-export const DEPTH_ELEVATION_STEP = 100;
+export const DEPTH_ELEVATION_STEP = 50;
 
 /**
  * Profundidad a partir de una coordenada de tile (puede ser fraccionaria).
@@ -95,5 +96,5 @@ export function depthFromGroundPoint(
  * mundo, en vez de depender de un número mágico elegido a ojo.
  */
 export function maxWorldDepth(grid: IsoGrid): number {
-  return depthFromTile(grid.width, grid.height, 16);
+  return depthFromTile(grid.width, grid.height, ROOM_MAX_ELEVATION + 4);
 }
